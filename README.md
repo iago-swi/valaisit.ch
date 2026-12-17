@@ -43,11 +43,16 @@ Below 760 px each character card is a row (picture left, text right); from 760 p
 ├── images/            # Ibex, marmot, sheep, group banners, Open Graph image
 ├── media/             # Short silent loops of the three characters (MP4)
 ├── de/  fr/           # One folder per language, mirrored content
+├── aushang/           # Printed notices with tear-off strips (build script, not served)
 └── docs/
     └── screenshots/   # Screenshots for this README
 ```
 
 Text changes must be made in both `de/index.html` and `fr/index.html`.
+
+## Printed notices
+
+The A4 notices with tear-off strips that hang in the village are generated from `aushang/build.py`, in German and French, with the same texts and pictures as the site. See [aushang/README.md](aushang/README.md).
 
 ## Coming-soon mode
 
@@ -63,4 +68,4 @@ Then open <http://localhost:8123>, or <http://localhost:8123/coming-soon.html> f
 
 ## Deploying
 
-Copy the contents of this repository to the web root of an Apache host with PHP.
+Copy the contents of this repository to the web root of an Apache host with PHP. The `aushang/` folder is not part of the site; leave it out, or keep its `.htaccess`, which blocks it.

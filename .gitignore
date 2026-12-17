@@ -5,3 +5,6 @@ desktop.ini
 # Local only: Claude settings and source material (original PNGs, notice PDFs)
 .claude/
 resources/
+
+# Printed notices: generated HTML (the PDFs go to resources/aushang/)
+aushang/build/

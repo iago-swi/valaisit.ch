@@ -4,7 +4,7 @@ The reference for how the site looks and why. The source of truth for values is 
 
 ## Origin and character
 
-The site is the online twin of the printed notice (*Aushang*) that hangs in the village shop. Someone who saw the paper version must recognise the site at a glance, and the other way round.
+The site is the online twin of the printed notice (*Aushang*) that hangs in the village shop. Someone who saw the paper version must recognise the site at a glance, and the other way round. The notices are generated from `aushang/build.py` with the same tokens, slogans and pictures as the site ([aushang/README.md](aushang/README.md)).
 
 - **Friendly, local, a little funny.** The audience is village residents, many of them not at ease with technology. Nothing should look corporate or "techy".
 - **Paper, ink, one red.** A light paper background, near-black text, and Valais red as the only accent.
