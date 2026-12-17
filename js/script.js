@@ -32,3 +32,8 @@
       .then(function () { button.disabled = false; });
   });
 })();
+
+// Stop the character videos for visitors who prefer reduced motion.
+if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  document.querySelectorAll('.trio-figure video').forEach(function (v) { v.pause(); v.removeAttribute('autoplay'); });
+}

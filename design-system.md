@@ -108,11 +108,19 @@ Each service has one animal, one picture and one pun per language. The pairing i
 - **Order:** ibex, marmot, sheep.
 - **Slogan shape:** a question about the problem, then a short first-person answer.
 - **Pictures:** portrait 3:4, 760px wide, WebP, shown uncropped with rounded corners. Same 3D illustration style and a Valais landscape in each. Originals live in `resources/` (not in the repository).
+- **Loops:** on the cards each picture is a 5-second silent loop (`media/anim-bouquetin.mp4`, `anim-marmotte.mp4`, `anim-mouton.mp4`, 834×1112) that starts from the still picture, which stays as its `poster`. The animal moves a little and looks at the viewer; the camera never moves.
+- **Group banners** (`.banner`, 16:9, 1600px wide WebP, rounded like the contact panel): `images/trio.webp` (the three together in a meadow, above "about"), `images/trio-chemin.webp` (the three on a trail toward the village, on the teaser) and `images/marmotte-404.webp` (the marmot lost with a map, on the 404 page).
+- New pictures and loops are made with Higgsfield from the three pictures above as references, so that the characters keep their faces. Originals are kept in `resources/higgsfield/`.
 - **Card layout:** label, slogan, one line of detail. Below 760px the picture sits left (42%) and the text right; from 760px up the picture is on top in three columns.
 
 ## Motion
 
-One moment only: on page load the sticker is "stamped" onto the page (`@keyframes stamp`, 0.45s after a 0.6s delay). Buttons have a 0.15s colour transition on hover. Nothing else moves, and `prefers-reduced-motion` switches all of it off.
+Two kinds of motion, nothing else:
+
+- **The sticker** is "stamped" onto the page on load (`@keyframes stamp`, 0.45s after a 0.6s delay). Buttons have a 0.15s colour transition on hover.
+- **The three character loops** play silently on the cards. Their motion is small and stays inside the picture.
+
+`prefers-reduced-motion` switches all of it off: the sticker appears in place and `js/script.js` pauses the loops on their poster.
 
 Do not add scroll animations, fade-ins or hover effects on cards.
 
@@ -128,7 +136,7 @@ Do not add scroll animations, fade-ins or hover effects on cards.
 `coming-soon.html` uses the same tokens and components, with three differences:
 
 - **Bilingual on one page:** the German line first, the French line right under it (`.soon-fr`, or a `<span lang="fr">` in muted colour inside the card slogan).
-- **Teaser only:** the three pictures with the question half of each slogan, no answers, no contact details, no links.
+- **Teaser only:** the three loops with the question half of each slogan, then the trail banner above "Hilfe ist unterwegs / Les renforts arrivent"; no answers, no contact details, no links.
 - **Sticker text:** "Bald da! / Bientôt là !".
 
 ## Accessibility

@@ -39,8 +39,9 @@ Below 760 px each character card is a row (picture left, text right); from 760 p
 ├── contact.php        # Contact form handler (sends an e-mail)
 ├── assets/            # Favicon
 ├── css/style.css      # Single stylesheet, design tokens at the top
-├── js/script.js       # Sends the form in the background
-├── images/            # Ibex, marmot, sheep, Open Graph image
+├── js/script.js       # Sends the form in the background, pauses loops for reduced motion
+├── images/            # Ibex, marmot, sheep, group banners, Open Graph image
+├── media/             # Short silent loops of the three characters (MP4)
 ├── de/  fr/           # One folder per language, mirrored content
 └── docs/
     └── screenshots/   # Screenshots for this README
