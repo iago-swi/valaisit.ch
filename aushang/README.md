@@ -1,8 +1,8 @@
 # Aushang — printed notices
 
-The paper twin of the website: A4 notices with ten tear-off strips, to hang in the village shop and on notice boards. Same colours, fonts, pictures, slogans and phone number as the site ([design-system.md](../design-system.md)).
+The paper twin of the website: A4 and A5 notices with tear-off strips, to hang in the village shop and on notice boards. Same colours, fonts, pictures, slogans and phone number as the site ([design-system.md](../design-system.md)).
 
-`build.py` makes eight notices:
+`build.py` makes eight A4 notices:
 
 | | German | French |
 |---|---|---|
@@ -12,6 +12,8 @@ The paper twin of the website: A4 notices with ten tear-off strips, to hang in t
 | Sheep — AI | `Aushang_Computerhilfe_Schaf` | `Annonce_Aide_informatique_Mouton` |
 
 Each notice has the location label, the title, the intro text, the character card(s), the extra services, the dark contact panel with the red sticker, and ten strips with "Computerhilfe" / "Aide informatique", the phone number and ValaisIT.ch.
+
+The six character notices also come in **A5**, for boards with little room: same file name with `_A5` at the end. Each PDF is a landscape A4 sheet with two copies side by side. A5 has seven strips of the same size as on A4, a shorter intro text (`lede_a5`), only the two other characters as extra services, and no line with the ways to get help. The trio is A4 only: its texts would be too small.
 
 ## Building
 
@@ -25,7 +27,7 @@ python aushang/build.py
 - `--html-only` writes the HTML pages without the PDFs, to check them in a browser.
 - The fonts come from Google Fonts, so the build needs a network connection. Offline, `--fonts DIR` takes a folder with `space-grotesk-latin-700-normal.woff2` and `inter-latin-400/500/600/700-normal.woff2`.
 
-Print at 100 % ("actual size") on A4. The strips are 170 px (45 mm) high, cut along the dashed lines.
+Print at 100 % ("actual size") on A4, both formats. Cut the A5 sheets in two along the thin dashed line in the middle. The strips are 21 mm wide and 45 mm high, cut along the dashed lines.
 
 ## Changing a text
 

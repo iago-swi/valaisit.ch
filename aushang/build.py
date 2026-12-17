@@ -1,8 +1,10 @@
 """Build the printed notices (Aushang / annonce) of ValaisIT.ch.
 
 Makes 8 A4 notices with 10 tear-off strips each: the trio and one notice per
-character, in German and in French. Texts, colours and pictures follow the
-website (design-system.md); change them there first, then here.
+character, in German and in French. The character notices also come in A5, with
+7 strips and less text, two copies side by side on a landscape A4 sheet. Texts,
+colours and pictures follow the website (design-system.md); change them there
+first, then here.
 
     python aushang/build.py              # HTML + PDF
     python aushang/build.py --html-only  # HTML only, open it in a browser
@@ -30,6 +32,10 @@ DISPLAY = "font-family: 'Space Grotesk', Inter, sans-serif"
 PHONE = "079 305 53 50"
 NNBSP = "&#8239;"  # narrow no-break space before ? ! : in French
 
+# Sheet sizes in CSS pixels (96 per inch)
+A4 = (794, 1123)
+A4_LANDSCAPE = (1123, 794)
+
 ORDER = ["bouquetin", "marmotte", "mouton"]
 PICTURES = {
     "bouquetin": "images/steinbock-laptop.webp",
@@ -45,6 +51,7 @@ T = {
         "h1": f'Lokale Computer<span style="color: {RED}">hilfe</span>',
         "lede": "Ehemaliger PostFinance-Informatiker hilft Ihnen bei Computer, Handy und KI – "
                 "geduldig, verständlich und gleich um die Ecke.",
+        "lede_a5": "Ehemaliger PostFinance-Informatiker hilft Ihnen geduldig, verständlich und gleich um die Ecke.",
         "more": "Ausserdem",
         "pills": ["Webseiten", "Online-Tools", "Schutz vor Betrug"],
         "modes": "Bei Ihnen zu Hause · Telefon · WhatsApp · Fernwartung",
@@ -69,6 +76,8 @@ T = {
         "h1": f'<span style="color: {RED}">Aide</span> informatique locale',
         "lede": "Ancien informaticien de PostFinance, je vous aide avec votre ordinateur, votre téléphone "
                 "et l’intelligence artificielle – avec patience, en mots simples et à deux pas de chez vous.",
+        "lede_a5": "Ancien informaticien de PostFinance, je vous aide avec patience, en mots simples "
+                   "et à deux pas de chez vous.",
         "more": "Et aussi",
         "pills": ["Sites web", "Outils en ligne", "Protection contre les arnaques"],
         "modes": "Chez vous · Téléphone · WhatsApp · À distance",
@@ -99,9 +108,10 @@ def pill(text, size=15):
             f'font-size: {size}px; white-space: nowrap; background: {WHITE}">{text}</div>')
 
 
-def strip(L):
+def strip(L, cut=True):
+    border = f"border-right: 2px dashed {INK}" if cut else ""
     return (f'<div style="display: flex; align-items: center; justify-content: center; box-sizing: border-box; '
-            f'border-right: 2px dashed {INK}">'
+            f'{border}">'
             f'<div style="writing-mode: vertical-rl; transform: rotate(180deg); display: flex; flex-direction: column; '
             f'justify-content: center; gap: 3px; white-space: nowrap; text-align: center">'
             f'<div style="{DISPLAY}; font-weight: 700; font-size: 15px; color: {RED}">{L["strip"]}</div>'
@@ -193,6 +203,58 @@ def single(L, lang, k):
     return page(L, inner, L["names"][k])
 
 
+def half(L, lang, k):
+    """One A5 notice: same strips as on A4 (21 x 45 mm), 7 instead of 10."""
+    tag, slogan, detail, alt = L["chars"][k]
+    others = [L["chars"][o][0] for o in ORDER if o != k]
+    h1size = 51 if lang == "de" else 45
+    strips = "".join(strip(L, cut=i < 6) for i in range(7))
+    return f'''<div style="flex: 1 1 0; min-width: 0; height: 794px; display: flex; flex-direction: column">
+<div style="height: 624px; box-sizing: border-box; padding: 26px 28px 20px; display: flex; flex-direction: column; justify-content: space-between">
+<div style="display: flex; flex-direction: column; gap: 9px">
+<div style="display: flex; justify-content: space-between; align-items: center">
+{label(L["kicker"])}
+<div style="{DISPLAY}; font-weight: 700; font-size: 18px">Valais<span style="color: {RED}">IT</span>.ch</div>
+</div>
+<h1 style="margin: 2px 0 0; {DISPLAY}; font-weight: 700; font-size: {h1size}px; line-height: 0.98; letter-spacing: -0.035em; white-space: nowrap">{L["h1"]}</h1>
+<p style="margin: 0; font-size: 17px; line-height: 1.35">{L["lede_a5"]}</p>
+</div>
+<div style="display: flex; gap: 20px; align-items: center">
+<div style="flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 10px">
+{label(tag, 12)}
+<div style="{DISPLAY}; font-weight: 700; font-size: 25px; line-height: 1.12; letter-spacing: -0.02em">{slogan}</div>
+<div style="font-size: 16px; line-height: 1.4">{detail}</div>
+</div>
+<div style="flex: 0 0 204px; height: 272px; border-radius: 20px; overflow: hidden">{picture(k, alt, "width: 204px; height: 272px")}</div>
+</div>
+<div style="display: flex; align-items: center; gap: 8px">
+<div style="margin-right: 4px">{label(L["more"], 12)}</div>
+{"".join(pill(p, 14) for p in others)}
+</div>
+<div style="background: {INK}; color: {WHITE}; border-radius: 24px; padding: 14px 18px 14px 22px; display: flex; justify-content: space-between; align-items: center; gap: 12px">
+<div style="display: flex; flex-direction: column; gap: 3px; {DISPLAY}; font-weight: 700; white-space: nowrap">
+<div style="font-size: 18px; line-height: 1.2">Philippe Noth</div>
+<div style="font-size: 34px; line-height: 1.05; letter-spacing: -0.02em">{PHONE}</div>
+</div>
+<div style="background: {RED}; border-radius: 14px; padding: 9px 12px; {DISPLAY}; font-weight: 700; font-size: 15px; line-height: 1.2; text-align: center; white-space: nowrap; transform: rotate(-4deg)">{L["sticker"]}</div>
+</div>
+</div>
+<div style="height: 170px; box-sizing: border-box; background: {WHITE}; border-top: 2px dashed {INK}; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr))">
+{strips}
+</div>
+</div>'''
+
+
+def a5_sheet(L, lang, k):
+    """Two A5 copies on a landscape A4 sheet, with a cutting line between them."""
+    copy = half(L, lang, k)
+    return f'''<div style="position: relative; width: 1123px; height: 794px; display: flex; background: {PAPER}; color: {INK}; font-family: Inter, system-ui, sans-serif; overflow: hidden">
+{copy}
+{copy}
+<div style="position: absolute; top: 0; bottom: 0; left: 561px; border-left: 1px dashed {INK}"></div>
+</div>'''
+
+
 def fonts_css(font_dir):
     if not font_dir:
         return ('<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@700'
@@ -204,7 +266,7 @@ def fonts_css(font_dir):
     return "", "\n".join(faces)
 
 
-def document(lang, title, body, font_dir):
+def document(lang, title, body, font_dir, size):
     link, faces = fonts_css(font_dir)
     return f'''<!doctype html>
 <html lang="{lang}">
@@ -214,7 +276,7 @@ def document(lang, title, body, font_dir):
 {link}
 <style>
 {faces}
-@page {{ size: 794px 1123px; margin: 0 }}
+@page {{ size: {size[0]}px {size[1]}px; margin: 0 }}
 body {{ margin: 0 }}
 * {{ -webkit-print-color-adjust: exact; print-color-adjust: exact }}
 </style>
@@ -227,15 +289,18 @@ body {{ margin: 0 }}
 
 
 def build_html(font_dir):
+    """Write all HTML pages; return (path, sheet size) pairs."""
     BUILD.mkdir(parents=True, exist_ok=True)
     made = []
     for lang, L in T.items():
-        pages = [("trio", trio(L, lang))] + [(k, single(L, lang, k)) for k in ORDER]
-        for key, body in pages:
-            name = L["file"].format(L["names"][key])
+        pages = [("trio", "", A4, trio(L, lang))]
+        pages += [(k, "", A4, single(L, lang, k)) for k in ORDER]
+        pages += [(k, "_A5", A4_LANDSCAPE, a5_sheet(L, lang, k)) for k in ORDER]
+        for key, suffix, size, body in pages:
+            name = L["file"].format(L["names"][key]) + suffix
             path = BUILD / f"{name}.html"
-            path.write_text(document(lang, name.replace("_", " "), body, font_dir), encoding="utf-8")
-            made.append(path)
+            path.write_text(document(lang, name.replace("_", " "), body, font_dir, size), encoding="utf-8")
+            made.append((path, size))
     return made
 
 
@@ -244,12 +309,13 @@ def render_pdfs(pages):
     OUT.mkdir(parents=True, exist_ok=True)
     with sync_playwright() as p:
         browser = p.chromium.launch()
-        tab = browser.new_page(viewport={"width": 794, "height": 1123})
-        for html in pages:
+        tab = browser.new_page()
+        for html, (width, height) in pages:
+            tab.set_viewport_size({"width": width, "height": height})
             tab.goto(html.as_uri(), wait_until="networkidle")
             tab.evaluate("document.fonts.ready")
             pdf = OUT / f"{html.stem}.pdf"
-            tab.pdf(path=str(pdf), width="794px", height="1123px", print_background=True)
+            tab.pdf(path=str(pdf), width=f"{width}px", height=f"{height}px", print_background=True)
             print(pdf.relative_to(ROOT))
         browser.close()
 
@@ -261,7 +327,7 @@ if __name__ == "__main__":
     args = ap.parse_args()
     pages = build_html(args.fonts)
     if args.html_only:
-        for p in pages:
-            print(p.relative_to(ROOT))
+        for path, _ in pages:
+            print(path.relative_to(ROOT))
     else:
         render_pdfs(pages)

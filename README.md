@@ -52,7 +52,7 @@ Text changes must be made in both `de/index.html` and `fr/index.html`.
 
 ## Printed notices
 
-The A4 notices with tear-off strips that hang in the village are generated from `aushang/build.py`, in German and French, with the same texts and pictures as the site. See [aushang/README.md](aushang/README.md).
+The A4 and A5 notices with tear-off strips that hang in the village are generated from `aushang/build.py`, in German and French, with the same texts and pictures as the site. See [aushang/README.md](aushang/README.md).
 
 ## Coming-soon mode
 
