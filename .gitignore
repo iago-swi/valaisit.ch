@@ -2,9 +2,20 @@
 Thumbs.db
 desktop.ini
 
-# Local only: Claude settings and source material (original PNGs, notice PDFs)
-.claude/
-resources/
+# Sources privées : images originales, vidéos Higgsfield.
+# Elles restent sur l'ordinateur. Seule la notice du dossier est publiée.
+assets/*
+!assets/LISEZ-MOI.txt
 
-# Printed notices: generated HTML (the PDFs go to resources/aushang/)
-aushang/build/
+# Archive : anciennes annonces et paquets d'envoi. Seule la notice est publiée.
+archive/*
+!archive/LISEZ-MOI.txt
+
+# Imprimés : pages HTML et PDF produits par print/build.py
+print/build/
+print/pdf/
+
+# Réglages locaux et fichiers de travail des outils
+.claude/
+.impeccable/
+.playwright-mcp/

@@ -20,10 +20,10 @@ The six character notices also come in **A5**, for boards with little room: same
 ```powershell
 pip install playwright
 python -m playwright install chromium
-python aushang/build.py
+python print/build.py
 ```
 
-- HTML pages go to `aushang/build/`, the PDFs to `resources/aushang/`. Neither is in the repository.
+- HTML pages go to `print/build/`, the PDFs to `print/pdf/`. Neither is in the repository.
 - `--html-only` writes the HTML pages without the PDFs, to check them in a browser.
 - The fonts come from Google Fonts, so the build needs a network connection. Offline, `--fonts DIR` takes a folder with `space-grotesk-latin-700-normal.woff2` and `inter-latin-400/500/600/700-normal.woff2`.
 
@@ -31,6 +31,6 @@ Print at 100 % ("actual size") on A4, both formats. Cut the A5 sheets in two alo
 
 ## Changing a text
 
-All texts are in the `T` table at the top of `build.py`, one block per language. They mirror the website: change a slogan, label or the phone number in `de/index.html`, `fr/index.html` and `design-system.md` first, then here, so that the paper and the site stay the same.
+All texts are in the `T` table at the top of `build.py`, one block per language. They mirror the website: change a slogan, label or the phone number in `site/de/index.html`, `site/fr/index.html` and `design-system.md` first, then here, so that the paper and the site stay the same.
 
-The pictures are the web exports in `images/` (760 px wide), shown uncropped at 3:4. That is enough for A4 print at the sizes used here.
+The pictures are the web exports in `site/images/` (760 px wide), shown uncropped at 3:4. That is enough for A4 print at the sizes used here.

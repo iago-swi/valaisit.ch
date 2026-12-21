@@ -1,6 +1,6 @@
 # ValaisIT.ch — design system
 
-The reference for how the site looks and why. The source of truth for values is [css/style.css](css/style.css); this file explains the intent so that new pages and components stay consistent.
+The reference for how the site looks and why. The source of truth for values is [site/css/style.css](site/css/style.css); this file explains the intent so that new pages and components stay consistent. File paths below are relative to `site/`, except where a path starts with `assets/`.
 
 ## Origin and character
 
@@ -107,10 +107,10 @@ Each service has one animal, one picture and one pun per language. The pairing i
 - **The pun belongs to the animal**, not to the device: the ibex bucks (*bocken*, *rendre chèvre*), the marmot hibernates, the sheep knits and unravels wool (*verstrickt*, *détricoter*). If a picture changes, keep that link.
 - **Order:** ibex, marmot, sheep.
 - **Slogan shape:** a question about the problem, then a short first-person answer.
-- **Pictures:** portrait 3:4, 760px wide, WebP, shown uncropped with rounded corners. Same 3D illustration style and a Valais landscape in each. Originals live in `resources/` (not in the repository).
+- **Pictures:** portrait 3:4, 760px wide, WebP, shown uncropped with rounded corners. Same 3D illustration style and a Valais landscape in each. Originals live in `assets/images/` (not in the repository).
 - **Loops:** on the cards each picture is a 5-second silent loop (`media/anim-bouquetin.mp4`, `anim-marmotte.mp4`, `anim-mouton.mp4`, 834×1112) that starts from the still picture, which stays as its `poster`. The animal moves a little and looks at the viewer; the camera never moves.
 - **Group banners** (`.banner`, 16:9, 1600px wide WebP, rounded like the contact panel): `images/trio.webp` (the three together in a meadow, above "about"), `images/trio-chemin.webp` (the three on a trail toward the village, on the teaser) and `images/marmotte-404.webp` (the marmot lost with a map, on the 404 page).
-- New pictures and loops are made with Higgsfield from the three pictures above as references, so that the characters keep their faces. Originals are kept in `resources/higgsfield/`.
+- New pictures and loops are made with Higgsfield from the three pictures above as references, so that the characters keep their faces. Originals are kept in `assets/images/higgsfield/` and `assets/videos/`.
 - **Card layout:** label, slogan, one line of detail. Below 760px the picture sits left (42%) and the text right; from 760px up the picture is on top in three columns.
 
 ## Motion

@@ -6,10 +6,10 @@ character, in German and in French. The character notices also come in A5, with
 colours and pictures follow the website (design-system.md); change them there
 first, then here.
 
-    python aushang/build.py              # HTML + PDF
-    python aushang/build.py --html-only  # HTML only, open it in a browser
+    python print/build.py              # HTML + PDF
+    python print/build.py --html-only  # HTML only, open it in a browser
 
-HTML goes to aushang/build/ (not in the repository), PDFs to resources/aushang/.
+HTML goes to print/build/, PDFs to print/pdf/ (neither is in the repository).
 The PDFs need Python Playwright with a Chromium browser:
     pip install playwright && python -m playwright install chromium
 
@@ -22,8 +22,8 @@ import argparse
 import pathlib
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-BUILD = ROOT / "aushang" / "build"
-OUT = ROOT / "resources" / "aushang"
+BUILD = ROOT / "print" / "build"
+OUT = ROOT / "print" / "pdf"
 
 # Colour tokens from css/style.css
 PAPER, INK, RED, WHITE = "#F5F3EE", "#16171D", "#C8102E", "#FFFFFF"
@@ -38,9 +38,9 @@ A4_LANDSCAPE = (1123, 794)
 
 ORDER = ["bouquetin", "marmotte", "mouton"]
 PICTURES = {
-    "bouquetin": "images/steinbock-laptop.webp",
-    "marmotte": "images/murmeltier-handy.webp",
-    "mouton": "images/schaf-tablet.webp",
+    "bouquetin": "site/images/steinbock-laptop.webp",
+    "marmotte": "site/images/murmeltier-handy.webp",
+    "mouton": "site/images/schaf-tablet.webp",
 }
 
 T = {

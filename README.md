@@ -32,40 +32,41 @@ Below 760 px each character card is a row (picture left, text right); from 760 p
 
 ```
 /
-├── index.html         # Fallback redirect (browser language → de/ or fr/)
-├── coming-soon.html   # Bilingual teaser, shown while the service is not open
-├── .htaccess          # Coming-soon mode, language redirect, 404
-├── 404.html
-├── contact.php        # Contact form handler (sends an e-mail)
-├── assets/            # Favicon
-├── css/style.css      # Single stylesheet, design tokens at the top
-├── js/script.js       # Sends the form in the background, pauses loops for reduced motion
-├── images/            # Ibex, marmot, sheep, group banners, Open Graph image
-├── media/             # Short silent loops of the three characters (MP4)
-├── de/  fr/           # One folder per language, mirrored content
-├── aushang/           # Printed notices with tear-off strips (build script, not served)
-└── docs/
-    └── screenshots/   # Screenshots for this README
+├── site/                  # The website: this folder, and only this one, goes on the server
+│   ├── index.html         # Fallback redirect (browser language → de/ or fr/)
+│   ├── coming-soon.html   # Bilingual teaser, shown while the service is not open
+│   ├── .htaccess          # Coming-soon mode, language redirect, 404
+│   ├── 404.html
+│   ├── contact.php        # Contact form handler (sends an e-mail)
+│   ├── css/style.css      # Single stylesheet, design tokens at the top
+│   ├── js/script.js       # Sends the form in the background, pauses loops for reduced motion
+│   ├── images/            # Ibex, marmot, sheep, group banners, Open Graph image, favicon
+│   ├── media/             # Short silent loops of the three characters (MP4)
+│   └── de/  fr/           # One folder per language, mirrored content
+├── print/                 # Printed notices with tear-off strips (build script, not served)
+├── docs/screenshots/      # Screenshots for this README
+├── assets/                # Original pictures and videos (private, not in this repository)
+└── archive/               # Old notices kept for reference (not in this repository)
 ```
 
-Text changes must be made in both `de/index.html` and `fr/index.html`.
+The full layout and its rules are in [PROJECT_STRUCTURE.md](PROJECT_STRUCTURE.md) (in French). Text changes must be made in both `site/de/index.html` and `site/fr/index.html`.
 
 ## Printed notices
 
-The A4 and A5 notices with tear-off strips that hang in the village are generated from `aushang/build.py`, in German and French, with the same texts and pictures as the site. See [aushang/README.md](aushang/README.md).
+The A4 and A5 notices with tear-off strips that hang in the village are generated from `print/build.py`, in German and French, with the same texts and pictures as the site. See [print/README.md](print/README.md).
 
 ## Coming-soon mode
 
-While the service is not open yet, the block marked `COMING SOON MODE` at the top of `.htaccess` shows `coming-soon.html` at the root address and sends every other page back to it. Delete that block to open the full site.
+While the service is not open yet, the block marked `COMING SOON MODE` at the top of `site/.htaccess` shows `coming-soon.html` at the root address and sends every other page back to it. Delete that block to open the full site.
 
 ## Running locally
 
 ```powershell
-php -S localhost:8123
+php -S localhost:8123 -t site
 ```
 
 Then open <http://localhost:8123>, or <http://localhost:8123/coming-soon.html> for the teaser. PHP's built-in server ignores `.htaccess`, so the coming-soon mode is not active locally. The contact form needs a mail server, so locally it shows its error message.
 
 ## Deploying
 
-Copy the contents of this repository to the web root of an Apache host with PHP. The `aushang/` folder is not part of the site; leave it out, or keep its `.htaccess`, which blocks it.
+Copy the contents of `site/` to the web root of an Apache host with PHP. Nothing else from the repository goes on the server.
