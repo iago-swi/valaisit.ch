@@ -1,0 +1,13 @@
+Sources du projet ValaisIT.ch
+=============================
+
+Fichiers fournis tels quels. Ils ne vont jamais sur le serveur ni sur GitHub.
+Les images du site sont des copies réduites, enregistrées dans site/images/ et site/media/.
+
+images/              Les trois personnages, en PNG d'origine :
+                     bouquetin-laptop.png (ordinateur), marmotte-smartphone.png (natel),
+                     mouton-tablette.png (IA).
+images/higgsfield/   Images produites avec Higgsfield à partir des trois personnages :
+                     trio-hero.png, trio-chemin.png, marmotte-404.png.
+videos/              Animations produites avec Higgsfield, une par personnage
+                     (anim-bouquetin.mp4, anim-marmotte.mp4, anim-mouton.mp4).

@@ -1,0 +1,9 @@
+Archive du projet ValaisIT.ch
+=============================
+
+Rien de ce dossier ne sert au site ni aux imprimés actuels.
+Tout est gardé pour mémoire et peut être supprimé sans rien casser.
+Seul ce fichier est publié sur GitHub.
+
+anciennes-annonces/   Les huit annonces A4 du 13 novembre 2026 (allemand et français),
+                      faites avant le générateur print/build.py et remplacées par ses PDF.
