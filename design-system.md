@@ -23,7 +23,7 @@ Defined in `:root` in `css/style.css`. Always use the variable, never the raw va
 | `--coal` | `#24262F` | Form panel inside the ink contact panel |
 | `--red` | `#C8102E` | Valais red: accent word in the title, sticker, red button, focus ring |
 | `--red-d` | `#A50D26` | Hover state of red buttons |
-| `--muted` | `#555761` | Secondary text (descriptions, footer, French line on the teaser) |
+| `--muted` | `#555761` | Secondary text (descriptions, footer) |
 | `--rule` | `rgba(22, 23, 29, 0.16)` | Thin separator between sections |
 
 Two extra colours exist only for form feedback on the dark panel: `#9BE3B0` (sent) and `#FFB3BE` (error).
@@ -77,7 +77,7 @@ Breakpoints (mobile first, `min-width`):
 
 **Hero** (`.hero`) — small location label, main title, intro text, three buttons (call, WhatsApp, "Écrire à / Schreiben an contact@valaisit.ch") and the sticker. Below 400px the e-mail button drops its "Écrire à / Schreiben an" prefix (`.btn-prefix`) so it stays on one line.
 
-**Sticker** (`.sticker`) — red, white bold text, rotated -4°. It carries the offer ("first diagnosis free") on the site and "coming soon" on the teaser. One per screen area; it is the only tilted element.
+**Sticker** (`.sticker`) — red, white bold text, rotated -4°. It carries the offer ("first diagnosis free"). One per screen area; it is the only tilted element.
 
 **Buttons** (`.btn`) — pill shape, 46px minimum height.
 - `.btn-solid`: ink background, the main action on a light background.
@@ -109,7 +109,7 @@ Each service has one animal, one picture and one pun per language. The pairing i
 - **Slogan shape:** a question about the problem, then a short first-person answer.
 - **Pictures:** portrait 3:4, 760px wide, WebP, shown uncropped with rounded corners. Same 3D illustration style and a Valais landscape in each. Originals live in `assets/images/` (not in the repository).
 - **Loops:** on the cards each picture is a 5-second silent loop (`media/anim-bouquetin.mp4`, `anim-marmotte.mp4`, `anim-mouton.mp4`, 834×1112) that starts from the still picture, which stays as its `poster`. The animal moves a little and looks at the viewer; the camera never moves.
-- **Group banners** (`.banner`, 16:9, 1600px wide WebP, rounded like the contact panel): `images/trio.webp` (the three together in a meadow, above "about"), `images/trio-chemin.webp` (the three on a trail toward the village, on the teaser) and `images/marmotte-404.webp` (the marmot lost with a map, on the 404 page).
+- **Group banners** (`.banner`, 16:9, 1600px wide WebP, rounded like the contact panel): `images/trio.webp` (the three together in a meadow, above "about") and `images/marmotte-404.webp` (the marmot lost with a map, on the 404 page).
 - New pictures and loops are made with Higgsfield from the three pictures above as references, so that the characters keep their faces. Originals are kept in `assets/images/higgsfield/` and `assets/videos/`.
 - **Card layout:** label, slogan, one line of detail. Below 760px the picture sits left (42%) and the text right; from 760px up the picture is on top in three columns.
 
@@ -130,14 +130,6 @@ Do not add scroll animations, fade-ins or hover effects on cards.
 - **Tone:** first person, warm, plain words, no jargon. Formal address (*Sie* / *vous*).
 - **French typography:** narrow no-break space (`&#8239;`) before `?`, `!` and `:`; typographic apostrophe `’`; en dash with spaces for asides.
 - **Buttons say what they do:** "079 305 53 50 anrufen", "Nachricht senden".
-
-## Coming-soon page
-
-`coming-soon.html` uses the same tokens and components, with three differences:
-
-- **Bilingual on one page:** the German line first, the French line right under it (`.soon-fr`, or a `<span lang="fr">` in muted colour inside the card slogan).
-- **Teaser only:** the three loops with the question half of each slogan, then the trail banner above "Hilfe ist unterwegs / Les renforts arrivent"; no answers, no contact details, no links.
-- **Sticker text:** "Bald da! / Bientôt là !".
 
 ## Accessibility
 

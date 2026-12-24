@@ -2,6 +2,20 @@
 
 All notable changes to the valaisit.ch website, newest first. See [VERSIONING.md](VERSIONING.md) for how versions are numbered and published.
 
+## 1.2.0 — 2026-12-24
+
+**The site is open**
+
+- valaisit.ch now opens the full site straight away, in German or French depending on the browser. The "coming soon" page is gone.
+
+**Printed notices**
+
+- The trio notice now also comes in A5, with the same content as the A4: two copies on one A4 sheet, to cut in the middle.
+- The dark contact panel on every notice now shows WhatsApp, the e-mail address contact@valaisit.ch, the website address and a QR code that leads to valaisit.ch.
+- The "first diagnosis free" sticker sits beside the introduction, as on the website, and the introduction is shorter.
+- The tear-off strips now also say "IT Support", for English speakers.
+- The footer of the website shows v1.2.0.
+
 ## 1.0.2 — 2026-12-24
 
 **Contact**

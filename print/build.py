@@ -1,8 +1,10 @@
 """Build the printed notices (Aushang / annonce) of ValaisIT.ch.
 
 Makes 8 A4 notices with 10 tear-off strips each: the trio and one notice per
-character, in German and in French. The character notices also come in A5, with
-7 strips and less text, two copies side by side on a landscape A4 sheet. Texts,
+character, in German and in French. Every notice also comes in A5, with 7 strips,
+two copies side by side on a landscape A4 sheet: the trio with the same content
+and smaller pictures, the characters with less text. The contact panel carries a
+QR code to the website, made with segno (pip install segno). Texts,
 colours and pictures follow the website (design-system.md); change them there
 first, then here.
 
@@ -12,6 +14,8 @@ first, then here.
 HTML goes to print/build/, PDFs to print/pdf/ (neither is in the repository).
 The PDFs need Python Playwright with a Chromium browser:
     pip install playwright && python -m playwright install chromium
+Without Playwright, Chrome can print each HTML page to PDF at the right size
+(chrome --headless --print-to-pdf), since every page sets its own @page size.
 
 Fonts come from Google Fonts, as on the site, so rendering needs a network
 connection. Offline, pass --fonts DIR with Space Grotesk 700 and Inter
@@ -30,6 +34,10 @@ PAPER, INK, RED, WHITE = "#F5F3EE", "#16171D", "#C8102E", "#FFFFFF"
 DISPLAY = "font-family: 'Space Grotesk', Inter, sans-serif"
 
 PHONE = "079 305 53 50"
+SITE = "valaisit.ch"
+SITE_URL = "https://valaisit.ch"
+REACH = f"WhatsApp · contact@{SITE} · {SITE}"
+STRIP_EN = "IT Support"  # English line on every tear-off strip, for visitors
 NNBSP = "&#8239;"  # narrow no-break space before ? ! : in French
 
 # Sheet sizes in CSS pixels (96 per inch)
@@ -49,12 +57,9 @@ T = {
         "names": {"trio": "Trio", "bouquetin": "Steinbock", "marmotte": "Murmeltier", "mouton": "Schaf"},
         "kicker": "Guttet, Susten, Leukerbad &amp; Umgebung",
         "h1": f'Lokale Computer<span style="color: {RED}">hilfe</span>',
-        "lede": "Ehemaliger PostFinance-Informatiker hilft Ihnen bei Computer, Handy und KI – "
-                "geduldig, verständlich und gleich um die Ecke.",
-        "lede_a5": "Ehemaliger PostFinance-Informatiker hilft Ihnen geduldig, verständlich und gleich um die Ecke.",
+        "lede": "Ehemaliger PostFinance-Informatiker hilft Ihnen geduldig, verständlich und gleich um die Ecke.",
         "more": "Ausserdem",
         "pills": ["Webseiten", "Sicherheit", "Neues Gerät"],
-        "modes": "Bei Ihnen zu Hause · Telefon · WhatsApp · Fernwartung",
         "sticker": "Erste Diagnose<br>gratis und unverbindlich",
         "strip": "Computerhilfe",
         "chars": {
@@ -74,13 +79,10 @@ T = {
         "names": {"trio": "Trio", "bouquetin": "Bouquetin", "marmotte": "Marmotte", "mouton": "Mouton"},
         "kicker": "Guttet, Susten, Leukerbad &amp; environs",
         "h1": f'<span style="color: {RED}">Aide</span> informatique locale',
-        "lede": "Ancien informaticien de PostFinance, je vous aide avec votre ordinateur, votre téléphone "
-                "et l’intelligence artificielle – avec patience, en mots simples et à deux pas de chez vous.",
-        "lede_a5": "Ancien informaticien de PostFinance, je vous aide avec patience, en mots simples "
-                   "et à deux pas de chez vous.",
+        "lede": "Ancien informaticien de PostFinance, je vous aide avec patience, en mots simples "
+                "et à deux pas de chez vous.",
         "more": "Et aussi",
         "pills": ["Sites web", "Sécurité", "Nouvel appareil"],
-        "modes": "Chez vous · Téléphone · WhatsApp · À distance",
         "sticker": "Premier diagnostic<br>gratuit et sans engagement",
         "strip": "Aide informatique",
         "chars": {
@@ -113,32 +115,69 @@ def strip(L, cut=True):
     return (f'<div style="display: flex; align-items: center; justify-content: center; box-sizing: border-box; '
             f'{border}">'
             f'<div style="writing-mode: vertical-rl; transform: rotate(180deg); display: flex; flex-direction: column; '
-            f'justify-content: center; gap: 3px; white-space: nowrap; text-align: center">'
-            f'<div style="{DISPLAY}; font-weight: 700; font-size: 15px; color: {RED}">{L["strip"]}</div>'
+            f'justify-content: center; gap: 2px; white-space: nowrap; text-align: center">'
+            f'<div style="{DISPLAY}; font-weight: 700; font-size: 15px; line-height: 1.1; color: {RED}">{L["strip"]}</div>'
+            f'<div style="{DISPLAY}; font-weight: 700; font-size: 12px; line-height: 1.1; color: {RED}">{STRIP_EN}</div>'
             f'<div style="font-weight: 700; font-size: 18px">{PHONE}</div>'
             f'<div style="font-weight: 600; font-size: 13px">Valais<span style="color: {RED}">IT</span>.ch</div>'
             f'</div></div>')
 
 
+def qr(size):
+    """QR code to the website, dark on a white rounded tile (scanners need dark on light)."""
+    import segno
+    uri = segno.make(SITE_URL, error="m").svg_data_uri(border=0, dark=INK)
+    pad = round(size * 0.1)
+    return (f'<div style="flex: 0 0 auto; background: {WHITE}; border-radius: {round(size * 0.16)}px; padding: {pad}px; line-height: 0">'
+            f'<img src="{uri}" alt="QR code: {SITE}" style="width: {size}px; height: {size}px; display: block"></div>')
+
+
+def sticker(L, size):
+    return (f'<div style="flex: 0 0 auto; background: {RED}; color: {WHITE}; border-radius: 14px; padding: {round(size * 0.65)}px {round(size * 0.8)}px; '
+            f'{DISPLAY}; font-weight: 700; font-size: {size}px; line-height: 1.2; text-align: center; white-space: nowrap; '
+            f'transform: rotate(-4deg); margin-right: 6px">{L["sticker"]}</div>')
+
+
+def kicker_row(L, size, logo):
+    """Location on the left, the logo on the right."""
+    return f'''<div style="display: flex; justify-content: space-between; align-items: center; gap: 12px">
+{label(L["kicker"], size)}
+<div style="{DISPLAY}; font-weight: 700; font-size: {logo}px; white-space: nowrap">Valais<span style="color: {RED}">IT</span>.ch</div>
+</div>'''
+
+
+def intro(L, lede_size, sticker_size, gap):
+    """Intro text with the red sticker beside it, as on the website."""
+    return f'''<div style="display: flex; align-items: center; justify-content: space-between; gap: {gap}px">
+<p style="margin: 0; font-size: {lede_size}px; line-height: 1.38">{L["lede"]}</p>
+{sticker(L, sticker_size)}
+</div>'''
+
+
 def header(L, h1size):
     return f'''<div style="display: flex; flex-direction: column; gap: 12px">
-<div style="display: flex; justify-content: space-between; align-items: center">
-{label(L["kicker"], 14)}
-<div style="{DISPLAY}; font-weight: 700; font-size: 19px">Valais<span style="color: {RED}">IT</span>.ch</div>
-</div>
+{kicker_row(L, 14, 19)}
 <h1 style="margin: 6px 0 0; {DISPLAY}; font-weight: 700; font-size: {h1size}px; line-height: 0.98; letter-spacing: -0.035em">{L["h1"]}</h1>
-<p style="margin: 0; font-size: 19px; line-height: 1.4; max-width: 660px">{L["lede"]}</p>
+{intro(L, 19, 16, 32)}
+</div>'''
+
+
+def panel(L, name, phone, reach, qr_size, radius, padding):
+    """The dark contact block: name, phone number, the other ways to reach me, and the QR code."""
+    return f'''<div style="background: {INK}; color: {WHITE}; border-radius: {radius}px; padding: {padding}; display: flex; justify-content: space-between; align-items: center; gap: 16px">
+<div style="display: flex; flex-direction: column; gap: {round(reach * 0.45)}px; min-width: 0">
+<div style="{DISPLAY}; font-weight: 700; white-space: nowrap">
+<div style="font-size: {name}px; line-height: 1.2">Philippe Noth</div>
+<div style="font-size: {phone}px; line-height: 1.05; letter-spacing: -0.02em">{PHONE}</div>
+</div>
+<div style="font-size: {reach}px; font-weight: 500; white-space: nowrap; opacity: .9">{REACH}</div>
+</div>
+{qr(qr_size)}
 </div>'''
 
 
 def contact(L):
-    return f'''<div style="background: {INK}; color: {WHITE}; border-radius: 28px; padding: 20px 24px; display: flex; justify-content: space-between; align-items: center; gap: 16px">
-<div style="display: flex; flex-direction: column; gap: 5px">
-<div style="font-size: 15px; font-weight: 500; white-space: nowrap">{L["modes"]}</div>
-<div style="{DISPLAY}; font-weight: 700; font-size: 30px; line-height: 1.05; letter-spacing: -0.02em; white-space: nowrap">Philippe Noth · {PHONE}</div>
-</div>
-<div style="background: {RED}; color: {WHITE}; border-radius: 14px; padding: 10px 13px; {DISPLAY}; font-weight: 700; font-size: 16px; line-height: 1.2; text-align: center; white-space: nowrap; transform: rotate(-4deg); margin-right: 6px">{L["sticker"]}</div>
-</div>'''
+    return panel(L, 20, 34, 15, 78, 28, "20px 22px 20px 26px")
 
 
 def page(L, inner, title):
@@ -203,41 +242,12 @@ def single(L, lang, k):
     return page(L, inner, L["names"][k])
 
 
-def half(L, lang, k):
-    """One A5 notice: same strips as on A4 (21 x 45 mm), 7 instead of 10."""
-    tag, slogan, detail, alt = L["chars"][k]
-    others = [L["chars"][o][0] for o in ORDER if o != k]
-    h1size = 51 if lang == "de" else 45
+def a5_frame(L, inner, padding):
+    """One A5 copy: content on top, then 7 strips of the same size as on A4 (21 x 45 mm)."""
     strips = "".join(strip(L, cut=i < 6) for i in range(7))
     return f'''<div style="flex: 1 1 0; min-width: 0; height: 794px; display: flex; flex-direction: column">
-<div style="height: 624px; box-sizing: border-box; padding: 26px 28px 20px; display: flex; flex-direction: column; justify-content: space-between">
-<div style="display: flex; flex-direction: column; gap: 9px">
-<div style="display: flex; justify-content: space-between; align-items: center">
-{label(L["kicker"])}
-<div style="{DISPLAY}; font-weight: 700; font-size: 18px">Valais<span style="color: {RED}">IT</span>.ch</div>
-</div>
-<h1 style="margin: 2px 0 0; {DISPLAY}; font-weight: 700; font-size: {h1size}px; line-height: 0.98; letter-spacing: -0.035em; white-space: nowrap">{L["h1"]}</h1>
-<p style="margin: 0; font-size: 17px; line-height: 1.35">{L["lede_a5"]}</p>
-</div>
-<div style="display: flex; gap: 20px; align-items: center">
-<div style="flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 10px">
-{label(tag, 12)}
-<div style="{DISPLAY}; font-weight: 700; font-size: 25px; line-height: 1.12; letter-spacing: -0.02em">{slogan}</div>
-<div style="font-size: 16px; line-height: 1.4">{detail}</div>
-</div>
-<div style="flex: 0 0 204px; height: 272px; border-radius: 20px; overflow: hidden">{picture(k, alt, "width: 204px; height: 272px")}</div>
-</div>
-<div style="display: flex; align-items: center; gap: 8px">
-<div style="margin-right: 4px">{label(L["more"], 12)}</div>
-{"".join(pill(p, 14) for p in others)}
-</div>
-<div style="background: {INK}; color: {WHITE}; border-radius: 24px; padding: 14px 18px 14px 22px; display: flex; justify-content: space-between; align-items: center; gap: 12px">
-<div style="display: flex; flex-direction: column; gap: 3px; {DISPLAY}; font-weight: 700; white-space: nowrap">
-<div style="font-size: 18px; line-height: 1.2">Philippe Noth</div>
-<div style="font-size: 34px; line-height: 1.05; letter-spacing: -0.02em">{PHONE}</div>
-</div>
-<div style="background: {RED}; border-radius: 14px; padding: 9px 12px; {DISPLAY}; font-weight: 700; font-size: 15px; line-height: 1.2; text-align: center; white-space: nowrap; transform: rotate(-4deg)">{L["sticker"]}</div>
-</div>
+<div style="height: 624px; box-sizing: border-box; padding: {padding}; display: flex; flex-direction: column; justify-content: space-between">
+{inner}
 </div>
 <div style="height: 170px; box-sizing: border-box; background: {WHITE}; border-top: 2px dashed {INK}; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr))">
 {strips}
@@ -245,9 +255,62 @@ def half(L, lang, k):
 </div>'''
 
 
-def a5_sheet(L, lang, k):
+def a5_header(L, h1size, kicker, logo, lede, stk):
+    return f'''<div style="display: flex; flex-direction: column; gap: 8px">
+{kicker_row(L, kicker, logo)}
+<h1 style="margin: 2px 0 0; {DISPLAY}; font-weight: 700; font-size: {h1size}px; line-height: 0.98; letter-spacing: -0.035em; white-space: nowrap">{L["h1"]}</h1>
+{intro(L, lede, stk, 16)}
+</div>'''
+
+
+def half(L, lang, k):
+    """One A5 character notice."""
+    tag, slogan, detail, alt = L["chars"][k]
+    others = [L["chars"][o][0] for o in ORDER if o != k]
+    h1size = 51 if lang == "de" else 45
+    inner = a5_header(L, h1size, 11, 17, 15.5, 13) + f'''
+<div style="display: flex; gap: 20px; align-items: center">
+<div style="flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 10px">
+{label(tag, 12)}
+<div style="{DISPLAY}; font-weight: 700; font-size: 25px; line-height: 1.12; letter-spacing: -0.02em">{slogan}</div>
+<div style="font-size: 16px; line-height: 1.4">{detail}</div>
+</div>
+<div style="flex: 0 0 192px; height: 256px; border-radius: 20px; overflow: hidden">{picture(k, alt, "width: 192px; height: 256px")}</div>
+</div>
+<div style="display: flex; align-items: center; gap: 8px">
+<div style="margin-right: 4px">{label(L["more"], 12)}</div>
+{"".join(pill(p, 14) for p in others)}
+</div>
+{panel(L, 16, 30, 12.5, 60, 22, "14px 16px 14px 20px")}'''
+    return a5_frame(L, inner, "24px 28px 18px")
+
+
+def trio_half(L, lang):
+    """The trio notice in A5: same content as A4, smaller pictures and type."""
+    cards = []
+    for k in ORDER:
+        tag, slogan, detail, alt = L["chars"][k]
+        cards.append(f'''<div style="display: flex; flex-direction: column; gap: 6px">
+<div style="width: 128px; height: 171px; border-radius: 14px; overflow: hidden">{picture(k, alt, "width: 128px; height: 171px")}</div>
+<div style="margin-top: 2px">{label(tag, 9.5)}</div>
+<div style="{DISPLAY}; font-weight: 700; font-size: 13px; line-height: 1.15">{slogan}</div>
+<div style="font-size: 10.5px; line-height: 1.35">{detail}</div>
+</div>''')
+    h1size = 49 if lang == "de" else 41
+    inner = a5_header(L, h1size, 10, 15, 13.5, 11.5) + f'''
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; align-items: start">
+{"".join(cards)}
+</div>
+<div style="display: flex; align-items: center; gap: 6px">
+<div style="margin-right: 3px">{label(L["more"], 10)}</div>
+{"".join(pill(p, 11.5) for p in L["pills"])}
+</div>
+{panel(L, 14, 26, 11, 52, 20, "12px 14px 12px 18px")}'''
+    return a5_frame(L, inner, "20px 24px 14px")
+
+
+def a5_sheet(copy):
     """Two A5 copies on a landscape A4 sheet, with a cutting line between them."""
-    copy = half(L, lang, k)
     return f'''<div style="position: relative; width: 1123px; height: 794px; display: flex; background: {PAPER}; color: {INK}; font-family: Inter, system-ui, sans-serif; overflow: hidden">
 {copy}
 {copy}
@@ -295,7 +358,8 @@ def build_html(font_dir):
     for lang, L in T.items():
         pages = [("trio", "", A4, trio(L, lang))]
         pages += [(k, "", A4, single(L, lang, k)) for k in ORDER]
-        pages += [(k, "_A5", A4_LANDSCAPE, a5_sheet(L, lang, k)) for k in ORDER]
+        pages += [("trio", "_A5", A4_LANDSCAPE, a5_sheet(trio_half(L, lang)))]
+        pages += [(k, "_A5", A4_LANDSCAPE, a5_sheet(half(L, lang, k))) for k in ORDER]
         for key, suffix, size, body in pages:
             name = L["file"].format(L["names"][key]) + suffix
             path = BUILD / f"{name}.html"
