@@ -11,14 +11,14 @@ The paper twin of the website: A4 and A5 notices with tear-off strips, to hang i
 | Marmot — phones | `Aushang_Computerhilfe_Murmeltier` | `Annonce_Aide_informatique_Marmotte` |
 | Sheep — AI | `Aushang_Computerhilfe_Schaf` | `Annonce_Aide_informatique_Mouton` |
 
-Each notice has the location label, the title, the intro text, the character card(s), the extra services, the dark contact panel with the red sticker, and ten strips with "Computerhilfe" / "Aide informatique", the phone number and ValaisIT.ch.
+Each notice has the location label, the title, the short intro text with the red sticker beside it, the character card(s), the extra services, the dark contact panel (name, phone number, "WhatsApp · contact@valaisit.ch · valaisit.ch" and a QR code to valaisit.ch), and ten strips with "Computerhilfe" / "Aide informatique", "IT Support" for English speakers, the phone number and ValaisIT.ch.
 
-The six character notices also come in **A5**, for boards with little room: same file name with `_A5` at the end. Each PDF is a landscape A4 sheet with two copies side by side. A5 has seven strips of the same size as on A4, a shorter intro text (`lede_a5`), only the two other characters as extra services, and no line with the ways to get help. The trio is A4 only: its texts would be too small.
+All eight notices also come in **A5**, for boards with little room: same file name with `_A5` at the end. Each PDF is a landscape A4 sheet with two copies side by side, and A5 has seven strips of the same size as on A4. The trio A5 has the same content as the A4, with smaller pictures and type. The character A5 notices list only the two other characters as extra services.
 
 ## Building
 
 ```powershell
-pip install playwright
+pip install segno playwright
 python -m playwright install chromium
 python print/build.py
 ```

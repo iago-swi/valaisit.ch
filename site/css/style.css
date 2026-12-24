@@ -315,26 +315,6 @@ button, input, textarea { font: inherit; color: inherit; }
 }
 .site-footer a { text-underline-offset: 3px; }
 
-/* ============ 11b. COMING SOON (coming-soon.html) ============ */
-/* Bilingual teaser: German line first, French line right under it. */
-.soon-fr {
-  font-family: var(--display);
-  font-weight: 700;
-  font-size: clamp(1.375rem, 4.4vw, 2.5rem);
-  line-height: 1.05;
-  letter-spacing: -0.025em;
-}
-.hero .label span { white-space: nowrap; }
-.soon-trio h2 span { display: block; color: var(--muted); text-wrap: balance; }
-.soon-close {
-  font-family: var(--display);
-  font-weight: 700;
-  font-size: clamp(1.625rem, 4.8vw, 3rem);
-  line-height: 1.05;
-  letter-spacing: -0.03em;
-}
-.soon-close span { display: block; color: var(--red); }
-
 /* ============ 12. MOTION ============ */
 /* one moment only: the sticker gets slapped onto the page */
 @keyframes stamp {
@@ -378,8 +358,7 @@ button, input, textarea { font: inherit; color: inherit; }
 /* Character cards play a short silent loop (media/*.mp4, poster = the still picture).
    js/script.js pauses them for visitors who prefer reduced motion. */
 .trio-figure video { display: block; width: 100%; height: 100%; object-fit: cover; }
-/* Wide illustration of the three characters together (about section, teaser, 404). */
+/* Wide illustration of the three characters together (about section, 404). */
 .banner { margin: 0 0 clamp(28px, 4vw, 48px); border-radius: var(--radius); overflow: hidden; background: #9CC3E6; }
 .banner img { width: 100%; height: auto; }
 .banner-404 { max-width: 560px; }
-.soon-close { margin-top: 0; }

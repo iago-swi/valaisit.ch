@@ -12,8 +12,6 @@ Static, bilingual (DE / FR), no framework, no build step. Pure HTML and CSS, a f
 
 <p align="center">
   <img src="docs/screenshots/mobile-home.png" alt="Mobile view of the French homepage" width="32%">
-  &nbsp;&nbsp;
-  <img src="docs/screenshots/coming-soon.png" alt="Bilingual coming-soon teaser page" width="60%">
 </p>
 
 ## Design
@@ -34,8 +32,7 @@ Below 760 px each character card is a row (picture left, text right); from 760 p
 /
 ├── site/                  # The website: this folder, and only this one, goes on the server
 │   ├── index.html         # Fallback redirect (browser language → de/ or fr/)
-│   ├── coming-soon.html   # Bilingual teaser, shown while the service is not open
-│   ├── .htaccess          # Coming-soon mode, language redirect, 404
+│   ├── .htaccess          # Language redirect, 404
 │   ├── 404.html
 │   ├── contact.php        # Contact form handler (sends an e-mail)
 │   ├── css/style.css      # Single stylesheet, design tokens at the top
@@ -55,17 +52,13 @@ The full layout and its rules are in [PROJECT_STRUCTURE.md](PROJECT_STRUCTURE.md
 
 The A4 and A5 notices with tear-off strips that hang in the village are generated from `print/build.py`, in German and French, with the same texts and pictures as the site. See [print/README.md](print/README.md).
 
-## Coming-soon mode
-
-While the service is not open yet, the block marked `COMING SOON MODE` at the top of `site/.htaccess` shows `coming-soon.html` at the root address and sends every other page back to it. Delete that block to open the full site.
-
 ## Running locally
 
 ```powershell
 php -S localhost:8123 -t site
 ```
 
-Then open <http://localhost:8123>, or <http://localhost:8123/coming-soon.html> for the teaser. PHP's built-in server ignores `.htaccess`, so the coming-soon mode is not active locally. The contact form needs a mail server, so locally it shows its error message.
+Then open <http://localhost:8123>. PHP's built-in server ignores `.htaccess`, so the language redirect at the root is done by the small script in `index.html` instead. The contact form needs a mail server, so locally it shows its error message.
 
 ## Deploying
 
