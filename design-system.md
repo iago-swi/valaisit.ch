@@ -102,7 +102,7 @@ Each service has one animal, one picture and one pun per language. The pairing i
 |---|---|---|---|---|
 | Ibex | Computers | `images/steinbock-laptop.webp` | Der Computer bockt? Ich bringe ihn zur Vernunft. | Votre ordi vous rend chèvre ? Je le calme. |
 | Marmot | Phones | `images/murmeltier-handy.webp` | Handy im Winterschlaf? Ich wecke es auf. | Votre natel hiberne ? Je le réveille. |
-| Valais Blacknose sheep | Introduction to AI | `images/schaf-tablet.webp` | KI, eine verstrickte Sache? Ich entwirre sie mit Ihnen. | L'IA vous embrouille ? Je la détricote avec vous. |
+| Valais Blacknose sheep | Introduction to AI | `images/schaf-tablet.webp` | KI verstrickt? Ich entwirre sie mit Ihnen. | L'IA vous embrouille ? Je la détricote avec vous. |
 
 - **The pun belongs to the animal**, not to the device: the ibex bucks (*bocken*, *rendre chèvre*), the marmot hibernates, the sheep knits and unravels wool (*verstrickt*, *détricoter*). If a picture changes, keep that link.
 - **Order:** ibex, marmot, sheep.
