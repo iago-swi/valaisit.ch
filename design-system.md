@@ -68,7 +68,7 @@ Breakpoints (mobile first, `min-width`):
 |---|---|
 | 640px | Wider gutter, phone number appears in the header, lists go to two columns |
 | 760px | Character cards go from rows to three columns; in the contact panel the sticker moves to the top right and the form spreads over the full width (name and phone/e-mail side by side) |
-| 900px | Sticker moves beside the intro text, the three hero buttons share one row below it; the three "also" services sit in one row under their label; "about" becomes two columns |
+| 900px | Sticker moves beside the intro text, the three hero buttons share one row below it; the three "also" services sit in one row under their label; in "about" the heading spans the full width and the two paragraphs sit side by side below it |
 | 1024px | The four "ways" sit in one row |
 
 ## Components
@@ -100,7 +100,7 @@ Each service has one animal, one picture and one pun per language. The pairing i
 
 | Animal | Service | Picture | German slogan | French slogan |
 |---|---|---|---|---|
-| Ibex | Computers | `images/steinbock-laptop.webp` | Der Computer bockt? Ich bringe ihn zur Vernunft. | Votre ordinateur vous rend chèvre ? Je le ramène à la raison. |
+| Ibex | Computers | `images/steinbock-laptop.webp` | Der Computer bockt? Ich bringe ihn zur Vernunft. | Votre ordi vous rend chèvre ? Je le calme. |
 | Marmot | Phones | `images/murmeltier-handy.webp` | Handy im Winterschlaf? Ich wecke es auf. | Votre natel hiberne ? Je le réveille. |
 | Valais Blacknose sheep | Introduction to AI | `images/schaf-tablet.webp` | KI, eine verstrickte Sache? Ich entwirre sie mit Ihnen. | L'IA vous embrouille ? Je la détricote avec vous. |
 
