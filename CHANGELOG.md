@@ -2,6 +2,13 @@
 
 All notable changes to the valaisit.ch website, newest first. See [VERSIONING.md](VERSIONING.md) for how versions are numbered and published.
 
+## 1.4.1 — 2026-12-24
+
+- Shorter German slogan for the sheep: "KI verstrickt? Ich entwirre sie mit Ihnen." It now fits on two lines on the printed notices too.
+- Shorter text on the AI card: "ChatGPT & Cie au quotidien – pour chatter, mais aussi pour créer ou automatiser." / "ChatGPT & Co. im Alltag – zum Chatten, aber auch zum Gestalten und Automatisieren."
+- The printed notices carry the same new texts.
+- The footer shows v1.4.1.
+
 ## 1.4.0 — 2026-12-24
 
 - New French slogan for the ibex: "Votre ordi vous rend chèvre ? Je le calme." It now fits on two lines, like the other two.
