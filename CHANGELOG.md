@@ -2,6 +2,14 @@
 
 All notable changes to the valaisit.ch website, newest first. See [VERSIONING.md](VERSIONING.md) for how versions are numbered and published.
 
+## 1.4.0 — 2026-12-24
+
+- New French slogan for the ibex: "Votre ordi vous rend chèvre ? Je le calme." It now fits on two lines, like the other two.
+- The computer card also mentions other applications, and the AI card now speaks of ChatGPT, Claude and Nano Banana, to chat but also to create.
+- The "About me" section is better balanced: the heading runs across the full width, with the two paragraphs side by side below it, and less empty space before the contact panel.
+- The printed notices carry the same new texts.
+- The footer shows v1.4.0.
+
 ## 1.2.0 — 2026-12-24
 
 **The site is open**
