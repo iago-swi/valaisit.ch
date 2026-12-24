@@ -3,8 +3,8 @@
 // Sends the message by e-mail. Answers with JSON when called by js/script.js,
 // or with a small confirmation page when JavaScript is off.
 
-const MAIL_TO   = 'it@noth.ch';
-const MAIL_FROM = 'no-reply@valaisit.ch';   // must be an address of the hosting domain
+const MAIL_TO   = 'contact@valaisit.ch';
+const MAIL_FROM = 'contact@valaisit.ch';    // must be an address of the hosting domain
 
 $texts = [
   'de' => [
