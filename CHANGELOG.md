@@ -2,6 +2,10 @@
 
 All notable changes to the valaisit.ch website, newest first. See [VERSIONING.md](VERSIONING.md) for how versions are numbered and published.
 
+## 0.1.1 — 2026-12-24
+
+- The footer of every page now shows which version of the site is online, for example "valaisit.ch v0.1.1, 2026".
+
 ## 0.1.0 — 2026-12-17
 
 First version of the website.

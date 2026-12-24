@@ -16,7 +16,8 @@ Each version has:
 
 - a tag `vX.Y.Z` on the merge commit in `main`;
 - a section in `CHANGELOG.md`, newest first, written for visitors in plain language;
-- a GitHub release named after the version, with that changelog section as its notes.
+- a GitHub release named after the version, with that changelog section as its notes;
+- its number in the footer of `site/de/index.html`, `site/fr/index.html` and `site/coming-soon.html`, as `valaisit.ch vX.Y.Z, YEAR`, so that anyone can see which version is online.
 
 ## How a version is published
 
