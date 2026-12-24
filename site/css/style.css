@@ -160,19 +160,24 @@ button, input, textarea { font: inherit; color: inherit; }
   letter-spacing: -0.035em;
   hyphens: manual;
 }
+/* Intro, buttons and sticker. Small screens: one column (intro, buttons, sticker).
+   From 900px: the sticker sits beside the intro and the three buttons use the full width below. */
 .hero-row {
-  display: flex;
-  flex-direction: column;
-  gap: 28px;
+  display: grid;
+  grid-template-areas: "lede" "cta" "sticker";
+  gap: 24px;
   margin-top: clamp(20px, 3vw, 32px);
 }
+.hero-row .lede { grid-area: lede; }
 .lede {
   font-size: clamp(1.0625rem, 1.9vw, 1.3125rem);
   line-height: 1.4;
   max-width: 31em;
 }
-.cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
-.hero .sticker { align-self: flex-start; margin-left: 6px; }
+.cta-row { grid-area: cta; display: flex; flex-wrap: wrap; gap: 12px; }
+/* Below 400px the e-mail button drops its "Écrire à" / "Schreiben an" prefix so it stays on one line; the icon says it. */
+@media (max-width: 399px) { .btn-prefix { display: none; } }
+.hero .sticker { grid-area: sticker; justify-self: start; align-self: start; margin: 4px 0 0 6px; }
 
 /* ============ 6. TRIO (ibex, marmot, sheep) ============ */
 /* Below 760px each card is a row: picture left, text right. From 760px: three columns. */
@@ -212,6 +217,7 @@ button, input, textarea { font: inherit; color: inherit; }
   background: var(--white);
   font-weight: 600;
   font-size: 1rem;
+  white-space: nowrap;
 }
 .also-list p { margin-top: 10px; color: var(--muted); }
 
@@ -258,7 +264,8 @@ button, input, textarea { font: inherit; color: inherit; }
 .contact-panel .btn-line { border-color: var(--white); color: var(--white); }
 @media (hover: hover) { .contact-panel .btn-line:hover { background: var(--white); color: var(--ink); } }
 .contact-panel :focus-visible { outline-color: var(--white); }
-.contact-note { margin-top: 28px; }
+/* Name, phone and buttons on the left; the sticker on the right from 760px (below them on small screens). */
+.contact-head { display: grid; gap: 28px; }
 .contact-note .sticker { font-size: 1rem; }
 
 .contact-form {
@@ -287,6 +294,14 @@ button, input, textarea { font: inherit; color: inherit; }
 .form-status[data-state="error"] { color: #FFB3BE; }
 .contact-form .btn { justify-self: start; }
 .contact-form .btn[disabled] { opacity: .6; cursor: progress; }
+/* From 760px the form uses the full width: name and phone/e-mail side by side, the message below. */
+@media (min-width: 760px) {
+  .contact-head { grid-template-columns: 1fr auto; align-items: start; }
+  .contact-head .sticker { display: inline-block; margin: 8px 8px 0 0; }
+  .contact-form { grid-template-columns: 1fr 1fr; column-gap: 20px; }
+  .contact-form > * { grid-column: 1 / -1; }
+  .contact-form > .field-half { grid-column: auto; }
+}
 
 /* ============ 11. FOOTER ============ */
 .site-footer {
@@ -347,13 +362,10 @@ button, input, textarea { font: inherit; color: inherit; }
   .trio-figure { border-radius: 24px; }
 }
 @media (min-width: 900px) {
+  .hero-row { grid-template-columns: 1fr auto; grid-template-areas: "lede sticker" "cta cta"; column-gap: 40px; }
+  .hero .sticker { justify-self: end; align-self: center; margin: 0 12px 0 0; }
   .also-list { grid-template-columns: repeat(3, 1fr); }
-  .hero-row { flex-direction: row; align-items: flex-end; justify-content: space-between; }
-  .hero .sticker { align-self: flex-end; margin: 0 12px 10px 0; flex-shrink: 0; }
-  .also { grid-template-columns: 180px 1fr; }
-  .also > .label { padding-top: 12px; }
   .about { grid-template-columns: 1fr 1fr; gap: 48px; }
-  .contact-panel { grid-template-columns: 1fr 1fr; gap: 48px; align-items: start; }
 }
 @media (min-width: 1024px) {
   .ways-list { grid-template-columns: repeat(4, 1fr); }

@@ -67,15 +67,15 @@ Breakpoints (mobile first, `min-width`):
 | From | What changes |
 |---|---|
 | 640px | Wider gutter, phone number appears in the header, lists go to two columns |
-| 760px | Character cards go from rows to three columns |
-| 900px | Sticker moves beside the intro text; "also", "about" and contact become two columns |
+| 760px | Character cards go from rows to three columns; in the contact panel the sticker moves to the top right and the form spreads over the full width (name and phone/e-mail side by side) |
+| 900px | Sticker moves beside the intro text, the three hero buttons share one row below it; the three "also" services sit in one row under their label; "about" becomes two columns |
 | 1024px | The four "ways" sit in one row |
 
 ## Components
 
 **Header** (`.site-header`) — brand "Valais<span>IT</span>.ch" with "IT" in red, phone number, and the DE/FR switch (`.lang-switch`, current language filled with ink).
 
-**Hero** (`.hero`) — small location label, main title, intro text, call and WhatsApp buttons, and the sticker.
+**Hero** (`.hero`) — small location label, main title, intro text, three buttons (call, WhatsApp, "Écrire à / Schreiben an contact@valaisit.ch") and the sticker. Below 400px the e-mail button drops its "Écrire à / Schreiben an" prefix (`.btn-prefix`) so it stays on one line.
 
 **Sticker** (`.sticker`) — red, white bold text, rotated -4°. It carries the offer ("first diagnosis free") on the site and "coming soon" on the teaser. One per screen area; it is the only tilted element.
 
@@ -86,11 +86,11 @@ Breakpoints (mobile first, `min-width`):
 
 **Character cards** (`.trio`) — see the next section.
 
-**Pills** (`.pill`) — white, 2px ink outline. Used for the extra services in the "also" section, each followed by one muted sentence.
+**Pills** (`.pill`) — white, 2px ink outline. Used for the extra services in the "also" section, each followed by one muted sentence. A pill never wraps (`white-space: nowrap`), so every pill has the same height.
 
 **Ways list** (`.ways-list`) — four ways to get help, each with a line icon, a short heading and one sentence, separated by a 2px ink rule. No cards, no boxes.
 
-**Contact panel** (`.contact-panel`) — the dark block from the notice: ink background, white text, name and phone number in large type, action buttons, and the form on a `--coal` panel with white fields.
+**Contact panel** (`.contact-panel`) — the dark block from the notice: ink background, white text, name and phone number in large type, three buttons (call, WhatsApp, e-mail) with the sticker to their right, and below them the form on a `--coal` panel with white fields, using the full width.
 
 **Icons** — inline SVG, 24×24 viewBox, stroke only (`stroke-width: 2`, round caps and joins), `currentColor`. No icon font, no filled icons.
 

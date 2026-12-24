@@ -2,6 +2,23 @@
 
 All notable changes to the valaisit.ch website, newest first. See [VERSIONING.md](VERSIONING.md) for how versions are numbered and published.
 
+## 1.0.2 — 2026-12-24
+
+**Contact**
+
+- New e-mail address: contact@valaisit.ch. It is shown on the page, and messages sent with the contact form now arrive there.
+- At the top of the page, a third button next to the phone and WhatsApp buttons: "Écrire à contact@valaisit.ch" / "Schreiben an contact@valaisit.ch". The "first diagnosis free" sticker moved up beside the introduction, so the three buttons fit on one line.
+- The contact section is rearranged: call, WhatsApp and e-mail buttons in one row, the sticker on the right, and the form below across the full width, with name and phone or e-mail side by side.
+
+**Content**
+
+- The area served is now "Guttet, Susten, Leukerbad and the surrounding area".
+- The AI card now mentions "ChatGPT, Claude & Co."
+- The "And also" section has three services, with their label above them: websites, security (scams, dubious e-mails and fake websites, passwords) and new devices (advice before buying, moving your data). The "online tools" item is gone.
+- New text in "About me", which now also says that Philippe speaks English and Italian.
+- The sticker reads "gratuit et sans engagement" / "gratis und unverbindlich".
+- The footer shows the version number: valaisit.ch v1.0.2.
+
 ## 0.1.1 — 2026-12-24
 
 - The footer of every page now shows which version of the site is online, for example "valaisit.ch v0.1.1, 2026".
