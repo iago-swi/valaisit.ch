@@ -8,7 +8,7 @@ The site is the online twin of the printed notice (*Aushang*) that hangs in the 
 
 - **Friendly, local, a little funny.** The audience is village residents, many of them not at ease with technology. Nothing should look corporate or "techy".
 - **Paper, ink, one red.** A light paper background, near-black text, and Valais red as the only accent.
-- **The animals carry the humour.** Colour and playfulness come from the three illustrations; everything around them stays quiet.
+- **The animals carry the humour.** Colour and playfulness come from the two animal illustrations; everything around them stays quiet.
 - **Light theme only.** There is no dark mode.
 
 ## Colour tokens
@@ -41,7 +41,7 @@ Two families from Google Fonts: **Space Grotesk 700** (`--display`) and **Inter 
 |---|---|---|---|
 | Main title (`.hero h1`) | Space Grotesk 700 | `clamp(2.125rem, 8.6vw, 4.75rem)` | line-height 0.98, letter-spacing -0.035em |
 | Section heading (`.h2`) | Space Grotesk 700 | `clamp(1.5rem, 3vw, 2.125rem)` | line-height 1.1, max 20em wide |
-| Card slogan (`.trio h2`) | Space Grotesk 700 | `clamp(1.125rem, 2.1vw, 1.5rem)` | line-height 1.15 |
+| Card slogan (`.duo h2`) | Space Grotesk 700 | `clamp(1.125rem, 2.1vw, 1.5rem)` | line-height 1.15 |
 | Intro text (`.lede`) | Inter 400 | `clamp(1.0625rem, 1.9vw, 1.3125rem)` | max 31em wide |
 | Body | Inter 400 | `1rem` | line-height 1.55 |
 | Label (`.label`) | Inter 700 | `0.8125rem` (0.75rem on cards) | uppercase, letter-spacing 0.16em |
@@ -67,15 +67,15 @@ Breakpoints (mobile first, `min-width`):
 | From | What changes |
 |---|---|
 | 640px | Wider gutter, phone number appears in the header, lists go to two columns |
-| 760px | Character cards go from rows to three columns; in the contact panel the sticker moves to the top right and the form spreads over the full width (name and phone/e-mail side by side) |
-| 900px | Sticker moves beside the intro text, the three hero buttons share one row below it; the three "also" services sit in one row under their label; in "about" the heading spans the full width and the two paragraphs sit side by side below it |
+| 760px | Character cards go from rows to two columns side by side; in the contact panel the sticker moves to the top right and the form spreads over the full width (name and phone/e-mail side by side) |
+| 900px | Sticker moves beside the intro text, the three hero buttons share one row below it; the four "also" services sit in one row under their label; in "about" the heading spans the full width and the two paragraphs sit side by side below it |
 | 1024px | The four "ways" sit in one row |
 
 ## Components
 
 **Header** (`.site-header`) — brand "Valais<span>IT</span>.ch" with "IT" in red, phone number, and the DE/FR switch (`.lang-switch`, current language filled with ink).
 
-**Hero** (`.hero`) — small location label, main title, intro text, three buttons (call, WhatsApp, "Écrire à / Schreiben an contact@valaisit.ch") and the sticker. Below 400px the e-mail button drops its "Écrire à / Schreiben an" prefix (`.btn-prefix`) so it stays on one line.
+**Hero** (`.hero`) — small location label, main title with the portrait at its right, intro text, three buttons (call, WhatsApp, "Écrire à / E-Mail an contact@valaisit.ch") and the sticker. Below 400px the e-mail button drops its "Écrire à / E-Mail an" prefix (`.btn-prefix`) so it stays on one line.
 
 **Sticker** (`.sticker`) — red, white bold text, rotated -4°. It carries the offer ("first diagnosis free"). One per screen area; it is the only tilted element.
 
@@ -84,7 +84,7 @@ Breakpoints (mobile first, `min-width`):
 - `.btn-line`: outline, the secondary action.
 - `.btn-red`: red, the main action inside the dark contact panel.
 
-**Character cards** (`.trio`) — see the next section.
+**Character cards** (`.duo`) — see "The two characters" below.
 
 **Pills** (`.pill`) — white, 2px ink outline. Used for the extra services in the "also" section, each followed by one muted sentence. A pill never wraps (`white-space: nowrap`), so every pill has the same height.
 
@@ -94,31 +94,33 @@ Breakpoints (mobile first, `min-width`):
 
 **Icons** — inline SVG, 24×24 viewBox, stroke only (`stroke-width: 2`, round caps and joins), `currentColor`. No icon font, no filled icons.
 
-## The three characters
+## The two characters
 
-Each service has one animal, one picture and one pun per language. The pairing is fixed:
+Each main service has one animal, one picture and one pun per language. The pairing is fixed:
 
 | Animal | Service | Picture | German slogan | French slogan |
 |---|---|---|---|---|
-| Ibex | Computers | `images/steinbock-laptop.webp` | Der Computer bockt? Ich bringe ihn zur Vernunft. | Votre ordi vous rend chèvre ? Je le calme. |
-| Marmot | Phones | `images/murmeltier-handy.webp` | Handy im Winterschlaf? Ich wecke es auf. | Votre natel hiberne ? Je le réveille. |
-| Valais Blacknose sheep | Introduction to AI | `images/schaf-tablet.webp` | KI verstrickt? Ich entwirre sie mit Ihnen. | L'IA vous embrouille ? Je la détricote avec vous. |
+| Marmot | Artificial intelligence | `images/murmeltier-handy.webp` | Noch im KI-Winterschlaf? Ich wecke Sie auf. | En hibernation face à l'IA ? Je vous réveille. |
+| Valais Blacknose sheep | Computers | `images/schaf-laptop.webp` | Computer verknotet? Ich entwirre ihn. | Votre ordi, un sac de nœuds ? Je le détricote. |
 
-- **The pun belongs to the animal**, not to the device: the ibex bucks (*bocken*, *rendre chèvre*), the marmot hibernates, the sheep knits and unravels wool (*verstrickt*, *détricoter*). If a picture changes, keep that link.
-- **Order:** ibex, marmot, sheep.
-- **Slogan shape:** a question about the problem, then a short first-person answer.
-- **Pictures:** portrait 3:4, 760px wide, WebP, shown uncropped with rounded corners. Same 3D illustration style and a Valais landscape in each. Originals live in `assets/images/` (not in the repository).
-- **Loops:** on the cards each picture is a 5-second silent loop (`media/anim-bouquetin.mp4`, `anim-marmotte.mp4`, `anim-mouton.mp4`, 834×1112) that starts from the still picture, which stays as its `poster`. The animal moves a little and looks at the viewer; the camera never moves.
-- **Group banners** (`.banner`, 16:9, 1600px wide WebP, rounded like the contact panel): `images/trio.webp` (the three together in a meadow, above "about") and `images/marmotte-404.webp` (the marmot lost with a map, on the 404 page).
-- New pictures and loops are made with Higgsfield from the three pictures above as references, so that the characters keep their faces. Originals are kept in `assets/images/higgsfield/` and `assets/videos/`.
-- **Card layout:** label, slogan, one line of detail. Below 760px the picture sits left (42%) and the text right; from 760px up the picture is on top in three columns.
+- **The pun belongs to the animal**, not to the device: the marmot hibernates (*Winterschlaf*, *hibernation*), the sheep knits and unravels wool (*verknotet*, *entwirren*, *sac de nœuds*, *détricoter*). If a picture or service changes, keep that link. The ibex and its puns (*bocken*, *rendre chèvre*) are gone since the switch to two characters.
+- **Order:** marmot, sheep.
+- **Phones** are no longer a character of their own: "Smartphone Android" / "Android-Handy" is the first of the four extra services (pills).
+- **Slogan shape:** a question about the problem, then a short first-person answer. On the cards and notices the answer always starts on a new line (`<br>` after the question mark), so no word is left alone on the second line.
+- **Pictures:** 760px wide WebP exports of 3:4 originals in the same 3D illustration style, each with a Valais landscape. Originals live in `assets/images/` (not in the repository).
+- **Loops:** on the cards each picture is a 5-second silent loop (`media/anim-marmotte.mp4`, `media/anim-mouton-laptop.mp4`, 834×1112) that starts from the still picture, which stays as its `poster`. The animal moves a little; the camera never moves.
+- **Group banners** (`.banner`, 16:9, 1600px wide WebP, rounded like the contact panel): `images/duo.webp` (the marmot and the sheep together in a meadow, above "about"; also the source of the Open Graph image `images/og.jpg`) and `images/marmotte-404.webp` (the marmot lost with a map, on the 404 page).
+- New pictures and loops are made with Higgsfield from the pictures above as references, so that the characters keep their faces. Originals are kept in `assets/images/higgsfield/` and `assets/videos/`.
+- **Card layout** (`.duo`): label, slogan, one line of detail. Below 760px the picture sits left (42%, 3:4) and the text right; from 760px up the two cards sit side by side in two centred columns of at most 340px with a wide gap, the picture on top shown whole at 3:4 (the mountain top stays visible).
+
+**Portrait** (`.portrait`) — a small round photo of Philippe at the top right of the hero, beside the title (`images/philippe-noth.webp`, 480px square, upscaled from a tight crop of `assets/images/philippe-noth.jpg`). White 3px ring with a 2px ink outline. 64px on phones, up to 112px on wide screens. The printed notices show it beside the title too.
 
 ## Motion
 
 Two kinds of motion, nothing else:
 
 - **The sticker** is "stamped" onto the page on load (`@keyframes stamp`, 0.45s after a 0.6s delay). Buttons have a 0.15s colour transition on hover.
-- **The three character loops** play silently on the cards. Their motion is small and stays inside the picture.
+- **The two character loops** play silently on the cards. Their motion is small and stays inside the picture.
 
 `prefers-reduced-motion` switches all of it off: the sticker appears in place and `js/script.js` pauses the loops on their poster.
 

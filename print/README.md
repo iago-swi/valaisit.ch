@@ -2,18 +2,19 @@
 
 The paper twin of the website: A4 and A5 notices with tear-off strips, to hang in the village shop and on notice boards. Same colours, fonts, pictures, slogans and phone number as the site ([design-system.md](../design-system.md)).
 
-`build.py` makes eight A4 notices:
+`build.py` makes six A4 notices:
 
 | | German | French |
 |---|---|---|
-| The three characters | `Aushang_Computerhilfe_Trio` | `Annonce_Aide_informatique_Trio` |
-| Ibex — computers | `Aushang_Computerhilfe_Steinbock` | `Annonce_Aide_informatique_Bouquetin` |
-| Marmot — phones | `Aushang_Computerhilfe_Murmeltier` | `Annonce_Aide_informatique_Marmotte` |
-| Sheep — AI | `Aushang_Computerhilfe_Schaf` | `Annonce_Aide_informatique_Mouton` |
+| Both characters (2 pictures) | `Aushang_Computerhilfe_Duo_2Bilder` | `Annonce_Aide_informatique_Duo_2images` |
+| Marmot — AI | `Aushang_Computerhilfe_Murmeltier` | `Annonce_Aide_informatique_Marmotte` |
+| Sheep — computers | `Aushang_Computerhilfe_Schaf` | `Annonce_Aide_informatique_Mouton` |
 
-Each notice has the location label, the title, the short intro text with the red sticker beside it, the character card(s), the extra services, the dark contact panel (name, phone number, "WhatsApp · contact@valaisit.ch · valaisit.ch" and a QR code to valaisit.ch), and ten strips with "Computerhilfe" / "Aide informatique", "IT Support" for English speakers, the phone number and ValaisIT.ch.
+The older notices with three characters (ibex, marmot, sheep) are no longer generated; their last PDFs are kept in `print/pdf/ancien_3_personnages/`, the trio ones renamed `…_Trio_3Bilder` / `…_Trio_3images`.
 
-All eight notices also come in **A5**, for boards with little room: same file name with `_A5` at the end. Each PDF is a landscape A4 sheet with two copies side by side, and A5 has seven strips of the same size as on A4. The trio A5 has the same content as the A4, with smaller pictures and type. The character A5 notices list only the two other characters as extra services.
+Each notice has the location label, the title with Philippe's small round portrait at its right, the short intro text with the red sticker beside it, the character card(s), the extra services, the dark contact panel (name, phone number, "WhatsApp · contact@valaisit.ch · valaisit.ch" and a QR code to valaisit.ch), and ten strips with "Computerhilfe" / "Aide informatique", "IT Support" for English speakers, the phone number and ValaisIT.ch.
+
+All six notices also come in **A5**, for boards with little room: same file name with `_A5` at the end. Each PDF is a landscape A4 sheet with two copies side by side, and A5 has seven strips of the same size as on A4. The duo A5 has the same content as the A4, with smaller pictures and type. The character A5 notices list only the other character and Android phones as extra services.
 
 ## Building
 

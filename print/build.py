@@ -1,8 +1,9 @@
 """Build the printed notices (Aushang / annonce) of ValaisIT.ch.
 
-Makes 8 A4 notices with 10 tear-off strips each: the trio and one notice per
-character, in German and in French. Every notice also comes in A5, with 7 strips,
-two copies side by side on a landscape A4 sheet: the trio with the same content
+Makes 6 A4 notices with 10 tear-off strips each: the duo (both characters, two
+pictures) and one notice per character, in German and in French. Every notice also
+comes in A5, with 7 strips, two copies side by side on a landscape A4 sheet: the duo
+with the same content
 and smaller pictures, the characters with less text. The contact panel carries a
 QR code to the website, made with segno (pip install segno). Texts,
 colours and pictures follow the website (design-system.md); change them there
@@ -44,57 +45,54 @@ NNBSP = "&#8239;"  # narrow no-break space before ? ! : in French
 A4 = (794, 1123)
 A4_LANDSCAPE = (1123, 794)
 
-ORDER = ["bouquetin", "marmotte", "mouton"]
+ORDER = ["marmotte", "mouton"]  # the marmot for AI, the sheep for computers
 PICTURES = {
-    "bouquetin": "site/images/steinbock-laptop.webp",
     "marmotte": "site/images/murmeltier-handy.webp",
-    "mouton": "site/images/schaf-tablet.webp",
+    "mouton": "site/images/schaf-laptop.webp",
 }
+PORTRAIT = "site/images/philippe-noth.webp"
+# Where to crop when a picture is shown wider than 3:4: keep the mountain top behind the marmot,
+# keep the laptop on the bench in front of the sheep.
+FOCUS = {"marmotte": "center 30%", "mouton": "center 75%"}
 
 T = {
     "de": {
         "file": "Aushang_Computerhilfe_{}",
-        "names": {"trio": "Trio", "bouquetin": "Steinbock", "marmotte": "Murmeltier", "mouton": "Schaf"},
+        "names": {"duo": "Duo_2Bilder", "marmotte": "Murmeltier", "mouton": "Schaf"},
         "kicker": "Guttet, Susten, Leukerbad &amp; Umgebung",
         "h1": f'Lokale Computer<span style="color: {RED}">hilfe</span>',
         "lede": "Ehemaliger PostFinance-Informatiker hilft Ihnen geduldig, verständlich und gleich um die Ecke.",
         "more": "Ausserdem",
-        "pills": ["Webseiten", "Sicherheit", "Neues Gerät"],
+        "pills": ["Android-Handy", "Webseiten", "Sicherheit", "Neues Gerät"],
         "sticker": "Erste Diagnose<br>gratis und unverbindlich",
         "strip": "Computerhilfe",
         "chars": {
-            "bouquetin": ("Computer", "Der Computer bockt? Ich bringe ihn zur Vernunft.",
-                          "Windows, Office, Fotos, Drucker, Internet und WLAN oder andere Programme.",
-                          "Ein Steinbock mit mächtigen Hörnern sitzt vor einem Walliser Chalet am Laptop."),
-            "marmotte": ("Android-Handy", "Handy im Winterschlaf? Ich wecke es auf.",
-                         "Einrichten, verstehen, Apps, WhatsApp, Fotos sichern.",
+            "marmotte": ("Künstliche Intelligenz", "Noch im KI-Winterschlaf?<br>Ich wecke Sie auf.",
+                         "ChatGPT &amp; Co. im Alltag – zum Chatten, aber auch zum Gestalten und Automatisieren.",
                          "Ein lachendes Murmeltier mit Sonnenbrille tippt auf der Alpwiese auf einem Handy."),
-            "mouton": ("Künstliche Intelligenz", "KI verstrickt? Ich entwirre sie mit Ihnen.",
-                       "ChatGPT &amp; Co. im Alltag – zum Chatten, aber auch zum Gestalten und Automatisieren.",
-                       "Ein Schwarznasenschaf tippt im herbstlichen Lärchenwald auf ein Tablet."),
+            "mouton": ("Computer", "Computer verknotet?<br>Ich entwirre ihn.",
+                       "Windows, Office, Fotos, Drucker, Internet und WLAN – und andere Programme.",
+                       "Ein Schwarznasenschaf tippt im herbstlichen Lärchenwald auf einem kleinen Laptop."),
         },
     },
     "fr": {
         "file": "Annonce_Aide_informatique_{}",
-        "names": {"trio": "Trio", "bouquetin": "Bouquetin", "marmotte": "Marmotte", "mouton": "Mouton"},
+        "names": {"duo": "Duo_2images", "marmotte": "Marmotte", "mouton": "Mouton"},
         "kicker": "Guttet, Susten, Leukerbad &amp; environs",
         "h1": f'<span style="color: {RED}">Aide</span> informatique locale',
         "lede": "Ancien informaticien de PostFinance, je vous aide avec patience, en mots simples "
                 "et à deux pas de chez vous.",
         "more": "Et aussi",
-        "pills": ["Sites web", "Sécurité", "Nouvel appareil"],
+        "pills": ["Smartphone Android", "Sites web", "Sécurité", "Nouvel appareil"],
         "sticker": "Premier diagnostic<br>gratuit et sans engagement",
         "strip": "Aide informatique",
         "chars": {
-            "bouquetin": ("Ordinateur", f"Votre ordi vous rend chèvre{NNBSP}? Je le calme.",
-                          "Windows, Office, photos, imprimante, Internet et Wi-Fi, ou d’autres applications.",
-                          "Un bouquetin aux grandes cornes, attablé devant un chalet valaisan, regarde son ordinateur portable."),
-            "marmotte": ("Natel Android", f"Votre natel hiberne{NNBSP}? Je le réveille.",
-                         "Configuration, prise en main, applications, WhatsApp, sauvegarde des photos.",
+            "marmotte": ("Intelligence artificielle", f"En hibernation face à l’IA{NNBSP}?<br>Je vous réveille.",
+                         "ChatGPT &amp; Cie au quotidien – pour chatter, mais aussi pour créer ou automatiser.",
                          "Une marmotte hilare à lunettes de soleil pianote sur un smartphone dans un alpage."),
-            "mouton": ("Intelligence artificielle", f"L’IA vous embrouille{NNBSP}? Je la détricote avec vous.",
-                       "ChatGPT &amp; Cie au quotidien – pour chatter, mais aussi pour créer ou automatiser.",
-                       "Un mouton nez noir tapote une tablette sur un banc dans une forêt de mélèzes en automne."),
+            "mouton": ("Ordinateur", f"Votre ordi, un sac de nœuds{NNBSP}?<br>Je le détricote.",
+                       "Windows, Office, photos, imprimante, Internet et Wi-Fi, ou d’autres applications.",
+                       "Un mouton nez noir tape sur un petit ordinateur portable, sur un banc dans une forêt de mélèzes en automne."),
         },
     },
 }
@@ -146,6 +144,20 @@ def kicker_row(L, size, logo):
 </div>'''
 
 
+def portrait(size):
+    """Small round portrait of Philippe, top right, so people see who will help them."""
+    return (f'<img src="../../{PORTRAIT}" alt="Philippe Noth" style="flex: 0 0 auto; width: {size}px; height: {size}px; '
+            f'border-radius: 50%; object-fit: cover; border: 3px solid {WHITE}; box-shadow: 0 0 0 2px {INK}">')
+
+
+def title(L, h1size, margin, size):
+    """The main title with the portrait at its right."""
+    return f'''<div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; margin: {margin}">
+<h1 style="margin: 0; {DISPLAY}; font-weight: 700; font-size: {h1size}px; line-height: 0.98; letter-spacing: -0.035em; white-space: nowrap">{L["h1"]}</h1>
+{portrait(size)}
+</div>'''
+
+
 def intro(L, lede_size, sticker_size, gap):
     """Intro text with the red sticker beside it, as on the website."""
     return f'''<div style="display: flex; align-items: center; justify-content: space-between; gap: {gap}px">
@@ -157,7 +169,7 @@ def intro(L, lede_size, sticker_size, gap):
 def header(L, h1size):
     return f'''<div style="display: flex; flex-direction: column; gap: 12px">
 {kicker_row(L, 14, 19)}
-<h1 style="margin: 6px 0 0; {DISPLAY}; font-weight: 700; font-size: {h1size}px; line-height: 0.98; letter-spacing: -0.035em">{L["h1"]}</h1>
+{title(L, h1size, "6px 0 0", 84)}
 {intro(L, 19, 16, 32)}
 </div>'''
 
@@ -196,19 +208,21 @@ def picture(k, alt, extra):
     return f'<img src="../../{PICTURES[k]}" alt="{alt}" style="display: block; object-fit: cover; {extra}">'
 
 
-def trio(L, lang):
+def duo(L, lang):
+    """The notice with both characters: two wide columns; pictures cropped from the bottom only, so the
+    mountain top behind the marmot stays in view."""
     cards = []
     for k in ORDER:
         tag, slogan, detail, alt = L["chars"][k]
         cards.append(f'''<div style="display: flex; flex-direction: column; gap: 11px">
-<div style="border-radius: 20px; overflow: hidden; aspect-ratio: 3 / 4">{picture(k, alt, "width: 100%; height: 100%")}</div>
+<div style="height: 340px; border-radius: 20px; overflow: hidden">{picture(k, alt, f"width: 100%; height: 100%; object-position: {FOCUS[k]}")}</div>
 {label(tag, 12)}
 <div style="{DISPLAY}; font-weight: 700; font-size: 19px; line-height: 1.15; letter-spacing: -0.01em">{slogan}</div>
 <div style="font-size: 14.5px; line-height: 1.4">{detail}</div>
 </div>''')
-    h1size = 71 if lang == "de" else 58
+    h1size = 66 if lang == "de" else 56
     inner = header(L, h1size) + f'''
-<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; align-items: start">
+<div style="display: grid; grid-template-columns: repeat({len(ORDER)}, minmax(0, 1fr)); column-gap: 34px; align-items: start">
 {"".join(cards)}
 </div>
 <div style="display: flex; align-items: center; gap: 9px">
@@ -216,13 +230,13 @@ def trio(L, lang):
 {"".join(pill(p) for p in L["pills"])}
 </div>
 {contact(L)}'''
-    return page(L, inner, L["names"]["trio"])
+    return page(L, inner, L["names"]["duo"])
 
 
 def single(L, lang, k):
     tag, slogan, detail, alt = L["chars"][k]
     others = [L["chars"][o][0] for o in ORDER if o != k] + L["pills"]
-    h1size = 64 if lang == "de" else 54
+    h1size = 62 if lang == "de" else 52
     inner = header(L, h1size) + f'''
 <div style="display: flex; gap: 26px; align-items: stretch">
 <div style="flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; justify-content: space-between; padding: 4px 0 2px">
@@ -255,10 +269,10 @@ def a5_frame(L, inner, padding):
 </div>'''
 
 
-def a5_header(L, h1size, kicker, logo, lede, stk):
+def a5_header(L, h1size, kicker, logo, lede, stk, portrait_size=60):
     return f'''<div style="display: flex; flex-direction: column; gap: 8px">
 {kicker_row(L, kicker, logo)}
-<h1 style="margin: 2px 0 0; {DISPLAY}; font-weight: 700; font-size: {h1size}px; line-height: 0.98; letter-spacing: -0.035em; white-space: nowrap">{L["h1"]}</h1>
+{title(L, h1size, "2px 0 0", portrait_size)}
 {intro(L, lede, stk, 16)}
 </div>'''
 
@@ -266,9 +280,9 @@ def a5_header(L, h1size, kicker, logo, lede, stk):
 def half(L, lang, k):
     """One A5 character notice."""
     tag, slogan, detail, alt = L["chars"][k]
-    others = [L["chars"][o][0] for o in ORDER if o != k]
-    h1size = 51 if lang == "de" else 45
-    inner = a5_header(L, h1size, 11, 17, 15.5, 13) + f'''
+    others = [L["chars"][o][0] for o in ORDER if o != k] + L["pills"][:1]
+    h1size = 46 if lang == "de" else 40
+    inner = a5_header(L, h1size, 11, 17, 15.5, 13, 58) + f'''
 <div style="display: flex; gap: 20px; align-items: center">
 <div style="flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 10px">
 {label(tag, 12)}
@@ -285,28 +299,28 @@ def half(L, lang, k):
     return a5_frame(L, inner, "24px 28px 18px")
 
 
-def trio_half(L, lang):
-    """The trio notice in A5: same content as A4, smaller pictures and type."""
+def duo_half(L, lang):
+    """The duo notice in A5: same content as A4, smaller pictures and type."""
     cards = []
     for k in ORDER:
         tag, slogan, detail, alt = L["chars"][k]
         cards.append(f'''<div style="display: flex; flex-direction: column; gap: 6px">
-<div style="width: 128px; height: 171px; border-radius: 14px; overflow: hidden">{picture(k, alt, "width: 128px; height: 171px")}</div>
+<div style="height: 246px; border-radius: 14px; overflow: hidden">{picture(k, alt, f"width: 100%; height: 100%; object-position: {FOCUS[k]}")}</div>
 <div style="margin-top: 2px">{label(tag, 9.5)}</div>
-<div style="{DISPLAY}; font-weight: 700; font-size: 13px; line-height: 1.15">{slogan}</div>
-<div style="font-size: 10.5px; line-height: 1.35">{detail}</div>
+<div style="{DISPLAY}; font-weight: 700; font-size: 14px; line-height: 1.15">{slogan}</div>
+<div style="font-size: 11px; line-height: 1.35">{detail}</div>
 </div>''')
-    h1size = 49 if lang == "de" else 41
-    inner = a5_header(L, h1size, 10, 15, 13.5, 11.5) + f'''
-<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; align-items: start">
+    h1size = 40 if lang == "de" else 34
+    inner = a5_header(L, h1size, 10, 15, 13, 11, 46) + f'''
+<div style="display: grid; grid-template-columns: repeat({len(ORDER)}, minmax(0, 1fr)); column-gap: 22px; align-items: start">
 {"".join(cards)}
 </div>
-<div style="display: flex; align-items: center; gap: 6px">
+<div style="display: flex; align-items: center; gap: 5px">
 <div style="margin-right: 3px">{label(L["more"], 10)}</div>
-{"".join(pill(p, 11.5) for p in L["pills"])}
+{"".join(pill(p, 10.5) for p in L["pills"])}
 </div>
-{panel(L, 14, 26, 11, 52, 20, "12px 14px 12px 18px")}'''
-    return a5_frame(L, inner, "20px 24px 14px")
+{panel(L, 13, 24, 11, 46, 18, "10px 14px 10px 18px")}'''
+    return a5_frame(L, inner, "16px 24px 12px")
 
 
 def a5_sheet(copy):
@@ -356,9 +370,9 @@ def build_html(font_dir):
     BUILD.mkdir(parents=True, exist_ok=True)
     made = []
     for lang, L in T.items():
-        pages = [("trio", "", A4, trio(L, lang))]
+        pages = [("duo", "", A4, duo(L, lang))]
         pages += [(k, "", A4, single(L, lang, k)) for k in ORDER]
-        pages += [("trio", "_A5", A4_LANDSCAPE, a5_sheet(trio_half(L, lang)))]
+        pages += [("duo", "_A5", A4_LANDSCAPE, a5_sheet(duo_half(L, lang)))]
         pages += [(k, "_A5", A4_LANDSCAPE, a5_sheet(half(L, lang, k))) for k in ORDER]
         for key, suffix, size, body in pages:
             name = L["file"].format(L["names"][key]) + suffix
