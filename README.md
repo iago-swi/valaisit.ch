@@ -18,13 +18,12 @@ Static, bilingual (DE / FR), no framework, no build step. Pure HTML and CSS, a f
 
 Light and friendly, taken from the printed notice that hangs in the village shop: paper-coloured background `#F5F3EE`, near-black ink `#16171D`, and Valais red `#C8102E` for the accent and the tilted "first diagnosis free" sticker. Space Grotesk for headlines, Inter for body text.
 
-Three alpine characters carry the three services, each with its own pun in both languages:
+Two alpine characters carry the two main services, each with its own pun in both languages:
 
-- the **ibex** at a laptop — computers
-- the **marmot** with a smartphone — phones
-- the **Valais Blacknose sheep** with a tablet — an introduction to AI
+- the **marmot** with a smartphone — artificial intelligence
+- the **Valais Blacknose sheep** at a small laptop — computers
 
-Below 760 px each character card is a row (picture left, text right); from 760 px up they sit in three columns.
+Android phones, websites, security and new devices are listed as extra services. A small round portrait of Philippe sits at the top right. Below 760 px each character card is a row (picture left, text right); from 760 px up the two cards sit side by side.
 
 ## Structure
 
@@ -37,8 +36,8 @@ Below 760 px each character card is a row (picture left, text right); from 760 p
 │   ├── contact.php        # Contact form handler (sends an e-mail)
 │   ├── css/style.css      # Single stylesheet, design tokens at the top
 │   ├── js/script.js       # Sends the form in the background, pauses loops for reduced motion
-│   ├── images/            # Ibex, marmot, sheep, group banners, Open Graph image, favicon
-│   ├── media/             # Short silent loops of the three characters (MP4)
+│   ├── images/            # Marmot, sheep, duo banner, portrait, Open Graph image, favicon
+│   ├── media/             # Short silent loops of the two characters (MP4)
 │   └── de/  fr/           # One folder per language, mirrored content
 ├── print/                 # Printed notices with tear-off strips (build script, not served)
 ├── docs/screenshots/      # Screenshots for this README

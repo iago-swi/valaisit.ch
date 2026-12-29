@@ -35,5 +35,5 @@
 
 // Stop the character videos for visitors who prefer reduced motion.
 if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) {
-  document.querySelectorAll('.trio-figure video').forEach(function (v) { v.pause(); v.removeAttribute('autoplay'); });
+  document.querySelectorAll('.duo-figure video').forEach(function (v) { v.pause(); v.removeAttribute('autoplay'); });
 }

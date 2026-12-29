@@ -2,6 +2,32 @@
 
 All notable changes to the valaisit.ch website, newest first. See [VERSIONING.md](VERSIONING.md) for how versions are numbered and published.
 
+## 2.0.1 — 2026-12-29
+
+**Two characters instead of three**
+
+- The site and the printed notices now show two characters: the marmot for artificial intelligence and the Valais Blacknose sheep for computers. The ibex is gone.
+- The sheep has a new picture and animation: it now types on a small laptop on its bench.
+- New slogans, each with its animal's pun:
+  - "Noch im KI-Winterschlaf? Ich wecke Sie auf." / "En hibernation face à l'IA ? Je vous réveille."
+  - "Computer verknotet? Ich entwirre ihn." / "Votre ordi, un sac de nœuds ? Je le détricote."
+- The answer of each slogan now starts on a new line.
+- Android phones are now listed under "And also", next to websites, security and new devices.
+- A new picture of the marmot and the sheep together in the "About me" section, also used when the site is shared.
+
+**Philippe's portrait**
+
+- A small round portrait of Philippe at the top right of the site and of every notice, so people see who will help them.
+
+**Printed notices**
+
+- New notices with the two pictures, in A4 and A5, plus one notice per character. The pictures show what each animal is doing.
+
+**Other changes**
+
+- Slightly improved German texts, and an "E-Mail an contact@valaisit.ch" button.
+- The footer shows v2.0.1.
+
 ## 1.4.1 — 2026-12-24
 
 - Shorter German slogan for the sheep: "KI verstrickt? Ich entwirre sie mit Ihnen." It now fits on two lines on the printed notices too.
