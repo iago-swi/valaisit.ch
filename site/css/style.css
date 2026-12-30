@@ -432,10 +432,10 @@ h1, h2, h3 { text-wrap: balance; }
 }
 /* The padding makes each footer link 44px high, for fingers. */
 .site-footer a { display: inline-block; padding-block: 11px; text-underline-offset: 3px; }
-/* On a phone the four links (legal page, the two other languages, back to top) need two lines. The first link
-   then stands alone and the dot after it is hidden, so that no dot is left hanging at the end of the line.
-   500px: the longest row, the German one, is 440px wide, plus the two gutters. */
-@media (max-width: 499px) { .footer-sep { display: block; height: 0; overflow: hidden; } }
+/* On a phone the five links (legal page, Facebook, the two other languages, back to top) need two lines. The first
+   two then share a line and the dot after them is hidden, so that no dot is left hanging at the end of the line.
+   580px: the longest row, the German one, is 495px wide, plus the two gutters and a scroll bar. */
+@media (max-width: 579px) { .footer-sep { display: block; height: 0; overflow: hidden; } }
 
 /* The question about visitor statistics (js/consent.js): an ink panel at the bottom of the window. It never
    blocks the page, and both answers look the same. The white border keeps it visible over the contact panel. */

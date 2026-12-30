@@ -118,7 +118,7 @@ $t = $texts[$lang];
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex">
 <title>ValaisIT.ch</title>
-<link rel="stylesheet" href="/css/style.css?v=2.5.0">
+<link rel="stylesheet" href="/css/style.css?v=2.5.1">
 </head>
 <body>
 <main class="wrap band">

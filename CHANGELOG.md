@@ -2,6 +2,16 @@
 
 All notable changes to the valaisit.ch website, newest first. See [VERSIONING.md](VERSIONING.md) for how versions are numbered and published.
 
+## 2.5.1 — 2026-12-30
+
+**ValaisIT.ch is on Facebook**
+
+- The footer of the site now links to the new Facebook page, in German, French and English: https://www.facebook.com/ValaisIT
+- On phones, the footer links stay on two tidy lines.
+- The Facebook page has a new cover picture: the marmot and the sheep sit on either side, so that the logo hides neither of them.
+
+The footer shows valaisit.ch v2.5.1.
+
 ## 2.5.0 — 2026-12-30
 
 **Visitor statistics, only with your consent**
