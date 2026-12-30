@@ -23,7 +23,7 @@ Two alpine characters carry the two main services, each with its own pun in both
 - the **marmot** with a smartphone — artificial intelligence
 - the **Valais Blacknose sheep** at a small laptop — computers
 
-Android phones, websites, security and new devices are listed as extra services. A small round portrait of Philippe sits at the top right. Below 760 px each character card is a row (picture left, text right); from 760 px up the two cards sit side by side.
+Android phones, websites, security and new devices are listed as extra services. The page is centred on the two characters; a round portrait of Philippe sits in the dark contact panel, and the picture of both characters closes the page. Below 760 px each character card is a row (picture left, text right); from 760 px up the two cards sit side by side.
 
 ## Structure
 

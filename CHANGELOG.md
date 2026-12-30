@@ -2,6 +2,24 @@
 
 All notable changes to the valaisit.ch website, newest first. See [VERSIONING.md](VERSIONING.md) for how versions are numbered and published.
 
+## 2.1.0 — 2026-12-30
+
+**Centred page**
+
+- The top of the page is now centred, like the two characters below it: location, title, introduction, the three buttons and the "first diagnosis free" sticker.
+- Section headings and the texts under the marmot and the sheep are centred too. Longer texts stay left-aligned so they are easy to read.
+
+**Portrait in the contact panel**
+
+- Philippe's round portrait has moved from the top of the page into the dark contact panel, next to his name and phone number. The red "first diagnosis free" sticker now sits just below the photo.
+- The picture of the marmot and the sheep together now closes the page, after the contact panel.
+
+**On phones**
+
+- The three contact buttons (call, WhatsApp, e-mail) now fit on one line.
+
+The footer shows valaisit.ch v2.1.0.
+
 ## 2.0.1 — 2026-12-29
 
 **Two characters instead of three**

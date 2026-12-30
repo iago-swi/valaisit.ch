@@ -58,7 +58,7 @@ Rules:
 
 - **Container:** `.wrap`, 1000px wide plus gutters. Gutter is 20px, 32px from 640px up.
 - **Vertical rhythm:** `.band` gives each section `clamp(44px, 6.5vw, 84px)` of padding; `.band-rule` adds a thin line on top.
-- **Alignment:** everything is left-aligned. Nothing is centred except text inside the sticker.
+- **Alignment:** the page is centred on the two character cards. Centred: the hero (label, title, intro, buttons, sticker), the section headings, the card texts from 760px and the four "ways" from 1024px. Left-aligned: running text (the "also" descriptions, the two "about" paragraphs), the contact panel and the form.
 - **Radii:** 28px (`--radius`) for the contact panel, 24px for pictures (20px on small screens), 20px for the form panel, 14px for the sticker, 12px for form fields, fully round (`999px`) for buttons, pills and the language switch.
 - **Borders:** 2px solid ink for buttons, pills, the language switch and the top rule of the "ways" list.
 
@@ -67,15 +67,16 @@ Breakpoints (mobile first, `min-width`):
 | From | What changes |
 |---|---|
 | 640px | Wider gutter, phone number appears in the header, lists go to two columns |
-| 760px | Character cards go from rows to two columns side by side; in the contact panel the sticker moves to the top right and the form spreads over the full width (name and phone/e-mail side by side) |
-| 900px | Sticker moves beside the intro text, the three hero buttons share one row below it; the four "also" services sit in one row under their label; in "about" the heading spans the full width and the two paragraphs sit side by side below it |
+| 640px | The three contact-panel buttons may wrap again (below 640px they share one line, a little tighter) |
+| 760px | Character cards go from rows to two columns side by side, texts centred; in the contact panel the portrait and sticker move to the top right and the form spreads over the full width (name and phone/e-mail side by side) |
+| 900px | The four "also" services sit in one row under their label; in "about" the heading spans the full width and the two paragraphs sit side by side below it |
 | 1024px | The four "ways" sit in one row |
 
 ## Components
 
 **Header** (`.site-header`) — brand "Valais<span>IT</span>.ch" with "IT" in red, phone number, and the DE/FR switch (`.lang-switch`, current language filled with ink).
 
-**Hero** (`.hero`) — small location label, main title with the portrait at its right, intro text, three buttons (call, WhatsApp, "Écrire à / E-Mail an contact@valaisit.ch") and the sticker. Below 400px the e-mail button drops its "Écrire à / E-Mail an" prefix (`.btn-prefix`) so it stays on one line.
+**Hero** (`.hero`) — one centred column: small location label, main title, intro text, three buttons (call, WhatsApp, "Écrire à / E-Mail an contact@valaisit.ch") and the sticker below them. Below 400px the e-mail button drops its "Écrire à / E-Mail an" prefix (`.btn-prefix`) so it stays on one line.
 
 **Sticker** (`.sticker`) — red, white bold text, rotated -4°. It carries the offer ("first diagnosis free"). One per screen area; it is the only tilted element.
 
@@ -90,7 +91,7 @@ Breakpoints (mobile first, `min-width`):
 
 **Ways list** (`.ways-list`) — four ways to get help, each with a line icon, a short heading and one sentence, separated by a 2px ink rule. No cards, no boxes.
 
-**Contact panel** (`.contact-panel`) — the dark block from the notice: ink background, white text, name and phone number in large type, three buttons (call, WhatsApp, e-mail) with the sticker to their right, and below them the form on a `--coal` panel with white fields, using the full width.
+**Contact panel** (`.contact-panel`) — the dark block from the notice: ink background, white text, name and phone number in large type, three buttons (call, WhatsApp, e-mail; one line on phones), Philippe's portrait to their right with the sticker stuck onto its lower edge (below the buttons on phones), and below them the form on a `--coal` panel with white fields, using the full width.
 
 **Icons** — inline SVG, 24×24 viewBox, stroke only (`stroke-width: 2`, round caps and joins), `currentColor`. No icon font, no filled icons.
 
@@ -109,11 +110,11 @@ Each main service has one animal, one picture and one pun per language. The pair
 - **Slogan shape:** a question about the problem, then a short first-person answer. On the cards and notices the answer always starts on a new line (`<br>` after the question mark), so no word is left alone on the second line.
 - **Pictures:** 760px wide WebP exports of 3:4 originals in the same 3D illustration style, each with a Valais landscape. Originals live in `assets/images/` (not in the repository).
 - **Loops:** on the cards each picture is a 5-second silent loop (`media/anim-marmotte.mp4`, `media/anim-mouton-laptop.mp4`, 834×1112) that starts from the still picture, which stays as its `poster`. The animal moves a little; the camera never moves.
-- **Group banners** (`.banner`, 16:9, 1600px wide WebP, rounded like the contact panel): `images/duo.webp` (the marmot and the sheep together in a meadow, above "about"; also the source of the Open Graph image `images/og.jpg`) and `images/marmotte-404.webp` (the marmot lost with a map, on the 404 page).
+- **Group banners** (`.banner`, 16:9, 1600px wide WebP, rounded like the contact panel): `images/duo.webp` (the marmot and the sheep together in a meadow, closing the page after the contact panel; also the source of the Open Graph image `images/og.jpg`) and `images/marmotte-404.webp` (the marmot lost with a map, on the 404 page).
 - New pictures and loops are made with Higgsfield from the pictures above as references, so that the characters keep their faces. Originals are kept in `assets/images/higgsfield/` and `assets/videos/`.
 - **Card layout** (`.duo`): label, slogan, one line of detail. Below 760px the picture sits left (42%, 3:4) and the text right; from 760px up the two cards sit side by side in two centred columns of at most 340px with a wide gap, the picture on top shown whole at 3:4 (the mountain top stays visible).
 
-**Portrait** (`.portrait`) — a small round photo of Philippe at the top right of the hero, beside the title (`images/philippe-noth.webp`, 480px square, upscaled from a tight crop of `assets/images/philippe-noth.jpg`). White 3px ring with a 2px ink outline. 64px on phones, up to 112px on wide screens. The printed notices show it beside the title too.
+**Portrait** (`.portrait`) — a round photo of Philippe in the contact panel, beside his name and phone number, with the sticker stuck onto its lower edge (`images/philippe-noth.webp`, 480px square, upscaled from a tight crop of `assets/images/philippe-noth.jpg`). White 3px ring. 104px on phones, up to 156px on wide screens. The printed notices show it beside the title.
 
 ## Motion
 
