@@ -1,13 +1,26 @@
-Sources du projet ValaisIT.ch
-=============================
+assets : la matière première de ValaisIT.ch
+===========================================
 
-Fichiers fournis tels quels. Ils ne vont jamais sur le serveur ni sur GitHub.
-Les images du site sont des copies réduites, enregistrées dans site/images/ et site/media/.
+Rien de ce dossier ne va sur le serveur : seul le dossier « site » est à
+mettre en ligne. Rien n'est publié sur GitHub non plus, sauf cette notice.
 
-images/              Les trois personnages, en PNG d'origine :
-                     bouquetin-laptop.png (ordinateur), marmotte-smartphone.png (natel),
-                     mouton-tablette.png (IA).
-images/higgsfield/   Images produites avec Higgsfield à partir des trois personnages :
-                     trio-hero.png, trio-chemin.png, marmotte-404.png.
-videos/              Animations produites avec Higgsfield, une par personnage
-                     (anim-bouquetin.mp4, anim-marmotte.mp4, anim-mouton.mp4).
+Deux sous-dossiers, selon qui a fait le fichier :
+
+input/        Ce que vous fournissez. Les fichiers y restent tels que vous
+              les avez donnés : ils ne sont ni modifiés ni renommés.
+
+  images/       philippe-noth.jpg, la photo dont le portrait rond du site
+                est tiré.
+
+generated/    Ce qui sort d'un outil (Higgsfield, Nano Banana…), même si
+              c'est vous qui l'avez lancé. Ce sont les originaux en pleine
+              définition.
+
+  images/       Les personnages (marmotte, mouton, bouquetin), les images
+                de groupe, la marmotte de la page 404, le portrait agrandi
+                et la couverture Facebook.
+  videos/       Les animations des personnages.
+                Les copies réduites pour le site sont dans site/images et
+                site/media.
+  SOURCES.md    Pour chaque fichier : l'outil, la date, ce que c'est et où
+                il sert dans le site.

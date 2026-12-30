@@ -121,13 +121,13 @@ Each main service has one animal, one picture and one pun per language. The pair
 - **Order:** marmot, sheep.
 - **Phones** are no longer a character of their own: "Smartphone Android" / "Android-Handy" is the first of the four extra services (pills).
 - **Slogan shape:** a question about the problem, then a short first-person answer. On the cards and notices the answer always starts on a new line (`<br>` after the question mark), so no word is left alone on the second line. The German questions are short enough to hold on one line on a phone from 360px wide and on the A4 character notices; keep new slogans that short.
-- **Pictures:** 760px wide WebP exports of 3:4 originals in the same 3D illustration style, each with a Valais landscape. Originals live in `assets/images/` (not in the repository).
+- **Pictures:** 760px wide WebP exports of 3:4 originals in the same 3D illustration style, each with a Valais landscape. Originals live in `assets/generated/images/` (not in the repository).
 - **Loops:** on the cards each picture is a 5-second silent loop (`media/anim-marmotte.mp4`, `media/anim-mouton-laptop.mp4`, 760px wide, about 400 to 500 KB each) that starts from the still picture, which stays as its `poster`. The animal moves a little; the camera never moves. A small round button in the lower right corner of the picture (`.loop-toggle`, 32px disc, 44px touch area) pauses and restarts the loop, and a click on the picture does the same.
 - **Group banners** (`.banner`, 16:9, 1600px wide WebP, rounded like the contact panel): `images/duo.webp` (the marmot and the sheep together in a meadow, closing the page after the contact panel; also the source of the Open Graph image `images/og.jpg`) and `images/marmotte-404.webp` (the marmot lost with a map, on the 404 page).
-- New pictures and loops are made with Higgsfield from the pictures above as references, so that the characters keep their faces. Originals are kept in `assets/images/higgsfield/` and `assets/videos/`.
+- New pictures and loops are made with Higgsfield from the pictures above as references, so that the characters keep their faces. Originals are kept in `assets/generated/images/` and `assets/generated/videos/`, and listed in `assets/generated/SOURCES.md`.
 - **Card layout** (`.duo`): label, slogan, one line of detail. Below 760px the picture sits left (40%, 3:4) and the text right; from 760px up the two cards sit side by side in two centred columns of at most 340px with a wide gap, the picture on top shown whole at 3:4 (the mountain top stays visible).
 
-**Portrait** (`.portrait`) — a round photo of Philippe beside the heading of the section about him (`.about-head`), the pair centred (`images/philippe-noth.webp`, 480px square, upscaled from a tight crop of `assets/images/philippe-noth.jpg`). White 3px ring with a 2px ink outline. 88px on phones, up to 132px on wide screens. The printed notices show it beside the title.
+**Portrait** (`.portrait`) — a round photo of Philippe beside the heading of the section about him (`.about-head`), the pair centred (`images/philippe-noth.webp`, 480px square, upscaled from a tight crop of `assets/input/images/philippe-noth.jpg`). White 3px ring with a 2px ink outline. 88px on phones, up to 132px on wide screens. The printed notices show it beside the title.
 
 ## Motion
 
