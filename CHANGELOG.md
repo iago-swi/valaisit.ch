@@ -2,6 +2,15 @@
 
 All notable changes to the valaisit.ch website, newest first. See [VERSIONING.md](VERSIONING.md) for how versions are numbered and published.
 
+## 2.4.1 — 2026-12-30
+
+**Printed notices**
+
+- On the two A5 notices with one picture, the picture is a little smaller (47 mm wide instead of 56) and the short description beside it now takes two lines instead of three. That leaves more air on the page, above all around the "Ausserdem" / "Et aussi" pills.
+- In German the description is set very slightly smaller (about 0.1 mm), so that it holds on two lines on both notices.
+
+The website itself does not change. The footer shows valaisit.ch v2.4.1.
+
 ## 2.4.0 — 2026-12-30
 
 **The site in English**
