@@ -62,7 +62,7 @@ Rules:
 
 - **Container:** `.wrap`, 1000px wide plus gutters. Gutter is 20px, 32px from 640px up.
 - **Vertical rhythm:** `.band` gives each section `clamp(44px, 6.5vw, 84px)` of padding; `.band-rule` adds a thin line on top.
-- **Alignment:** the page is centred on the two character cards. Centred: the hero (label, title, intro, buttons, sticker), the section headings, the card texts from 760px and the four "ways" from 1024px. Left-aligned: running text (the "also" descriptions, the two "about" paragraphs), the contact panel and the form.
+- **Alignment:** the page is centred on the two character cards. Centred: the hero (label, title, intro, buttons, sticker), the section headings, the card texts from 760px and the four "ways" from 1024px. The footer is centred too. Left-aligned: running text (the "also" descriptions, the two "about" paragraphs), the contact panel and the form.
 - **Radii:** 28px (`--radius`) for the contact panel, 24px for pictures (20px on small screens), 20px for the form panel, 14px for the sticker, 12px for form fields, fully round (`999px`) for buttons, pills and the language switch.
 - **Borders:** 2px solid ink for buttons, pills, the language switch and the top rule of the "ways" list.
 
@@ -72,7 +72,7 @@ Breakpoints (mobile first, `min-width`):
 |---|---|
 | 640px | Wider gutter, phone number appears in the header, lists go to two columns |
 | 640px | The three contact-panel buttons go back to their normal size (below 640px they share one line, a little tighter; under about 350px the third one moves to a second line, a label never breaks) |
-| 760px | Character cards go from rows to two columns side by side, texts centred; in the contact panel the portrait and sticker move to the top right and the form spreads over the full width (name and phone/e-mail side by side) |
+| 760px | Character cards go from rows to two columns side by side, texts centred; in the contact panel the sticker moves to the top right and the form spreads over the full width (name and phone/e-mail side by side) |
 | 900px | The four "also" services sit in one row under their label; in "about" the heading spans the full width and the two paragraphs sit side by side below it |
 | 1024px | The four "ways" sit in one row |
 
@@ -95,11 +95,11 @@ Breakpoints (mobile first, `min-width`):
 
 **Ways list** (`.ways-list`) — four ways to get help, each with a line icon, a short heading and one sentence, separated by a 2px ink rule. No cards, no boxes.
 
-**Contact panel** (`.contact-panel`) — the dark block from the notice: ink background, white text, name and phone number in large type, three buttons (call, WhatsApp, e-mail; one line on phones), Philippe's portrait to their right with the sticker stuck onto its lower edge (below the buttons on phones), and below them the form on a `--coal` panel with white fields, using the full width. One small line under the send button (`.form-note`) says what the details are used for and links to the privacy text.
+**Contact panel** (`.contact-panel`) — the dark block from the notice: ink background, white text, the four ways to get help on two lines (two and two), name and phone number in large type, three buttons (call, WhatsApp, e-mail; one line on phones), the sticker to their right (below the buttons on phones), and below them the form on a `--coal` panel with white fields, using the full width. One small line under the send button (`.form-note`) says what the details are used for and links to the privacy text.
 
 **Legal page** (`.legal`, `de/impressum.html` and `fr/mentions-legales.html`) — imprint and privacy text in one left-aligned column of at most 42em, with the same header and footer as the main page. Linked from the footer and from the form note. Its texts describe what the site really does (no cookies, no statistics, fonts served locally, the form sends an e-mail): update them when that changes.
 
-**Footer** (`.site-footer`) — version line on the left, links on the right (legal page, other language, back to top). Each link is 44px high.
+**Footer** (`.site-footer`) — centred: the links on top (legal page, other language, back to top), the version line below them. Each link is 44px high.
 
 **Icons** — inline SVG, 24×24 viewBox, stroke only (`stroke-width: 2`, round caps and joins), `currentColor`. No icon font, no filled icons. The one exception is the filled play triangle of the loop button.
 
@@ -122,7 +122,7 @@ Each main service has one animal, one picture and one pun per language. The pair
 - New pictures and loops are made with Higgsfield from the pictures above as references, so that the characters keep their faces. Originals are kept in `assets/images/higgsfield/` and `assets/videos/`.
 - **Card layout** (`.duo`): label, slogan, one line of detail. Below 760px the picture sits left (40%, 3:4) and the text right; from 760px up the two cards sit side by side in two centred columns of at most 340px with a wide gap, the picture on top shown whole at 3:4 (the mountain top stays visible).
 
-**Portrait** (`.portrait`) — a round photo of Philippe in the contact panel, beside his name and phone number, with the sticker stuck onto its lower edge (`images/philippe-noth.webp`, 480px square, upscaled from a tight crop of `assets/images/philippe-noth.jpg`). White 3px ring. 104px on phones, up to 156px on wide screens. The printed notices show it beside the title.
+**Portrait** (`.portrait`) — a round photo of Philippe beside the heading of the section about him (`.about-head`), the pair centred (`images/philippe-noth.webp`, 480px square, upscaled from a tight crop of `assets/images/philippe-noth.jpg`). White 3px ring with a 2px ink outline. 88px on phones, up to 132px on wide screens. The printed notices show it beside the title.
 
 ## Motion
 

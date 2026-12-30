@@ -45,7 +45,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if (filter_var($reach, FILTER_VALIDATE_EMAIL)) {
       $headers['Reply-To'] = $reach;
     }
-    $ok = @mail(MAIL_TO, '=?UTF-8?B?' . base64_encode($subject) . '?=', $body, $headers);
+    // Some hosts (Infomaniak, by default) switch PHP's mail() off: calling it would then stop the script
+    // with an error page that shows server paths. Answer "not sent" instead; the visitor is told to phone.
+    // On Infomaniak, mail() is switched on per site in the Manager: advanced settings, tab "PHP / Apache".
+    try {
+      $ok = function_exists('mail')
+        && @mail(MAIL_TO, '=?UTF-8?B?' . base64_encode($subject) . '?=', $body, $headers);
+    } catch (\Throwable $e) {
+      $ok = false;
+    }
   }
 }
 
