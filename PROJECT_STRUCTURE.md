@@ -93,6 +93,9 @@ valaisit.ch/
 │   ├── README.md          Mode d'emploi du générateur
 │   ├── build/             Pages HTML produites (hors GitHub)
 │   └── pdf/               PDF produits, prêts à imprimer (hors GitHub, sauf les deux annonces envoyées à l'imprimerie)
+├── facebook/              La page Facebook. Ne va pas sur le serveur.
+│   ├── textes.md          Réglages, bio, description, services et posts à copier, en allemand et en français
+│   └── images/            Photo de profil, couverture et une image par post
 ├── assets/
 │   ├── images/            Les personnages d'origine et le portrait, et images/higgsfield/ pour les images générées
 │   └── videos/            Animations produites avec Higgsfield
@@ -106,6 +109,7 @@ valaisit.ch/
 ```
 
 - `print/` est un second produit, hors ligne : ses textes et ses images reprennent ceux du site (`site/images/`). Ce qu'il produit (`build/`, `pdf/`) n'est pas publié sur GitHub, à l'exception des deux annonces envoyées à l'imprimerie (A5, en allemand, une image chacune).
+- `facebook/` reprend les slogans, les services et les coordonnées du site : quand ils changent, adapter `textes.md` et la page Facebook. Ses images sont des copies réduites ou recadrées des originaux de `assets/images/`.
 - Le projet est sur GitHub : les étiquettes et les publications remplacent le dossier `versions/`.
 - `assets/` et `archive/` ne sont pas publiés sur GitHub, sauf leur notice `LISEZ-MOI.txt`.
 - Aperçu local : `php -S localhost:8123 -t site`. Ce serveur ignore `.htaccess` : la redirection vers https et le cache du navigateur ne se vérifient qu'en ligne.
