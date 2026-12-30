@@ -10,7 +10,7 @@ The paper twin of the website: A4 and A5 notices with tear-off strips, to hang i
 | Marmot — AI | `Aushang_Computerhilfe_Murmeltier` | `Annonce_Aide_informatique_Marmotte` |
 | Sheep — computers | `Aushang_Computerhilfe_Schaf` | `Annonce_Aide_informatique_Mouton` |
 
-The older notices with three characters (ibex, marmot, sheep) are no longer generated; their last PDFs are kept in `print/pdf/ancien_3_personnages/`, the trio ones renamed `…_Trio_3Bilder` / `…_Trio_3images`.
+The older notices with three characters (ibex, marmot, sheep) are no longer generated; their last PDFs are kept in `archive/annonces-3-animaux/` (private, not in this repository), the trio ones renamed `…_Trio_3Bilder` / `…_Trio_3images`. Only the two-character notices are used from now on.
 
 Each notice has the location label, the title with Philippe's small round portrait at its right, the short intro text with the red sticker beside it, the character card(s), the extra services, the dark contact panel (name, phone number, "WhatsApp · contact@valaisit.ch · valaisit.ch" and a QR code to valaisit.ch), and ten strips with "Computerhilfe" / "Aide informatique", "IT Support" for English speakers, the phone number and ValaisIT.ch.
 
