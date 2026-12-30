@@ -7,3 +7,9 @@ Seul ce fichier est publié sur GitHub.
 
 anciennes-annonces/   Les huit annonces A4 du 13 novembre 2026 (allemand et français),
                       faites avant le générateur print/build.py et remplacées par ses PDF.
+
+annonces-3-animaux/   Les seize annonces du 24 décembre 2026 (allemand et français, A4 et A5)
+                      avec trois animaux : bouquetin, marmotte, mouton à la tablette, et le trio.
+                      Remplacées le 29 décembre 2026 par les annonces à deux animaux de print/pdf/.
+                      Attention : plusieurs portent le même nom que les annonces actuelles.
+                      Les anciennes n'ont pas le portrait de Philippe.
