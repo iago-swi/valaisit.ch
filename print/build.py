@@ -9,7 +9,7 @@ its name. The A5 character notices are built like the A4 ones, with all the extr
 services as pills. The contact panel says that Philippe also comes to people's homes and
 carries a captioned QR code to the website, made with segno (pip install segno). The month
 of printing stands small under the panel: change it in the T table for each new printing.
-Texts, colours and pictures follow the website (design-system.md); change them there
+Texts, colours and pictures follow the website (DESIGN_SYSTEM.md); change them there
 first, then here.
 
     python print/build.py              # HTML + PDF

@@ -10,7 +10,7 @@ See [PROJECT_STRUCTURE.md](PROJECT_STRUCTURE.md) for where files belong (in Fren
 
 ## Design
 
-Before changing anything visual, or adding a page or component, read [design-system.md](design-system.md). It holds the colour tokens, typography, layout rules, components, the two characters with their slogans, and the tone of voice. Keep it up to date when the design changes.
+Before changing anything visual, or adding a page or component, read [DESIGN_SYSTEM.md](DESIGN_SYSTEM.md). It holds the colour tokens, typography, layout rules, components, the two characters with their slogans, and the tone of voice. Keep it up to date when the design changes.
 
 ## Working rules
 

@@ -1,6 +1,6 @@
 # Aushang — printed notices
 
-The paper twin of the website: A4 and A5 notices with tear-off strips, to hang in the village shop and on notice boards. Same colours, fonts, pictures, slogans and phone number as the site ([design-system.md](../design-system.md)).
+The paper twin of the website: A4 and A5 notices with tear-off strips, to hang in the village shop and on notice boards. Same colours, fonts, pictures, slogans and phone number as the site ([DESIGN_SYSTEM.md](../DESIGN_SYSTEM.md)).
 
 `build.py` makes six A4 notices (and their A5 versions, see below):
 
@@ -36,7 +36,7 @@ Print at 100 % ("actual size") on A4, both formats. Cut the A5 sheets in two alo
 
 ## Changing a text
 
-All texts are in the `T` table at the top of `build.py`, one block per language. They mirror the website: change a slogan, label or the phone number in `site/de/index.html`, `site/fr/index.html` and `design-system.md` first, then here, so that the paper and the site stay the same.
+All texts are in the `T` table at the top of `build.py`, one block per language. They mirror the website: change a slogan, label or the phone number in `site/de/index.html`, `site/fr/index.html` and `DESIGN_SYSTEM.md` first, then here, so that the paper and the site stay the same.
 
 The month of printing is the `printed` entry of each language in the same table ("Januar 2027", "janvier 2027"). It is a fixed text, not today's date: set it for each new printing. The notices carry this month and no version number.
 
