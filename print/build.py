@@ -317,16 +317,19 @@ def a5_header(L, h1size, kicker, logo, lede, stk, portrait_size=60, lede_style="
 
 def half(L, lang, k):
     """One A5 character notice, built like the A4 one: the text at the top of the left column, the other
-    character and all the extra services as pills at its bottom, and the picture on the right, as tall as
-    the room between the header and the contact panel allows (3:4, never cropped). The service of the
-    notice stands above the slogan in a pill too, like the services below, so that all six read as one list."""
+    character and all the extra services as pills at its bottom, and the picture on the right (3:4, never
+    cropped). The picture is a little smaller than the room would allow, 178px wide and centred in the height:
+    the text column is then wide enough for the detail text to take two lines, which leaves air around the
+    pills and around the picture. The service of the notice stands above the slogan in a pill too, like the
+    services below, so that all six read as one list."""
     tag, slogan, detail, alt = L["chars"][k]
     others = [L["chars"][o][0] for o in ORDER if o != k] + L["pills"]
     h1size = 46 if lang == "de" else 40
     # French slogans are longer: at 20px their question still holds on one line of the column.
-    slogan_size, detail_size, pill_size = (25, 15, 13) if lang == "de" else (20, 15, 12.5)
+    # German: at 14.5px the detail text of both notices takes two lines in the text column, not three.
+    slogan_size, detail_size, pill_size = (25, 14.5, 13) if lang == "de" else (20, 15, 12.5)
     inner = a5_header(L, h1size, 11, 17, 15.5, 13, 58) + f'''
-<div style="flex: 1 1 0; min-height: 0; margin: 6px 0; display: flex; gap: 20px; align-items: stretch">
+<div style="flex: 1 1 0; min-height: 0; margin: 6px 0 14px; display: flex; gap: 14px; align-items: stretch">
 <div style="flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; justify-content: space-between">
 <div style="display: flex; flex-direction: column; align-items: flex-start; gap: 8px">
 {pill(tag, pill_size)}
@@ -338,7 +341,7 @@ def half(L, lang, k):
 {"".join(pill(p, pill_size) for p in others)}
 </div>
 </div>
-<div style="flex: 0 0 auto; align-self: stretch; aspect-ratio: 3 / 4; border-radius: 20px; overflow: hidden">{picture(k, alt, "width: 100%; height: 100%")}</div>
+<div style="flex: 0 0 178px; align-self: center; aspect-ratio: 3 / 4; border-radius: 20px; overflow: hidden">{picture(k, alt, "width: 100%; height: 100%")}</div>
 </div>
 {panel(L, 16, 30, 12.5, 64, 22, "10px 16px 10px 20px")}'''
     return a5_frame(L, inner, "24px 28px 18px")
