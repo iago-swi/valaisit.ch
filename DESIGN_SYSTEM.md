@@ -99,7 +99,7 @@ Breakpoints (mobile first, `min-width`):
 
 **Legal page** (`.legal`, `de/impressum.html`, `fr/mentions-legales.html` and `en/legal-notice.html`) — imprint and privacy text in one left-aligned column of at most 42em, with the same header and footer as the main page. Linked from the footer and from the form note. Its texts describe what the site really does (Google Analytics only after consent, fonts served locally, the form sends an e-mail): update them when that changes.
 
-**Footer** (`.site-footer`) — centred: the links on top (legal page, the two other languages, back to top), the version line below them. Each link is 44px high. Below 500px the four links need two lines: the first link stands alone and the dot after it (`.footer-sep`) is hidden, so that no dot hangs at the end of a line.
+**Footer** (`.site-footer`) — centred: the links on top (legal page, Facebook, the two other languages, back to top), the version line below them. Each link is 44px high. Below 580px the five links need two lines: the legal page and Facebook share the first one, and the dot after them (`.footer-sep`) is hidden, so that no dot hangs at the end of a line.
 
 **Plain message pages** (`404.html`, and the answer of `contact.php` when JavaScript is off) — one or two `.h2` lines and a row of buttons (`.page-actions`), left-aligned, 24px below the text.
 

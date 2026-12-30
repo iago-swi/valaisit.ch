@@ -8,8 +8,9 @@ Ce dossier ne va pas sur le serveur.
 
 | Champ | Valeur |
 |---|---|
-| Nom | ValaisIT.ch |
-| Catégorie | Chercher « informatique » et prendre la plus proche de « Service de réparation d'ordinateurs » |
+| Nom | Valaisit.ch (Facebook refuse « IT » en majuscules : ValaisIT, Valais IT, ValaisIT.ch) |
+| Adresse courte (Username) | ValaisIT, soit https://www.facebook.com/ValaisIT |
+| Catégorie | Computer Repair Service |
 | Téléphone | +41 79 305 53 50 |
 | WhatsApp | +41 79 305 53 50 |
 | E-mail | contact@valaisit.ch |
@@ -17,16 +18,18 @@ Ce dossier ne va pas sur le serveur.
 | Localité | 3956 Guttet-Feschel (sans la rue) |
 | Zone desservie | Guttet-Feschel, Leuk, Susten, Leukerbad |
 | Bouton principal | WhatsApp, ou « Appeler » |
-| Photo de profil | `images/profil-portrait.jpg` (autre choix : `images/profil-logo.png`) |
-| Photo de couverture | `images/couverture.jpg` |
+| Photo de profil | `images/profil-logo.png` (autre choix : `images/profil-portrait.jpg`) |
+| Photo de couverture | `images/couverture.jpg` (le milieu reste libre : Facebook y place la photo de profil) |
 
 ### Bio
 
 ```
-Lokale Hilfe bei Computer, Handy und KI. Aide informatique locale. Guttet & Umgebung.
+ValaisIT.ch: Lokale Hilfe bei Computer, Handy und KI. Aide informatique locale. Guttet.
 ```
 
 ### Description
+
+Facebook ne propose pas ce champ sur la page (décembre 2026) : le post de présentation épinglé le remplace. Texte gardé pour un autre usage.
 
 ```
 Computer spinnt? KI-Boom verschlafen? Ich bin Philippe Noth, ehemaliger PostFinance-Informatiker, und wohne in Guttet. Ich helfe Ihnen bei Computer, Handy und KI – geduldig, verständlich und gleich um die Ecke: bei Ihnen zu Hause, am Telefon, per WhatsApp oder per Fernwartung. Erste Diagnose gratis und unverbindlich.
@@ -36,42 +39,15 @@ Ancien informaticien de PostFinance, j’habite à Guttet et je vous aide avec v
 
 ## 2. Services
 
-Si Facebook propose une rubrique « Services », créer ces six entrées.
+Dans **About → Services → Specialties**. Facebook met les entrées bout à bout, séparées par un point : une entrée courte par service, sans phrase.
 
 ```
 Computer / Ordinateur
-Windows, Office und andere Programme, Fotos, Drucker, Internet und WLAN.
-Windows, Office et d’autres applications, photos, imprimante, Internet et Wi-Fi.
-```
-
-```
 Künstliche Intelligenz / Intelligence artificielle
-ChatGPT & Co. im Alltag – zum Chatten, aber auch zum Gestalten und Automatisieren.
-ChatGPT & Cie au quotidien – pour chatter, mais aussi pour créer ou automatiser.
-```
-
-```
 Android-Handy / Smartphone Android
-Einrichten und bedienen, Apps und WhatsApp, Fotos sichern.
-Configuration, prise en main, applications, WhatsApp, sauvegarde des photos.
-```
-
-```
 Webseiten / Sites web
-Eine einfache, saubere Webseite für Sie selbst, Ihren Verein oder Ihre Ferienwohnung.
-Un site simple et soigné pour vous-même, votre société locale ou votre appartement de vacances.
-```
-
-```
 Sicherheit / Sécurité
-Schutz vor Betrug: verdächtige E-Mails und gefälschte Webseiten erkennen. Und Ordnung in Ihre Passwörter bringen.
-Protection contre les arnaques : repérer les e-mails douteux et les sites bidon. Et gérer vos mots de passe sans casse-tête.
-```
-
-```
 Neues Gerät / Nouvel appareil
-Beratung vor dem Kauf, dann Übertragung Ihrer Daten vom alten aufs neue Gerät.
-Conseils avant l’achat, puis transfert de vos données de l’ancien appareil au nouveau.
 ```
 
 ## 3. Premiers posts
