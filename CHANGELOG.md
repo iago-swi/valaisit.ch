@@ -2,6 +2,22 @@
 
 All notable changes to the valaisit.ch website, newest first. See [VERSIONING.md](VERSIONING.md) for how versions are numbered and published.
 
+## 2.4.0 — 2026-12-30
+
+**The site in English**
+
+- New English page, valaisit.ch/en/, for visitors and residents who read neither German nor French. It says the same as the German and French pages.
+- The two characters have their English puns: "Sleeping on AI? I'll wake you up." (to sleep on something means to overlook it) and "Computer just spinning? I'll untangle it." (spinning is the wheel that turns without end on a stuck computer, and also what is done with wool).
+- On the English page the phone number is written +41 79 305 53 50, for visitors with a foreign phone.
+- The language switch at the top of every page now offers DE, FR and EN. A browser set to English opens the English page.
+- The legal page, the answers of the contact form and the "page not found" page are in English too.
+
+**Printed notices**
+
+- The two notices that go to the print shop (German, A5, one picture each) are now kept with the project, ready to print: `print/pdf/Aushang_Computerhilfe_Murmeltier_A5.pdf` and `print/pdf/Aushang_Computerhilfe_Schaf_A5.pdf`. The notices themselves have not changed since 2.2.4.
+
+There is no version 2.3.0. The footer shows valaisit.ch v2.4.0.
+
 ## 2.2.4 — 2026-12-30
 
 **Contact**

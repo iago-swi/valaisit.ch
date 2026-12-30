@@ -432,9 +432,10 @@ h1, h2, h3 { text-wrap: balance; }
 }
 /* The padding makes each footer link 44px high, for fingers. */
 .site-footer a { display: inline-block; padding-block: 11px; text-underline-offset: 3px; }
-/* On a narrow phone the three links need two lines. The first link then stands alone and the dot after it
-   is hidden, so that no dot is left hanging at the end of the line. */
-@media (max-width: 419px) { .footer-sep { display: block; height: 0; overflow: hidden; } }
+/* On a phone the four links (legal page, the two other languages, back to top) need two lines. The first link
+   then stands alone and the dot after it is hidden, so that no dot is left hanging at the end of the line.
+   500px: the longest row, the German one, is 440px wide, plus the two gutters. */
+@media (max-width: 499px) { .footer-sep { display: block; height: 0; overflow: hidden; } }
 
 /* ============ 13. MOTION ============ */
 /* one moment only: the sticker gets slapped onto the page */

@@ -8,11 +8,11 @@
 <!-- Fallback only: on the server, .htaccess already redirects by browser language. -->
 <script>
   var lang = (navigator.language || 'de').toLowerCase();
-  location.replace(lang.indexOf('fr') === 0 ? 'fr/' : 'de/');
+  location.replace(lang.indexOf('fr') === 0 ? 'fr/' : lang.indexOf('en') === 0 ? 'en/' : 'de/');
 </script>
 <noscript><meta http-equiv="refresh" content="0; url=de/"></noscript>
 </head>
 <body>
-<p><a href="de/">Deutsch</a> · <a href="fr/">Français</a></p>
+<p><a href="de/">Deutsch</a> · <a href="fr/">Français</a> · <a href="en/">English</a></p>
 </body>
 </html>

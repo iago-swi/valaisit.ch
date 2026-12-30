@@ -28,7 +28,7 @@ python -m playwright install chromium
 python print/build.py
 ```
 
-- HTML pages go to `print/build/`, the PDFs to `print/pdf/`. Neither is in the repository.
+- HTML pages go to `print/build/`, the PDFs to `print/pdf/`. Only the two notices that go to the print shop are in the repository: `Aushang_Computerhilfe_Murmeltier_A5.pdf` and `Aushang_Computerhilfe_Schaf_A5.pdf` (German, A5, one picture each). Commit them again when they change.
 - `--html-only` writes the HTML pages without the PDFs, to check them in a browser.
 - The fonts come from Google Fonts, so the build needs a network connection. Offline, `--fonts DIR` takes a folder with `space-grotesk-latin-700-normal.woff2` and `inter-latin-400/500/600/700-normal.woff2`.
 

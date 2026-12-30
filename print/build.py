@@ -15,7 +15,8 @@ first, then here.
     python print/build.py              # HTML + PDF
     python print/build.py --html-only  # HTML only, open it in a browser
 
-HTML goes to print/build/, PDFs to print/pdf/ (neither is in the repository).
+HTML goes to print/build/, PDFs to print/pdf/ (of these, only the two German A5 notices
+with one picture are in the repository).
 The PDFs need Python Playwright with a Chromium browser:
     pip install playwright && python -m playwright install chromium
 Without Playwright, Chrome can print each HTML page to PDF at the right size

@@ -2,7 +2,7 @@
 
 One-page site for [ValaisIT.ch](https://valaisit.ch) — local help with computers, phones and AI in Guttet (Valais, Switzerland) and the surrounding villages, by Philippe Noth.
 
-Static, bilingual (DE / FR), no framework, no build step. Pure HTML and CSS, a few lines of vanilla JavaScript, and one small PHP script for the contact form.
+Static, in three languages (DE / FR / EN), no framework, no build step. Pure HTML and CSS, a few lines of vanilla JavaScript, and one small PHP script for the contact form.
 
 ## Screenshots
 
@@ -18,7 +18,7 @@ Static, bilingual (DE / FR), no framework, no build step. Pure HTML and CSS, a f
 
 Light and friendly, taken from the printed notice that hangs in the village shop: paper-coloured background `#F5F3EE`, near-black ink `#16171D`, and Valais red `#C8102E` for the accent and the tilted "first diagnosis free" sticker. Space Grotesk for headlines, Inter for body text.
 
-Two alpine characters carry the two main services, each with its own pun in both languages:
+Two alpine characters carry the two main services, each with its own pun in every language:
 
 - the **marmot** with a smartphone — artificial intelligence
 - the **Valais Blacknose sheep** at a small laptop — computers
@@ -40,18 +40,18 @@ Android phones, websites, security and new devices are listed as extra services.
 │   ├── fonts/             # Inter and Space Grotesk, served from the site itself
 │   ├── images/            # Marmot, sheep, duo banner, portrait, Open Graph image, icons
 │   ├── media/             # Short silent loops of the two characters (MP4)
-│   └── de/  fr/           # One folder per language, mirrored content: main page and legal page
+│   └── de/  fr/  en/      # One folder per language, mirrored content: main page and legal page
 ├── print/                 # Printed notices with tear-off strips (build script, not served)
 ├── docs/screenshots/      # Screenshots for this README
 ├── assets/                # Original pictures and videos (private, not in this repository)
 └── archive/               # Old notices kept for reference (not in this repository)
 ```
 
-The full layout and its rules are in [PROJECT_STRUCTURE.md](PROJECT_STRUCTURE.md) (in French). Text changes must be made in both `site/de/index.html` and `site/fr/index.html`.
+The full layout and its rules are in [PROJECT_STRUCTURE.md](PROJECT_STRUCTURE.md) (in French). Text changes must be made in all three: `site/de/index.html`, `site/fr/index.html` and `site/en/index.html`.
 
 ## Printed notices
 
-The A4 and A5 notices with tear-off strips that hang in the village are generated from `print/build.py`, in German and French, with the same texts and pictures as the site. See [print/README.md](print/README.md).
+The A4 and A5 notices with tear-off strips that hang in the village are generated from `print/build.py`, in German and French, with the same texts and pictures as the site. The two notices that are sent to the print shop are kept in `print/pdf/`. See [print/README.md](print/README.md).
 
 ## Running locally
 
