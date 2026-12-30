@@ -5,7 +5,8 @@ pictures) and one notice per character, in German and in French. Every notice al
 comes in A5, with 7 strips, two copies side by side on a landscape A4 sheet. The A5 duo
 is a lighter notice (pictures, slogans, one line of extra services); the A5 with the
 same content as the A4 duo is still made, with "_komplett" / "_complet" at the end of
-its name. The A5 character notices carry less text. The contact panel carries a
+its name. The A5 character notices are built like the A4 ones, with all the extra
+services as pills. The contact panel carries a
 captioned QR code to the website, made with segno (pip install segno). Texts,
 colours and pictures follow the website (design-system.md); change them there
 first, then here.
@@ -70,10 +71,10 @@ T = {
         "sticker": "Erste Diagnose<br>gratis und unverbindlich",
         "strip": "Computerhilfe",
         "chars": {
-            "marmotte": ("Künstliche Intelligenz", "Im KI-Winterschlaf?<br>Ich wecke Sie auf.",
+            "marmotte": ("Künstliche Intelligenz", "KI-Boom verschlafen?<br>Ich wecke Sie auf.",
                          "ChatGPT &amp; Co. im Alltag – zum Chatten, aber auch zum Gestalten und Automatisieren.",
                          "Ein lachendes Murmeltier mit Sonnenbrille tippt auf der Alpwiese auf einem Handy."),
-            "mouton": ("Computer", "Computer verknotet?<br>Ich entwirre ihn.",
+            "mouton": ("Computer", "Computer spinnt?<br>Ich entwirre ihn.",
                        "Windows, Office und andere Programme, Fotos, Drucker, Internet und WLAN.",
                        "Ein Schwarznasenschaf tippt im herbstlichen Lärchenwald auf einem kleinen Laptop."),
         },
@@ -247,7 +248,7 @@ def single(L, lang, k):
     tag, slogan, detail, alt = L["chars"][k]
     others = [L["chars"][o][0] for o in ORDER if o != k] + L["pills"]
     h1size = 62 if lang == "de" else 52
-    # German: sized so that the question ("Computer verknotet?") holds on one line of the text column.
+    # German: sized so that the longer question ("KI-Boom verschlafen?") holds on one line of the text column.
     slogan_size = 30 if lang == "de" else 34
     inner = header(L, h1size) + f'''
 <div style="display: flex; gap: 26px; align-items: stretch">
@@ -290,22 +291,29 @@ def a5_header(L, h1size, kicker, logo, lede, stk, portrait_size=60, lede_style="
 
 
 def half(L, lang, k):
-    """One A5 character notice."""
+    """One A5 character notice, built like the A4 one: the text at the top of the left column, the other
+    character and all the extra services as pills at its bottom, and the picture on the right, as tall as
+    the room between the header and the contact panel allows (3:4, never cropped). The service of the
+    notice stands above the slogan in a pill too, like the services below, so that all six read as one list."""
     tag, slogan, detail, alt = L["chars"][k]
-    others = [L["chars"][o][0] for o in ORDER if o != k] + L["pills"][:1]
+    others = [L["chars"][o][0] for o in ORDER if o != k] + L["pills"]
     h1size = 46 if lang == "de" else 40
+    # French slogans are longer: at 20px their question still holds on one line of the column.
+    slogan_size, detail_size, pill_size = (25, 15, 13) if lang == "de" else (20, 15, 12.5)
     inner = a5_header(L, h1size, 11, 17, 15.5, 13, 58) + f'''
-<div style="display: flex; gap: 20px; align-items: center">
-<div style="flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 10px">
-{label(tag, 12)}
-<div style="{DISPLAY}; font-weight: 700; font-size: 25px; line-height: 1.12; letter-spacing: -0.02em">{slogan}</div>
-<div style="font-size: 16px; line-height: 1.4">{detail}</div>
+<div style="flex: 1 1 0; min-height: 0; margin: 10px 0; display: flex; gap: 20px; align-items: stretch">
+<div style="flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; justify-content: space-between">
+<div style="display: flex; flex-direction: column; align-items: flex-start; gap: 8px">
+{pill(tag, pill_size)}
+<div style="{DISPLAY}; font-weight: 700; font-size: {slogan_size}px; line-height: 1.12; letter-spacing: -0.02em">{slogan}</div>
+<div style="font-size: {detail_size}px; line-height: 1.4">{detail}</div>
 </div>
-<div style="flex: 0 0 192px; height: 256px; border-radius: 20px; overflow: hidden">{picture(k, alt, "width: 192px; height: 256px")}</div>
-</div>
-<div style="display: flex; align-items: center; gap: 8px">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 5px 6px">
 <div style="margin-right: 4px">{label(L["more"], 12)}</div>
-{"".join(pill(p, 14) for p in others)}
+{"".join(pill(p, pill_size) for p in others)}
+</div>
+</div>
+<div style="flex: 0 0 auto; align-self: stretch; aspect-ratio: 3 / 4; border-radius: 20px; overflow: hidden">{picture(k, alt, "width: 100%; height: 100%")}</div>
 </div>
 {panel(L, 16, 30, 12.5, 60, 22, "14px 16px 14px 20px")}'''
     return a5_frame(L, inner, "24px 28px 18px")
