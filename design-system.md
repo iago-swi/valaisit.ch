@@ -109,10 +109,10 @@ Each main service has one animal, one picture and one pun per language. The pair
 
 | Animal | Service | Picture | German slogan | French slogan |
 |---|---|---|---|---|
-| Marmot | Artificial intelligence | `images/murmeltier-handy.webp` | Im KI-Winterschlaf? Ich wecke Sie auf. | En hibernation face à l'IA ? Je vous réveille. |
-| Valais Blacknose sheep | Computers | `images/schaf-laptop.webp` | Computer verknotet? Ich entwirre ihn. | Votre ordi, un sac de nœuds ? Je le détricote. |
+| Marmot | Artificial intelligence | `images/murmeltier-handy.webp` | KI-Boom verschlafen? Ich wecke Sie auf. | En hibernation face à l'IA ? Je vous réveille. |
+| Valais Blacknose sheep | Computers | `images/schaf-laptop.webp` | Computer spinnt? Ich entwirre ihn. | Votre ordi, un sac de nœuds ? Je le détricote. |
 
-- **The pun belongs to the animal**, not to the device: the marmot hibernates (*Winterschlaf*, *hibernation*), the sheep knits and unravels wool (*verknotet*, *entwirren*, *sac de nœuds*, *détricoter*). If a picture or service changes, keep that link. The ibex and its puns (*bocken*, *rendre chèvre*) are gone since the switch to two characters.
+- **The pun belongs to the animal**, not to the device: the marmot sleeps and hibernates (*verschlafen*, to sleep through something, then *aufwecken*; *hibernation*, *réveiller*), the sheep gives wool: it is spun and untangled (*spinnen*, to spin yarn and, of a computer, to act up; *entwirren*; *sac de nœuds*, *détricoter*). If a picture or service changes, keep that link. The ibex and its puns (*bocken*, *rendre chèvre*) are gone since the switch to two characters.
 - **Order:** marmot, sheep.
 - **Phones** are no longer a character of their own: "Smartphone Android" / "Android-Handy" is the first of the four extra services (pills).
 - **Slogan shape:** a question about the problem, then a short first-person answer. On the cards and notices the answer always starts on a new line (`<br>` after the question mark), so no word is left alone on the second line. The German questions are short enough to hold on one line on a phone from 360px wide and on the A4 character notices; keep new slogans that short.

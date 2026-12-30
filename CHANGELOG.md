@@ -2,6 +2,21 @@
 
 All notable changes to the valaisit.ch website, newest first. See [VERSIONING.md](VERSIONING.md) for how versions are numbered and published.
 
+## 2.2.2 — 2026-12-30
+
+**New German slogans**
+
+- The marmot: "KI-Boom verschlafen? Ich wecke Sie auf." ("verschlafen" means missing something because one was asleep.)
+- The sheep: "Computer spinnt? Ich entwirre ihn." ("spinnen" means spinning yarn and, said of a computer, acting up.)
+- Both questions hold on one line on a phone from 360 px wide. The French slogans do not change.
+
+**Printed notices**
+
+- The A5 notices with one animal now show all the services, like the A4 ones: the text at the top, the other services as pills below it, and a slightly larger picture. The service of the notice itself is written in a pill too.
+- All German notices carry the new slogans.
+
+The footer shows valaisit.ch v2.2.2.
+
 ## 2.2.1 — 2026-12-30
 
 **Portrait, contact panel and footer**

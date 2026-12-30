@@ -215,7 +215,7 @@ h1, h2, h3 { text-wrap: balance; }
 
 /* ============ 6. DUO (marmot: AI, sheep: computer) ============ */
 /* Below 760px each card is a row: picture left (40%), text right; the type is sized so that the German
-   questions ("Im KI-Winterschlaf?", "Computer verknotet?") hold on one line from 360px. From 760px: two narrow centred columns
+   questions ("KI-Boom verschlafen?", "Computer spinnt?") hold on one line from 360px. From 760px: two narrow centred columns
    with a wide gap; each picture is shown whole at 3:4 (mountain top included), at most 340px wide. */
 .duo { display: grid; gap: 28px; }
 .duo article {
