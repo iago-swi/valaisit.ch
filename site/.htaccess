@@ -37,13 +37,14 @@ RewriteRule ^ /de/ [R=302,L,E=LANG_CHOSEN:1]
 ErrorDocument 404 /404.html
 
 # ── Security headers ─────────────────────────────────────────────────────────
-# The pages load everything from this site and nothing from anywhere else. These headers make
-# browsers hold them to that. (The host already sends Strict-Transport-Security: https only.)
+# The pages load everything from this site, and Google Analytics once the visitor has agreed
+# (js/consent.js). These headers make browsers hold them to that. (The host already sends Strict-Transport-Security: https only.)
 #   X-Content-Type-Options   a file is only what its type says, the browser does not guess
 #   Referrer-Policy          another site learns which domain a visitor came from, not which page
 #   X-Frame-Options          the pages cannot be shown inside a frame of another site
 #   Permissions-Policy       no page may ask for the camera, the microphone or the location
-#   Content-Security-Policy  scripts, styles, pictures, fonts and videos from this site only, and the
+#   Content-Security-Policy  scripts, styles, pictures, fonts and videos from this site only (plus the
+#                            addresses of Google Analytics for its script and its counting), and the
 #                            form sends to this site only. It also refuses a <script> or a style="…"
 #                            written inside a page: keep scripts in js/ and styles in css/.
 <IfModule mod_headers.c>
@@ -51,7 +52,7 @@ ErrorDocument 404 /404.html
   Header always set Referrer-Policy "strict-origin-when-cross-origin"
   Header always set X-Frame-Options "DENY"
   Header always set Permissions-Policy "camera=(), geolocation=(), microphone=()"
-  Header always set Content-Security-Policy "default-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
+  Header always set Content-Security-Policy "default-src 'self'; script-src 'self' https://*.googletagmanager.com; img-src 'self' https://*.googletagmanager.com https://*.google-analytics.com; connect-src 'self' https://*.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
   Header always merge Vary "Accept-Language" env=LANG_CHOSEN
 </IfModule>
 

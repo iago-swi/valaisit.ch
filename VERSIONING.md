@@ -18,7 +18,7 @@ Each version has:
 - a section in `CHANGELOG.md`, newest first, written for visitors in plain language;
 - a GitHub release named after the version, with that changelog section as its notes;
 - its number in the footer of `site/de/index.html`, `site/fr/index.html` and `site/en/index.html`, as `valaisit.ch vX.Y.Z, YEAR`, so that anyone can see which version is online;
-- its number after `style.css?v=` and `script.js?v=` in the seven pages (the main page and the legal page in `site/de/`, `site/fr/` and `site/en/`, and `site/404.html`) and after `style.css?v=` in `site/contact.php` (the answer page of the form when JavaScript is off), so that browsers fetch the new CSS and JavaScript at once instead of keeping the old ones for a month.
+- its number after `style.css?v=`, `script.js?v=` and `consent.js?v=` in the seven pages (the main page and the legal page in `site/de/`, `site/fr/` and `site/en/`, and `site/404.html`) and after `style.css?v=` in `site/contact.php` (the answer page of the form when JavaScript is off), so that browsers fetch the new CSS and JavaScript at once instead of keeping the old ones for a month.
 
 ## How a version is published
 

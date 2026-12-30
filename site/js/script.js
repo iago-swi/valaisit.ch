@@ -27,6 +27,7 @@
         if (!result.ok) throw new Error('not sent');
         form.reset();
         say('ok', form.dataset.ok);
+        document.dispatchEvent(new Event('contact-sent'));   // counted by consent.js, if the visitor agreed
       })
       .catch(function () { say('error', form.dataset.error); })
       .then(function () { button.disabled = false; });

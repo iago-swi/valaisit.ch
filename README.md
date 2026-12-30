@@ -37,6 +37,7 @@ Android phones, websites, security and new devices are listed as extra services.
 │   ├── contact.php        # Contact form handler (sends an e-mail)
 │   ├── css/style.css      # Single stylesheet, design tokens at the top
 │   ├── js/script.js       # Sends the form in the background, pause button of the loops
+│   ├── js/consent.js      # Asks before loading Google Analytics, counts contact clicks
 │   ├── fonts/             # Inter and Space Grotesk, served from the site itself
 │   ├── images/            # Marmot, sheep, duo banner, portrait, Open Graph image, icons
 │   ├── media/             # Short silent loops of the two characters (MP4)
