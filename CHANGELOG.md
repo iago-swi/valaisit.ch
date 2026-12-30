@@ -2,6 +2,30 @@
 
 All notable changes to the valaisit.ch website, newest first. See [VERSIONING.md](VERSIONING.md) for how versions are numbered and published.
 
+## 2.2.4 — 2026-12-30
+
+**Contact**
+
+- Under the phone number, the contact panel now says that Philippe calls back: "Nicht erreicht? Ich rufe Sie zurück." / "Pas de réponse ? Je vous rappelle."
+- The contact form is more dependable. Its messages now leave in the way mail servers expect, and a browser that fills in forms by itself can no longer make a message vanish without a word.
+- The form is protected against floods of automatic messages: when too many arrive in a short time, the visitor is asked to phone instead.
+
+**Safer and tidier**
+
+- Browsers are now told to load everything from valaisit.ch only, and never to show the pages inside another site.
+- Each page has one address: valaisit.ch/de/ and valaisit.ch/fr/. The addresses ending in "index.html" lead there.
+- On a narrow phone, the links at the bottom of the page no longer leave a dot hanging at the end of the line.
+- On the "page not found" page, the two buttons now stand under the text, in line with it.
+
+**Printed notices**
+
+- The dark contact panel now says "Auch bei Ihnen zu Hause" / "Aussi chez vous": Philippe also comes to people's homes.
+- The QR code has the white margin a phone needs to read it, and it is larger on the A5 notices (17 mm).
+- Each notice carries its month of printing in small type under the panel: "Januar 2027" / "janvier 2027".
+- On the A4 notices, the last tear-off strip no longer has a cutting line at the edge of the sheet.
+
+There is no version 2.2.3. The footer shows valaisit.ch v2.2.4.
+
 ## 2.2.2 — 2026-12-30
 
 **New German slogans**

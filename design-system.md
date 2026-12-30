@@ -95,11 +95,13 @@ Breakpoints (mobile first, `min-width`):
 
 **Ways list** (`.ways-list`) — four ways to get help, each with a line icon, a short heading and one sentence, separated by a 2px ink rule. No cards, no boxes.
 
-**Contact panel** (`.contact-panel`) — the dark block from the notice: ink background, white text, the four ways to get help on two lines (two and two), name and phone number in large type, three buttons (call, WhatsApp, e-mail; one line on phones), the sticker to their right (below the buttons on phones), and below them the form on a `--coal` panel with white fields, using the full width. One small line under the send button (`.form-note`) says what the details are used for and links to the privacy text.
+**Contact panel** (`.contact-panel`) — the dark block from the notice: ink background, white text, the four ways to get help on two lines (two and two), name and phone number in large type, one line under the number saying that Philippe calls back (`.contact-callback`: "Nicht erreicht? Ich rufe Sie zurück." / "Pas de réponse ? Je vous rappelle."), three buttons (call, WhatsApp, e-mail; one line on phones), the sticker to their right (below the buttons on phones), and below them the form on a `--coal` panel with white fields, using the full width. One small line under the send button (`.form-note`) says what the details are used for and links to the privacy text.
 
 **Legal page** (`.legal`, `de/impressum.html` and `fr/mentions-legales.html`) — imprint and privacy text in one left-aligned column of at most 42em, with the same header and footer as the main page. Linked from the footer and from the form note. Its texts describe what the site really does (no cookies, no statistics, fonts served locally, the form sends an e-mail): update them when that changes.
 
-**Footer** (`.site-footer`) — centred: the links on top (legal page, other language, back to top), the version line below them. Each link is 44px high.
+**Footer** (`.site-footer`) — centred: the links on top (legal page, other language, back to top), the version line below them. Each link is 44px high. Below 420px the three links need two lines: the first link stands alone and the dot after it (`.footer-sep`) is hidden, so that no dot hangs at the end of a line.
+
+**Plain message pages** (`404.html`, and the answer of `contact.php` when JavaScript is off) — one or two `.h2` lines and a row of buttons (`.page-actions`), left-aligned, 24px below the text.
 
 **Icons** — inline SVG, 24×24 viewBox, stroke only (`stroke-width: 2`, round caps and joins), `currentColor`. No icon font, no filled icons. The one exception is the filled play triangle of the loop button.
 

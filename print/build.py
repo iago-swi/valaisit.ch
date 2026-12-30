@@ -6,9 +6,10 @@ comes in A5, with 7 strips, two copies side by side on a landscape A4 sheet. The
 is a lighter notice (pictures, slogans, one line of extra services); the A5 with the
 same content as the A4 duo is still made, with "_komplett" / "_complet" at the end of
 its name. The A5 character notices are built like the A4 ones, with all the extra
-services as pills. The contact panel carries a
-captioned QR code to the website, made with segno (pip install segno). Texts,
-colours and pictures follow the website (design-system.md); change them there
+services as pills. The contact panel says that Philippe also comes to people's homes and
+carries a captioned QR code to the website, made with segno (pip install segno). The month
+of printing stands small under the panel: change it in the T table for each new printing.
+Texts, colours and pictures follow the website (design-system.md); change them there
 first, then here.
 
     python print/build.py              # HTML + PDF
@@ -20,12 +21,14 @@ The PDFs need Python Playwright with a Chromium browser:
 Without Playwright, Chrome can print each HTML page to PDF at the right size
 (chrome --headless --print-to-pdf), since every page sets its own @page size.
 
-Fonts come from Google Fonts, as on the site, so rendering needs a network
-connection. Offline, pass --fonts DIR with Space Grotesk 700 and Inter
+The same two font families as on the site, but loaded from Google Fonts here (the site
+serves its own copies from site/fonts/), so rendering needs a network connection.
+Offline, pass --fonts DIR with Space Grotesk 700 and Inter
 400/500/600/700 as WOFF2 files named like the @fontsource packages
 (space-grotesk-latin-700-normal.woff2, inter-latin-400-normal.woff2, ...).
 """
 import argparse
+import math
 import pathlib
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -33,7 +36,7 @@ BUILD = ROOT / "print" / "build"
 OUT = ROOT / "print" / "pdf"
 
 # Colour tokens from css/style.css
-PAPER, INK, RED, WHITE = "#F5F3EE", "#16171D", "#C8102E", "#FFFFFF"
+PAPER, INK, RED, WHITE, MUTED = "#F5F3EE", "#16171D", "#C8102E", "#FFFFFF", "#555761"
 DISPLAY = "font-family: 'Space Grotesk', Inter, sans-serif"
 
 PHONE = "079 305 53 50"
@@ -63,6 +66,8 @@ T = {
         "names": {"duo": "Duo_2Bilder", "marmotte": "Murmeltier", "mouton": "Schaf"},
         "full": "_komplett",  # end of the file name of the A5 duo with the complete content
         "qr": "Webseite",
+        "home": "Auch bei Ihnen zu Hause",
+        "printed": "Januar 2027",  # month of printing, shown small under the contact panel
         "kicker": "Guttet, Susten, Leukerbad &amp; Umgebung",
         "h1": f'Lokale Computer<span style="color: {RED}">hilfe</span>',
         "lede": "Ehemaliger PostFinance-Informatiker hilft Ihnen geduldig, verständlich und gleich um die Ecke.",
@@ -84,6 +89,8 @@ T = {
         "names": {"duo": "Duo_2images", "marmotte": "Marmotte", "mouton": "Mouton"},
         "full": "_complet",
         "qr": "Site web",
+        "home": "Aussi chez vous",
+        "printed": "janvier 2027",
         "kicker": "Guttet, Susten, Leukerbad &amp; environs",
         "h1": f'<span style="color: {RED}">Aide</span> informatique locale',
         "lede": "Ancien informaticien de PostFinance, je vous aide avec patience, en mots simples "
@@ -129,15 +136,19 @@ def strip(L, cut=True):
 
 def qr(size, caption=""):
     """QR code to the website, dark on a white rounded tile (scanners need dark on light).
-    With a caption, one word under the code says where it leads."""
+    The white margin around the code is 4 of its modules wide, as the QR standard asks: on the dark
+    panel the tile is the only light ground a phone can find the code on.
+    With a caption, one word under the code says where it leads; it stands below that margin."""
     import segno
-    uri = segno.make(SITE_URL, error="m").svg_data_uri(border=0, dark=INK)
-    pad = round(size * 0.1)
+    code = segno.make(SITE_URL, error="m")
+    uri = code.svg_data_uri(border=0, dark=INK)
+    pad = math.ceil(size * 4 / code.symbol_size(border=0)[0])
     text = ""
     if caption:
-        text = (f'<div style="margin-top: {round(pad * 0.6)}px; color: {INK}; font-weight: 700; font-size: {max(8, round(size * 0.14))}px; '
+        text = (f'<div style="margin-top: {pad}px; color: {INK}; font-weight: 700; font-size: {max(8, round(size * 0.14))}px; '
                 f'line-height: 1; text-align: center; white-space: nowrap">{caption}</div>')
-    return (f'<div style="flex: 0 0 auto; background: {WHITE}; border-radius: {round(size * 0.16)}px; padding: {pad}px; line-height: 0">'
+    return (f'<div style="flex: 0 0 auto; background: {WHITE}; border-radius: {round(size * 0.16)}px; '
+            f'padding: {pad}px {pad}px {round(pad * 0.6) if caption else pad}px; line-height: 0">'
             f'<img src="{uri}" alt="QR code: {SITE}" style="width: {size}px; height: {size}px; display: block">{text}</div>')
 
 
@@ -145,6 +156,12 @@ def sticker(L, size):
     return (f'<div style="flex: 0 0 auto; background: {RED}; color: {WHITE}; border-radius: 14px; padding: {round(size * 0.65)}px {round(size * 0.8)}px; '
             f'{DISPLAY}; font-weight: 700; font-size: {size}px; line-height: 1.2; text-align: center; white-space: nowrap; '
             f'transform: rotate(-4deg); margin-right: 6px">{L["sticker"]}</div>')
+
+
+def printed(L, size, right, bottom):
+    """The month of printing, small and grey in the lower right corner of the content, under the contact panel."""
+    return (f'<div style="position: absolute; right: {right}px; bottom: {bottom}px; font-size: {size}px; line-height: 1; '
+            f'color: {MUTED}; white-space: nowrap">{L["printed"]}</div>')
 
 
 def kicker_row(L, size, logo):
@@ -186,9 +203,10 @@ def header(L, h1size):
 
 
 def panel(L, name, phone, reach, qr_size, radius, padding, caption=True):
-    """The dark contact block: name, phone number, the other ways to reach me, and the QR code."""
+    """The dark contact block: home visits, name, phone number, the other ways to reach me, and the QR code."""
     return f'''<div style="background: {INK}; color: {WHITE}; border-radius: {radius}px; padding: {padding}; display: flex; justify-content: space-between; align-items: center; gap: 16px">
 <div style="display: flex; flex-direction: column; gap: {round(reach * 0.45)}px; min-width: 0">
+<div style="font-size: {reach}px; font-weight: 600; white-space: nowrap">{L["home"]}</div>
 <div style="{DISPLAY}; font-weight: 700; white-space: nowrap">
 <div style="font-size: {name}px; line-height: 1.2">Philippe Noth</div>
 <div style="font-size: {phone}px; line-height: 1.05; letter-spacing: -0.02em">{PHONE}</div>
@@ -204,10 +222,11 @@ def contact(L):
 
 
 def page(L, inner, title):
-    strips = "".join(strip(L) for _ in range(10))
+    strips = "".join(strip(L, cut=i < 9) for i in range(10))
     return f'''<div style="width: 794px; height: 1123px; box-sizing: border-box; display: flex; flex-direction: column; background: {PAPER}; color: {INK}; font-family: Inter, system-ui, sans-serif; overflow: hidden">
-<div style="height: 953px; box-sizing: border-box; padding: 38px 40px 26px; display: flex; flex-direction: column; justify-content: space-between">
+<div style="position: relative; height: 953px; box-sizing: border-box; padding: 38px 40px 26px; display: flex; flex-direction: column; justify-content: space-between">
 {inner}
+{printed(L, 9.5, 42, 9)}
 </div>
 <div style="height: 170px; box-sizing: border-box; background: {WHITE}; border-top: 2px dashed {INK}; display: grid; grid-template-columns: repeat(10, minmax(0, 1fr))">
 {strips}
@@ -222,11 +241,13 @@ def picture(k, alt, extra):
 def duo(L, lang):
     """The notice with both characters: two wide columns; pictures cropped from the bottom only, so the
     mountain top behind the marmot stays in view."""
+    # The French intro runs over three lines, so its pictures are a little lower.
+    pic_h = 340 if lang == "de" else 322
     cards = []
     for k in ORDER:
         tag, slogan, detail, alt = L["chars"][k]
         cards.append(f'''<div style="display: flex; flex-direction: column; gap: 11px">
-<div style="height: 340px; border-radius: 20px; overflow: hidden">{picture(k, alt, f"width: 100%; height: 100%; object-position: {FOCUS[k]}")}</div>
+<div style="height: {pic_h}px; border-radius: 20px; overflow: hidden">{picture(k, alt, f"width: 100%; height: 100%; object-position: {FOCUS[k]}")}</div>
 {label(tag, 12)}
 <div style="{DISPLAY}; font-weight: 700; font-size: 19px; line-height: 1.15; letter-spacing: -0.01em">{slogan}</div>
 <div style="font-size: 14.5px; line-height: 1.4">{detail}</div>
@@ -250,6 +271,8 @@ def single(L, lang, k):
     h1size = 62 if lang == "de" else 52
     # German: sized so that the longer question ("KI-Boom verschlafen?") holds on one line of the text column.
     slogan_size = 30 if lang == "de" else 34
+    # The French intro runs over three lines, so its picture is a little smaller (3:4 in both languages).
+    pic_w, pic_h = (372, 496) if lang == "de" else (360, 480)
     inner = header(L, h1size) + f'''
 <div style="display: flex; gap: 26px; align-items: stretch">
 <div style="flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; justify-content: space-between; padding: 4px 0 2px">
@@ -263,18 +286,19 @@ def single(L, lang, k):
 <div style="display: flex; flex-wrap: wrap; gap: 8px">{"".join(pill(p, 14) for p in others)}</div>
 </div>
 </div>
-<div style="flex: 0 0 372px; height: 496px; border-radius: 24px; overflow: hidden">{picture(k, alt, "width: 372px; height: 496px")}</div>
+<div style="flex: 0 0 {pic_w}px; height: {pic_h}px; border-radius: 24px; overflow: hidden">{picture(k, alt, f"width: {pic_w}px; height: {pic_h}px")}</div>
 </div>
 {contact(L)}'''
     return page(L, inner, L["names"][k])
 
 
-def a5_frame(L, inner, padding):
+def a5_frame(L, inner, padding, month=(8, 30, 6)):
     """One A5 copy: content on top, then 7 strips of the same size as on A4 (21 x 45 mm)."""
     strips = "".join(strip(L, cut=i < 6) for i in range(7))
     return f'''<div style="flex: 1 1 0; min-width: 0; height: 794px; display: flex; flex-direction: column">
-<div style="height: 624px; box-sizing: border-box; padding: {padding}; display: flex; flex-direction: column; justify-content: space-between">
+<div style="position: relative; height: 624px; box-sizing: border-box; padding: {padding}; display: flex; flex-direction: column; justify-content: space-between">
 {inner}
+{printed(L, *month)}
 </div>
 <div style="height: 170px; box-sizing: border-box; background: {WHITE}; border-top: 2px dashed {INK}; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr))">
 {strips}
@@ -301,7 +325,7 @@ def half(L, lang, k):
     # French slogans are longer: at 20px their question still holds on one line of the column.
     slogan_size, detail_size, pill_size = (25, 15, 13) if lang == "de" else (20, 15, 12.5)
     inner = a5_header(L, h1size, 11, 17, 15.5, 13, 58) + f'''
-<div style="flex: 1 1 0; min-height: 0; margin: 10px 0; display: flex; gap: 20px; align-items: stretch">
+<div style="flex: 1 1 0; min-height: 0; margin: 6px 0; display: flex; gap: 20px; align-items: stretch">
 <div style="flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; justify-content: space-between">
 <div style="display: flex; flex-direction: column; align-items: flex-start; gap: 8px">
 {pill(tag, pill_size)}
@@ -315,7 +339,7 @@ def half(L, lang, k):
 </div>
 <div style="flex: 0 0 auto; align-self: stretch; aspect-ratio: 3 / 4; border-radius: 20px; overflow: hidden">{picture(k, alt, "width: 100%; height: 100%")}</div>
 </div>
-{panel(L, 16, 30, 12.5, 60, 22, "14px 16px 14px 20px")}'''
+{panel(L, 16, 30, 12.5, 64, 22, "10px 16px 10px 20px")}'''
     return a5_frame(L, inner, "24px 28px 18px")
 
 
@@ -324,7 +348,7 @@ def duo_half(L, lang):
     label and slogan only (no detail text), the extra services are one quiet line of text instead of
     four pills, and the margins are as wide as on the character A5 notices."""
     # The French intro runs over three lines, so its pictures are a little lower to keep the same air.
-    pic_h = 240 if lang == "de" else 226
+    pic_h = 216 if lang == "de" else 204
     cards = []
     for k in ORDER:
         tag, slogan, detail, alt = L["chars"][k]
@@ -342,18 +366,20 @@ def duo_half(L, lang):
 {label(L["more"], 11)}
 <div style="font-size: 12px; font-weight: 600; white-space: nowrap">{" · ".join(L["pills"])}</div>
 </div>
-{panel(L, 14, 24, 12, 46, 18, "12px 16px 12px 20px")}'''
+{panel(L, 14, 24, 12, 64, 18, "10px 14px 10px 20px")}'''
     return a5_frame(L, inner, "24px 28px 18px")
 
 
 def duo_half_full(L, lang):
     """The A5 duo with the complete content of the A4 (detail text under each slogan, the extra services
     as pills), in small type. Kept beside the lighter A5 duo, under a name ending in _komplett / _complet."""
+    # The French intro runs over three lines, so its pictures are a little lower.
+    pic_h = 218 if lang == "de" else 204
     cards = []
     for k in ORDER:
         tag, slogan, detail, alt = L["chars"][k]
         cards.append(f'''<div style="display: flex; flex-direction: column; gap: 6px">
-<div style="height: 246px; border-radius: 14px; overflow: hidden">{picture(k, alt, f"width: 100%; height: 100%; object-position: {FOCUS[k]}")}</div>
+<div style="height: {pic_h}px; border-radius: 14px; overflow: hidden">{picture(k, alt, f"width: 100%; height: 100%; object-position: {FOCUS[k]}")}</div>
 <div style="margin-top: 2px">{label(tag, 9.5)}</div>
 <div style="{DISPLAY}; font-weight: 700; font-size: 14px; line-height: 1.15">{slogan}</div>
 <div style="font-size: 11px; line-height: 1.35">{detail}</div>
@@ -367,8 +393,8 @@ def duo_half_full(L, lang):
 <div style="margin-right: 3px">{label(L["more"], 10)}</div>
 {"".join(pill(p, 10.5) for p in L["pills"])}
 </div>
-{panel(L, 13, 24, 11, 46, 18, "10px 14px 10px 18px", caption=False)}'''
-    return a5_frame(L, inner, "16px 24px 12px")
+{panel(L, 13, 24, 11, 64, 18, "10px 14px 10px 18px", caption=False)}'''
+    return a5_frame(L, inner, "16px 24px 12px", month=(7.5, 26, 3))
 
 
 def a5_sheet(copy):

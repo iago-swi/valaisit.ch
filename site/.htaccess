@@ -11,18 +11,45 @@ RewriteCond %{HTTPS} !=on
 RewriteCond %{HTTP:X-Forwarded-Proto} !https [NC]
 RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
 
+# ── One address per page ─────────────────────────────────────────────────────
+# /de/index.html → /de/ , /fr/index.html → /fr/ , /index.html → / (permanent redirects).
+# THE_REQUEST is the address the browser asked for. Apache's own lookup of index.html
+# inside a folder does not match it, so the rule cannot loop.
+RewriteCond %{THE_REQUEST} \s/((de|fr)/)?index\.html[\s?]
+RewriteRule ^((de|fr)/)?index\.html$ /$1 [R=301,L]
+
 # ── Language redirect (root only) ────────────────────────────────────────────
 # Browser prefers French → /fr/ ; everything else → /de/ (Guttet is German-speaking).
 # R=302 (not 301) so browsers don't cache the choice permanently.
+# LANG_CHOSEN marks these two answers: the headers below then say that they depend on the browser's language.
 RewriteCond %{REQUEST_URI} ^/?$
 RewriteCond %{HTTP:Accept-Language} ^fr [NC]
-RewriteRule ^ /fr/ [R=302,L]
+RewriteRule ^ /fr/ [R=302,L,E=LANG_CHOSEN:1]
 
 RewriteCond %{REQUEST_URI} ^/?$
-RewriteRule ^ /de/ [R=302,L]
+RewriteRule ^ /de/ [R=302,L,E=LANG_CHOSEN:1]
 
 # ── Custom 404 page ──────────────────────────────────────────────────────────
 ErrorDocument 404 /404.html
+
+# ── Security headers ─────────────────────────────────────────────────────────
+# The pages load everything from this site and nothing from anywhere else. These headers make
+# browsers hold them to that. (The host already sends Strict-Transport-Security: https only.)
+#   X-Content-Type-Options   a file is only what its type says, the browser does not guess
+#   Referrer-Policy          another site learns which domain a visitor came from, not which page
+#   X-Frame-Options          the pages cannot be shown inside a frame of another site
+#   Permissions-Policy       no page may ask for the camera, the microphone or the location
+#   Content-Security-Policy  scripts, styles, pictures, fonts and videos from this site only, and the
+#                            form sends to this site only. It also refuses a <script> or a style="…"
+#                            written inside a page: keep scripts in js/ and styles in css/.
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set X-Frame-Options "DENY"
+  Header always set Permissions-Policy "camera=(), geolocation=(), microphone=()"
+  Header always set Content-Security-Policy "default-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
+  Header always merge Vary "Accept-Language" env=LANG_CHOSEN
+</IfModule>
 
 # ── Browser cache ────────────────────────────────────────────────────────────
 # Pictures, loops, fonts, CSS and JS are kept for a month; pages are always fetched fresh.
