@@ -437,6 +437,31 @@ h1, h2, h3 { text-wrap: balance; }
    500px: the longest row, the German one, is 440px wide, plus the two gutters. */
 @media (max-width: 499px) { .footer-sep { display: block; height: 0; overflow: hidden; } }
 
+/* The question about visitor statistics (js/consent.js): an ink panel at the bottom of the window. It never
+   blocks the page, and both answers look the same. The white border keeps it visible over the contact panel. */
+.consent {
+  position: fixed;
+  z-index: 10;
+  inset: auto 12px 12px;
+  display: grid;
+  gap: 12px 24px;
+  max-width: 760px;
+  margin-inline: auto;
+  padding: 16px 20px;
+  background: var(--ink);
+  color: var(--white);
+  border: 2px solid var(--white);
+  border-radius: 20px;
+}
+.consent a { text-underline-offset: 3px; }
+.consent-buttons { display: flex; gap: 10px; }
+.consent .btn { flex: 1 1 0; justify-content: center; padding-inline: 14px; border-color: var(--white); color: var(--white); white-space: nowrap; }
+@media (hover: hover) { .consent .btn:hover { background: var(--white); color: var(--ink); } }
+.consent :focus-visible { outline-color: var(--white); }
+.btn[hidden] { display: none; }
+@media (max-width: 399px) { .consent .btn { padding-inline: 6px; font-size: 0.9375rem; } }
+@media (min-width: 760px) { .consent { grid-template-columns: 1fr auto; align-items: center; } }
+
 /* ============ 13. MOTION ============ */
 /* one moment only: the sticker gets slapped onto the page */
 @keyframes stamp {

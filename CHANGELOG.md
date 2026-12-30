@@ -2,6 +2,18 @@
 
 All notable changes to the valaisit.ch website, newest first. See [VERSIONING.md](VERSIONING.md) for how versions are numbered and published.
 
+## 2.5.0 — 2026-12-30
+
+**Visitor statistics, only with your consent**
+
+- The site can now count its visits with Google Analytics. A small panel at the bottom of the window asks first, in German, French or English. Both answers look the same, and the page stays usable without answering.
+- Without a yes, nothing is loaded from Google and no cookie is set.
+- The answer can be changed at any time with a button on the legal page. Taking back a yes deletes the cookies.
+- Besides visits, the site counts clicks on phone, WhatsApp and e-mail, and forms sent. The content of a message is never passed on.
+- The legal pages in the three languages describe all this.
+
+The footer shows valaisit.ch v2.5.0.
+
 ## 2.4.1 — 2026-12-30
 
 **Printed notices**
