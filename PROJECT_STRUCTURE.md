@@ -83,7 +83,7 @@ Ce qui s'ajoute ou change par rapport à la structure générale :
 
 ```
 valaisit.ch/
-├── site/                  Le site : une page et une page légale, en allemand et en français
+├── site/                  Le site : une page et une page légale, en allemand, en français et en anglais
 │   ├── fonts/             Les deux polices, servies par le site lui-même
 │   ├── media/             Les deux animations des personnages (MP4)
 │   ├── contact.php        Envoi du formulaire de contact (le serveur doit avoir PHP et sa fonction mail())
@@ -92,20 +92,20 @@ valaisit.ch/
 │   ├── build.py           Générateur des annonces A4 et A5, en allemand et en français
 │   ├── README.md          Mode d'emploi du générateur
 │   ├── build/             Pages HTML produites (hors GitHub)
-│   └── pdf/               PDF produits, prêts à imprimer (hors GitHub)
+│   └── pdf/               PDF produits, prêts à imprimer (hors GitHub, sauf les deux annonces envoyées à l'imprimerie)
 ├── assets/
 │   ├── images/            Les personnages d'origine et le portrait, et images/higgsfield/ pour les images générées
 │   └── videos/            Animations produites avec Higgsfield
 ├── archive/               Anciennes annonces : anciennes-annonces/ et annonces-3-animaux/
 ├── docs/screenshots/      Captures d'écran affichées dans le README
 ├── README.md              Présentation du projet sur GitHub
-├── .gitignore             Ce qui ne va pas sur GitHub : assets/, archive/, print/build/, print/pdf/
+├── .gitignore             Ce qui ne va pas sur GitHub : assets/, archive/, print/build/, print/pdf/ (sauf deux annonces)
 ├── CLAUDE.md              Consignes pour Claude Code
 ├── design-system.md       Couleurs, polices, composants, personnages et ton du site
 └── VERSIONING.md          Numérotation des versions et publication par pull request
 ```
 
-- `print/` est un second produit, hors ligne : ses textes et ses images reprennent ceux du site (`site/images/`). Ce qu'il produit (`build/`, `pdf/`) n'est pas publié sur GitHub.
+- `print/` est un second produit, hors ligne : ses textes et ses images reprennent ceux du site (`site/images/`). Ce qu'il produit (`build/`, `pdf/`) n'est pas publié sur GitHub, à l'exception des deux annonces envoyées à l'imprimerie (A5, en allemand, une image chacune).
 - Le projet est sur GitHub : les étiquettes et les publications remplacent le dossier `versions/`.
 - `assets/` et `archive/` ne sont pas publiés sur GitHub, sauf leur notice `LISEZ-MOI.txt`.
 - Aperçu local : `php -S localhost:8123 -t site`. Ce serveur ignore `.htaccess` : la redirection vers https et le cache du navigateur ne se vérifient qu'en ligne.

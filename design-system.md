@@ -54,7 +54,7 @@ Two families: **Space Grotesk 700** (`--display`) and **Inter 400 / 600 / 700** 
 Rules:
 
 - Headlines are sentence case. Uppercase is reserved for the small `.label`, as on the printed notice.
-- The red word in the title (`<span class="red">`) is the notice's signature: "Computer**hilfe**" in German, "**Aide** informatique locale" in French. One red word per title, no more.
+- The red word in the title (`<span class="red">`) is the notice's signature: "Computer**hilfe**" in German, "**Aide** informatique locale" in French, "Local computer **help**" in English. One red word per title, no more.
 - Keep text lines under about 36em.
 - Paragraphs use `text-wrap: pretty` (no single word alone on the last line), headings `text-wrap: balance`.
 
@@ -78,7 +78,7 @@ Breakpoints (mobile first, `min-width`):
 
 ## Components
 
-**Header** (`.site-header`) — brand "Valais<span>IT</span>.ch" with "IT" in red, phone number, and the DE/FR switch (`.lang-switch`, current language filled with ink). Every link is at least 44px high.
+**Header** (`.site-header`) — brand "Valais<span>IT</span>.ch" with "IT" in red, phone number, and the DE/FR/EN switch (`.lang-switch`, current language filled with ink). Every link is at least 44px high.
 
 **Hero** (`.hero`) — one centred column: small location label, main title, intro text, three buttons (call, WhatsApp, "Écrire à / E-Mail an contact@valaisit.ch") and the sticker below them. Below 400px the e-mail button drops its "Écrire à / E-Mail an" prefix (`.btn-prefix`) so it stays on one line.
 
@@ -97,9 +97,9 @@ Breakpoints (mobile first, `min-width`):
 
 **Contact panel** (`.contact-panel`) — the dark block from the notice: ink background, white text, the four ways to get help on two lines (two and two), name and phone number in large type, one line under the number saying that Philippe calls back (`.contact-callback`: "Nicht erreicht? Ich rufe Sie zurück." / "Pas de réponse ? Je vous rappelle."), three buttons (call, WhatsApp, e-mail; one line on phones), the sticker to their right (below the buttons on phones), and below them the form on a `--coal` panel with white fields, using the full width. One small line under the send button (`.form-note`) says what the details are used for and links to the privacy text.
 
-**Legal page** (`.legal`, `de/impressum.html` and `fr/mentions-legales.html`) — imprint and privacy text in one left-aligned column of at most 42em, with the same header and footer as the main page. Linked from the footer and from the form note. Its texts describe what the site really does (no cookies, no statistics, fonts served locally, the form sends an e-mail): update them when that changes.
+**Legal page** (`.legal`, `de/impressum.html`, `fr/mentions-legales.html` and `en/legal-notice.html`) — imprint and privacy text in one left-aligned column of at most 42em, with the same header and footer as the main page. Linked from the footer and from the form note. Its texts describe what the site really does (no cookies, no statistics, fonts served locally, the form sends an e-mail): update them when that changes.
 
-**Footer** (`.site-footer`) — centred: the links on top (legal page, other language, back to top), the version line below them. Each link is 44px high. Below 420px the three links need two lines: the first link stands alone and the dot after it (`.footer-sep`) is hidden, so that no dot hangs at the end of a line.
+**Footer** (`.site-footer`) — centred: the links on top (legal page, the two other languages, back to top), the version line below them. Each link is 44px high. Below 500px the four links need two lines: the first link stands alone and the dot after it (`.footer-sep`) is hidden, so that no dot hangs at the end of a line.
 
 **Plain message pages** (`404.html`, and the answer of `contact.php` when JavaScript is off) — one or two `.h2` lines and a row of buttons (`.page-actions`), left-aligned, 24px below the text.
 
@@ -109,12 +109,13 @@ Breakpoints (mobile first, `min-width`):
 
 Each main service has one animal, one picture and one pun per language. The pairing is fixed:
 
-| Animal | Service | Picture | German slogan | French slogan |
-|---|---|---|---|---|
-| Marmot | Artificial intelligence | `images/murmeltier-handy.webp` | KI-Boom verschlafen? Ich wecke Sie auf. | En hibernation face à l'IA ? Je vous réveille. |
-| Valais Blacknose sheep | Computers | `images/schaf-laptop.webp` | Computer spinnt? Ich entwirre ihn. | Votre ordi, un sac de nœuds ? Je le détricote. |
+| Animal | Service | Picture | German slogan | French slogan | English slogan |
+|---|---|---|---|---|---|
+| Marmot | Artificial intelligence | `images/murmeltier-handy.webp` | KI-Boom verschlafen? Ich wecke Sie auf. | En hibernation face à l'IA ? Je vous réveille. | Sleeping on AI? I'll wake you up. |
+| Valais Blacknose sheep | Computers | `images/schaf-laptop.webp` | Computer spinnt? Ich entwirre ihn. | Votre ordi, un sac de nœuds ? Je le détricote. | Computer just spinning? I'll untangle it. |
 
 - **The pun belongs to the animal**, not to the device: the marmot sleeps and hibernates (*verschlafen*, to sleep through something, then *aufwecken*; *hibernation*, *réveiller*), the sheep gives wool: it is spun and untangled (*spinnen*, to spin yarn and, of a computer, to act up; *entwirren*; *sac de nœuds*, *détricoter*). If a picture or service changes, keep that link. The ibex and its puns (*bocken*, *rendre chèvre*) are gone since the switch to two characters.
+- **In English** the same two ideas: *to sleep on something* is to overlook it, and the marmot wakes you up; *spinning* is the wheel that turns without end on a stuck computer and also what is done with wool, and the sheep untangles it.
 - **Order:** marmot, sheep.
 - **Phones** are no longer a character of their own: "Smartphone Android" / "Android-Handy" is the first of the four extra services (pills).
 - **Slogan shape:** a question about the problem, then a short first-person answer. On the cards and notices the answer always starts on a new line (`<br>` after the question mark), so no word is left alone on the second line. The German questions are short enough to hold on one line on a phone from 360px wide and on the A4 character notices; keep new slogans that short.
@@ -139,7 +140,7 @@ Do not add scroll animations, fade-ins or hover effects on cards.
 
 ## Voice and language
 
-- **Two languages, mirrored:** German (`de/`, Swiss spelling: "ss" instead of "ß") and French (`fr/`, Swiss usage: "natel" for mobile phone). Every text change goes into both.
+- **Three languages, mirrored:** German (`de/`, Swiss spelling: "ss" instead of "ß"), French (`fr/`, Swiss usage: "natel" for mobile phone) and English (`en/`, British spelling, for visitors and residents who read neither; the phone number is written +41 79 305 53 50 there, for foreign phones). Every text change goes into all three. The printed notices exist in German and French only.
 - **Tone:** first person, warm, plain words, no jargon. Formal address (*Sie* / *vous*).
 - **French typography:** narrow no-break space (`&#8239;`) before `?`, `!` and `:`; typographic apostrophe `’`; en dash with spaces for asides.
 - **Buttons say what they do:** "079 305 53 50 anrufen", "Nachricht senden".

@@ -11,9 +11,12 @@ assets/*
 archive/*
 !archive/LISEZ-MOI.txt
 
-# Imprimés : pages HTML et PDF produits par print/build.py
+# Imprimés : pages HTML et PDF produits par print/build.py.
+# Seules les deux annonces qui partent à l'imprimerie sont publiées (A5, allemand, une image).
 print/build/
-print/pdf/
+print/pdf/*
+!print/pdf/Aushang_Computerhilfe_Murmeltier_A5.pdf
+!print/pdf/Aushang_Computerhilfe_Schaf_A5.pdf
 
 # Réglages locaux et fichiers de travail des outils
 .claude/

@@ -23,6 +23,11 @@ $texts = [
     'error' => 'Le message n’a pas pu être envoyé. Appelez-moi au 079 305 53 50.',
     'back'  => 'Retour au site',
   ],
+  'en' => [
+    'ok'    => 'Message sent. I’ll get back to you as soon as possible.',
+    'error' => 'The message could not be sent. Please call me on +41 79 305 53 50.',
+    'back'  => 'Back to the page',
+  ],
 ];
 
 function clean(string $key, int $max): string {
@@ -52,7 +57,7 @@ function underLimit(): bool {
   return $free;
 }
 
-$lang = (($_POST['lang'] ?? 'de') === 'fr') ? 'fr' : 'de';
+$lang = in_array($_POST['lang'] ?? '', ['fr', 'en'], true) ? $_POST['lang'] : 'de';
 
 // Opened directly (a bookmark, a robot): there is nothing to send, so go to the contact section.
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
@@ -107,13 +112,13 @@ if (str_contains($_SERVER['HTTP_ACCEPT'] ?? '', 'application/json')) {
 $t = $texts[$lang];
 ?>
 <!DOCTYPE html>
-<html lang="<?= $lang ?>-CH">
+<html lang="<?= $lang === 'en' ? 'en' : $lang . '-CH' ?>">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex">
 <title>ValaisIT.ch</title>
-<link rel="stylesheet" href="/css/style.css?v=2.2.4">
+<link rel="stylesheet" href="/css/style.css?v=2.4.0">
 </head>
 <body>
 <main class="wrap band">
