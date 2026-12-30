@@ -2,10 +2,11 @@
 
 Makes 6 A4 notices with 10 tear-off strips each: the duo (both characters, two
 pictures) and one notice per character, in German and in French. Every notice also
-comes in A5, with 7 strips, two copies side by side on a landscape A4 sheet: the duo
-with the same content
-and smaller pictures, the characters with less text. The contact panel carries a
-QR code to the website, made with segno (pip install segno). Texts,
+comes in A5, with 7 strips, two copies side by side on a landscape A4 sheet. The A5 duo
+is a lighter notice (pictures, slogans, one line of extra services); the A5 with the
+same content as the A4 duo is still made, with "_komplett" / "_complet" at the end of
+its name. The A5 character notices carry less text. The contact panel carries a
+captioned QR code to the website, made with segno (pip install segno). Texts,
 colours and pictures follow the website (design-system.md); change them there
 first, then here.
 
@@ -59,6 +60,8 @@ T = {
     "de": {
         "file": "Aushang_Computerhilfe_{}",
         "names": {"duo": "Duo_2Bilder", "marmotte": "Murmeltier", "mouton": "Schaf"},
+        "full": "_komplett",  # end of the file name of the A5 duo with the complete content
+        "qr": "Webseite",
         "kicker": "Guttet, Susten, Leukerbad &amp; Umgebung",
         "h1": f'Lokale Computer<span style="color: {RED}">hilfe</span>',
         "lede": "Ehemaliger PostFinance-Informatiker hilft Ihnen geduldig, verständlich und gleich um die Ecke.",
@@ -67,17 +70,19 @@ T = {
         "sticker": "Erste Diagnose<br>gratis und unverbindlich",
         "strip": "Computerhilfe",
         "chars": {
-            "marmotte": ("Künstliche Intelligenz", "Noch im KI-Winterschlaf?<br>Ich wecke Sie auf.",
+            "marmotte": ("Künstliche Intelligenz", "Im KI-Winterschlaf?<br>Ich wecke Sie auf.",
                          "ChatGPT &amp; Co. im Alltag – zum Chatten, aber auch zum Gestalten und Automatisieren.",
                          "Ein lachendes Murmeltier mit Sonnenbrille tippt auf der Alpwiese auf einem Handy."),
             "mouton": ("Computer", "Computer verknotet?<br>Ich entwirre ihn.",
-                       "Windows, Office, Fotos, Drucker, Internet und WLAN – und andere Programme.",
+                       "Windows, Office und andere Programme, Fotos, Drucker, Internet und WLAN.",
                        "Ein Schwarznasenschaf tippt im herbstlichen Lärchenwald auf einem kleinen Laptop."),
         },
     },
     "fr": {
         "file": "Annonce_Aide_informatique_{}",
         "names": {"duo": "Duo_2images", "marmotte": "Marmotte", "mouton": "Mouton"},
+        "full": "_complet",
+        "qr": "Site web",
         "kicker": "Guttet, Susten, Leukerbad &amp; environs",
         "h1": f'<span style="color: {RED}">Aide</span> informatique locale',
         "lede": "Ancien informaticien de PostFinance, je vous aide avec patience, en mots simples "
@@ -91,7 +96,7 @@ T = {
                          "ChatGPT &amp; Cie au quotidien – pour chatter, mais aussi pour créer ou automatiser.",
                          "Une marmotte hilare à lunettes de soleil pianote sur un smartphone dans un alpage."),
             "mouton": ("Ordinateur", f"Votre ordi, un sac de nœuds{NNBSP}?<br>Je le détricote.",
-                       "Windows, Office, photos, imprimante, Internet et Wi-Fi, ou d’autres applications.",
+                       "Windows, Office et d’autres applications, photos, imprimante, Internet et Wi-Fi.",
                        "Un mouton nez noir tape sur un petit ordinateur portable, sur un banc dans une forêt de mélèzes en automne."),
         },
     },
@@ -121,13 +126,18 @@ def strip(L, cut=True):
             f'</div></div>')
 
 
-def qr(size):
-    """QR code to the website, dark on a white rounded tile (scanners need dark on light)."""
+def qr(size, caption=""):
+    """QR code to the website, dark on a white rounded tile (scanners need dark on light).
+    With a caption, one word under the code says where it leads."""
     import segno
     uri = segno.make(SITE_URL, error="m").svg_data_uri(border=0, dark=INK)
     pad = round(size * 0.1)
+    text = ""
+    if caption:
+        text = (f'<div style="margin-top: {round(pad * 0.6)}px; color: {INK}; font-weight: 700; font-size: {max(8, round(size * 0.14))}px; '
+                f'line-height: 1; text-align: center; white-space: nowrap">{caption}</div>')
     return (f'<div style="flex: 0 0 auto; background: {WHITE}; border-radius: {round(size * 0.16)}px; padding: {pad}px; line-height: 0">'
-            f'<img src="{uri}" alt="QR code: {SITE}" style="width: {size}px; height: {size}px; display: block"></div>')
+            f'<img src="{uri}" alt="QR code: {SITE}" style="width: {size}px; height: {size}px; display: block">{text}</div>')
 
 
 def sticker(L, size):
@@ -158,10 +168,10 @@ def title(L, h1size, margin, size):
 </div>'''
 
 
-def intro(L, lede_size, sticker_size, gap):
+def intro(L, lede_size, sticker_size, gap, lede_style=""):
     """Intro text with the red sticker beside it, as on the website."""
     return f'''<div style="display: flex; align-items: center; justify-content: space-between; gap: {gap}px">
-<p style="margin: 0; font-size: {lede_size}px; line-height: 1.38">{L["lede"]}</p>
+<p style="margin: 0; font-size: {lede_size}px; line-height: 1.38{lede_style}">{L["lede"]}</p>
 {sticker(L, sticker_size)}
 </div>'''
 
@@ -174,7 +184,7 @@ def header(L, h1size):
 </div>'''
 
 
-def panel(L, name, phone, reach, qr_size, radius, padding):
+def panel(L, name, phone, reach, qr_size, radius, padding, caption=True):
     """The dark contact block: name, phone number, the other ways to reach me, and the QR code."""
     return f'''<div style="background: {INK}; color: {WHITE}; border-radius: {radius}px; padding: {padding}; display: flex; justify-content: space-between; align-items: center; gap: 16px">
 <div style="display: flex; flex-direction: column; gap: {round(reach * 0.45)}px; min-width: 0">
@@ -184,7 +194,7 @@ def panel(L, name, phone, reach, qr_size, radius, padding):
 </div>
 <div style="font-size: {reach}px; font-weight: 500; white-space: nowrap; opacity: .9">{REACH}</div>
 </div>
-{qr(qr_size)}
+{qr(qr_size, L["qr"] if caption else "")}
 </div>'''
 
 
@@ -237,12 +247,14 @@ def single(L, lang, k):
     tag, slogan, detail, alt = L["chars"][k]
     others = [L["chars"][o][0] for o in ORDER if o != k] + L["pills"]
     h1size = 62 if lang == "de" else 52
+    # German: sized so that the question ("Computer verknotet?") holds on one line of the text column.
+    slogan_size = 30 if lang == "de" else 34
     inner = header(L, h1size) + f'''
 <div style="display: flex; gap: 26px; align-items: stretch">
 <div style="flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; justify-content: space-between; padding: 4px 0 2px">
 <div style="display: flex; flex-direction: column; gap: 16px">
 {label(tag)}
-<div style="{DISPLAY}; font-weight: 700; font-size: 34px; line-height: 1.12; letter-spacing: -0.02em">{slogan}</div>
+<div style="{DISPLAY}; font-weight: 700; font-size: {slogan_size}px; line-height: 1.12; letter-spacing: -0.02em">{slogan}</div>
 <div style="font-size: 18px; line-height: 1.45">{detail}</div>
 </div>
 <div style="display: flex; flex-direction: column; gap: 10px">
@@ -269,11 +281,11 @@ def a5_frame(L, inner, padding):
 </div>'''
 
 
-def a5_header(L, h1size, kicker, logo, lede, stk, portrait_size=60):
+def a5_header(L, h1size, kicker, logo, lede, stk, portrait_size=60, lede_style=""):
     return f'''<div style="display: flex; flex-direction: column; gap: 8px">
 {kicker_row(L, kicker, logo)}
 {title(L, h1size, "2px 0 0", portrait_size)}
-{intro(L, lede, stk, 16)}
+{intro(L, lede, stk, 16, lede_style)}
 </div>'''
 
 
@@ -300,7 +312,35 @@ def half(L, lang, k):
 
 
 def duo_half(L, lang):
-    """The duo notice in A5: same content as A4, smaller pictures and type."""
+    """The duo notice in A5: lighter than the A4, so the small sheet can breathe. Each picture keeps its
+    label and slogan only (no detail text), the extra services are one quiet line of text instead of
+    four pills, and the margins are as wide as on the character A5 notices."""
+    # The French intro runs over three lines, so its pictures are a little lower to keep the same air.
+    pic_h = 240 if lang == "de" else 226
+    cards = []
+    for k in ORDER:
+        tag, slogan, detail, alt = L["chars"][k]
+        cards.append(f'''<div style="display: flex; flex-direction: column; gap: 7px">
+<div style="height: {pic_h}px; border-radius: 16px; overflow: hidden; margin-bottom: 3px">{picture(k, alt, f"width: 100%; height: 100%; object-position: {FOCUS[k]}")}</div>
+{label(tag, 11)}
+<div style="{DISPLAY}; font-weight: 700; font-size: 16px; line-height: 1.15; letter-spacing: -0.01em">{slogan}</div>
+</div>''')
+    h1size = 40 if lang == "de" else 34
+    inner = a5_header(L, h1size, 11, 15, 13, 11, 46, "; text-wrap: balance") + f'''
+<div style="display: grid; grid-template-columns: repeat({len(ORDER)}, 232px); justify-content: space-between; align-items: start">
+{"".join(cards)}
+</div>
+<div style="display: flex; align-items: baseline; gap: 10px">
+{label(L["more"], 11)}
+<div style="font-size: 12px; font-weight: 600; white-space: nowrap">{" · ".join(L["pills"])}</div>
+</div>
+{panel(L, 14, 24, 12, 46, 18, "12px 16px 12px 20px")}'''
+    return a5_frame(L, inner, "24px 28px 18px")
+
+
+def duo_half_full(L, lang):
+    """The A5 duo with the complete content of the A4 (detail text under each slogan, the extra services
+    as pills), in small type. Kept beside the lighter A5 duo, under a name ending in _komplett / _complet."""
     cards = []
     for k in ORDER:
         tag, slogan, detail, alt = L["chars"][k]
@@ -319,7 +359,7 @@ def duo_half(L, lang):
 <div style="margin-right: 3px">{label(L["more"], 10)}</div>
 {"".join(pill(p, 10.5) for p in L["pills"])}
 </div>
-{panel(L, 13, 24, 11, 46, 18, "10px 14px 10px 18px")}'''
+{panel(L, 13, 24, 11, 46, 18, "10px 14px 10px 18px", caption=False)}'''
     return a5_frame(L, inner, "16px 24px 12px")
 
 
@@ -373,6 +413,7 @@ def build_html(font_dir):
         pages = [("duo", "", A4, duo(L, lang))]
         pages += [(k, "", A4, single(L, lang, k)) for k in ORDER]
         pages += [("duo", "_A5", A4_LANDSCAPE, a5_sheet(duo_half(L, lang)))]
+        pages += [("duo", "_A5" + L["full"], A4_LANDSCAPE, a5_sheet(duo_half_full(L, lang)))]
         pages += [(k, "_A5", A4_LANDSCAPE, a5_sheet(half(L, lang, k))) for k in ORDER]
         for key, suffix, size, body in pages:
             name = L["file"].format(L["names"][key]) + suffix

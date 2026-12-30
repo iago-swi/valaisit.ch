@@ -33,7 +33,34 @@
   });
 })();
 
-// Stop the character videos for visitors who prefer reduced motion.
-if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) {
-  document.querySelectorAll('.duo-figure video').forEach(function (v) { v.pause(); v.removeAttribute('autoplay'); });
-}
+// Character loops: each picture has a small button that pauses and restarts its loop,
+// and a click on the picture does the same. Visitors who prefer reduced motion start
+// with the loops paused, on the still picture, and can play them with the button.
+(function () {
+  var still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  document.querySelectorAll('.duo-figure').forEach(function (figure) {
+    var video = figure.querySelector('video');
+    var button = figure.querySelector('.loop-toggle');
+    if (!video || !button) return;
+
+    // The button shows what a click will do: pause while playing, play while paused.
+    function show() {
+      button.dataset.state = video.paused ? 'paused' : 'playing';
+      button.setAttribute('aria-label', video.paused ? button.dataset.play : button.dataset.pause);
+    }
+    function toggle() {
+      if (!video.paused) { video.pause(); return; }
+      var started = video.play();
+      if (started && started.catch) started.catch(function () {});   // the browser may refuse to play
+    }
+
+    if (still) { video.removeAttribute('autoplay'); video.pause(); }
+    video.addEventListener('play', show);
+    video.addEventListener('pause', show);
+    video.addEventListener('click', toggle);
+    button.addEventListener('click', toggle);
+    button.hidden = false;
+    show();
+  });
+})();

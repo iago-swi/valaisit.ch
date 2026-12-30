@@ -31,14 +31,16 @@ Android phones, websites, security and new devices are listed as extra services.
 /
 ├── site/                  # The website: this folder, and only this one, goes on the server
 │   ├── index.html         # Fallback redirect (browser language → de/ or fr/)
-│   ├── .htaccess          # Language redirect, 404
+│   ├── .htaccess          # https without www, language redirect, 404, browser cache
+│   ├── robots.txt, sitemap.xml
 │   ├── 404.html
 │   ├── contact.php        # Contact form handler (sends an e-mail)
 │   ├── css/style.css      # Single stylesheet, design tokens at the top
-│   ├── js/script.js       # Sends the form in the background, pauses loops for reduced motion
-│   ├── images/            # Marmot, sheep, duo banner, portrait, Open Graph image, favicon
+│   ├── js/script.js       # Sends the form in the background, pause button of the loops
+│   ├── fonts/             # Inter and Space Grotesk, served from the site itself
+│   ├── images/            # Marmot, sheep, duo banner, portrait, Open Graph image, icons
 │   ├── media/             # Short silent loops of the two characters (MP4)
-│   └── de/  fr/           # One folder per language, mirrored content
+│   └── de/  fr/           # One folder per language, mirrored content: main page and legal page
 ├── print/                 # Printed notices with tear-off strips (build script, not served)
 ├── docs/screenshots/      # Screenshots for this README
 ├── assets/                # Original pictures and videos (private, not in this repository)

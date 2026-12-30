@@ -3,23 +3,26 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ValaisIT.ch – Lokale Computerhilfe in Guttet, Susten, Leukerbad &amp; Umgebung</title>
-<meta name="description" content="Ehemaliger PostFinance-Informatiker hilft Ihnen bei Computer, Handy und KI – geduldig, verständlich und gleich um die Ecke. Erste Diagnose gratis und unverbindlich.">
+<title>Computerhilfe in Guttet, Leuk, Susten, Leukerbad – ValaisIT.ch</title>
+<meta name="description" content="Computerhilfe in Guttet, Leuk, Susten, Leukerbad und Umgebung. Ehemaliger PostFinance-Informatiker hilft bei Computer, Handy und KI. Erste Diagnose gratis.">
 <link rel="canonical" href="https://valaisit.ch/de/">
 <link rel="alternate" hreflang="de" href="https://valaisit.ch/de/">
 <link rel="alternate" hreflang="fr" href="https://valaisit.ch/fr/">
 <link rel="alternate" hreflang="x-default" href="https://valaisit.ch/de/">
 <meta property="og:title" content="ValaisIT.ch – Lokale Computerhilfe">
-<meta property="og:description" content="Hilfe bei Computer, Handy und KI in Guttet, Susten, Leukerbad &amp; Umgebung. Erste Diagnose gratis und unverbindlich.">
+<meta property="og:description" content="Hilfe bei Computer, Handy und KI in Guttet, Leuk, Susten, Leukerbad &amp; Umgebung. Erste Diagnose gratis und unverbindlich.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://valaisit.ch/de/">
 <meta property="og:image" content="https://valaisit.ch/images/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta property="og:locale" content="de_CH">
+<meta property="og:locale:alternate" content="fr_CH">
 <link rel="icon" type="image/svg+xml" href="../images/favicon.svg">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../css/style.css">
+<link rel="apple-touch-icon" href="../images/apple-touch-icon.png">
+<link rel="preload" href="../fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/style.css?v=2.2.0">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -29,9 +32,15 @@
   "image": "https://valaisit.ch/images/og.jpg",
   "telephone": "+41793055350",
   "email": "contact@valaisit.ch",
-  "founder": { "@type": "Person", "name": "Philippe Noth" },
-  "address": { "@type": "PostalAddress", "addressLocality": "Guttet", "addressRegion": "VS", "addressCountry": "CH" },
-  "areaServed": "Guttet, Susten, Leukerbad und Umgebung",
+  "description": "Lokale Hilfe bei Computer, Handy und künstlicher Intelligenz. Erste Diagnose gratis und unverbindlich.",
+  "founder": { "@type": "Person", "name": "Philippe Noth", "url": "https://noth.ch" },
+  "address": { "@type": "PostalAddress", "postalCode": "3956", "addressLocality": "Guttet-Feschel", "addressRegion": "VS", "addressCountry": "CH" },
+  "areaServed": [
+    { "@type": "Place", "name": "Guttet-Feschel" },
+    { "@type": "Place", "name": "Leuk" },
+    { "@type": "Place", "name": "Susten" },
+    { "@type": "Place", "name": "Leukerbad" }
+  ],
   "knowsLanguage": ["de", "fr", "en", "it"]
 }
 </script>
@@ -84,21 +93,27 @@
     <article>
       <div class="duo-figure">
         <video src="../media/anim-marmotte.mp4" poster="../images/murmeltier-handy.webp" autoplay muted loop playsinline aria-label="Ein lachendes Murmeltier mit Sonnenbrille sitzt auf der Alpwiese und tippt auf einem Handy."></video>
+        <button class="loop-toggle" type="button" hidden data-pause="Animation anhalten" data-play="Animation abspielen" aria-label="Animation anhalten">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-pause" d="M8 5v14M16 5v14"/><path class="i-play" d="M8 5l11 7-11 7z"/></svg>
+        </button>
       </div>
       <div>
         <span class="label">Künstliche Intelligenz</span>
-        <h2>Noch im KI-Winterschlaf?<br>Ich wecke Sie auf.</h2>
+        <h2>Im <span class="nowrap">KI-Winterschlaf?</span><br>Ich wecke Sie auf.</h2>
         <p>ChatGPT &amp; Co. im Alltag – zum Chatten, aber auch zum Gestalten und Automatisieren.</p>
       </div>
     </article>
     <article>
       <div class="duo-figure">
         <video src="../media/anim-mouton-laptop.mp4" poster="../images/schaf-laptop.webp" autoplay muted loop playsinline aria-label="Ein zotteliges Schwarznasenschaf sitzt auf einer Holzbank im herbstlichen Lärchenwald und tippt auf einem kleinen Laptop."></video>
+        <button class="loop-toggle" type="button" hidden data-pause="Animation anhalten" data-play="Animation abspielen" aria-label="Animation anhalten">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-pause" d="M8 5v14M16 5v14"/><path class="i-play" d="M8 5l11 7-11 7z"/></svg>
+        </button>
       </div>
       <div>
         <span class="label">Computer</span>
         <h2>Computer verknotet?<br>Ich entwirre ihn.</h2>
-        <p>Windows, Office, Fotos, Drucker, Internet und WLAN – und andere Programme.</p>
+        <p>Windows, Office und andere Programme, Fotos, Drucker, Internet und WLAN.</p>
       </div>
     </article>
   </section>
@@ -135,7 +150,7 @@
       <li>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg>
         <h3>Bei Ihnen zu Hause</h3>
-        <p>Ich komme vorbei – in Guttet und in den Nachbardörfern.</p>
+        <p>Ich komme vorbei – in Guttet, Susten, Leukerbad und Umgebung.</p>
       </li>
       <li>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>
@@ -158,9 +173,9 @@
   <!-- ÜBER MICH -->
   <section class="wrap band band-rule">
     <div class="about">
-      <h2 class="h2">Geduldig, verständlich und gleich um die Ecke.</h2>
+      <h2 class="h2">Ihr Nachbar für Computerfragen.</h2>
       <div class="about-text">
-        <p>Ich bin Philippe Noth und wohne in Guttet. Früher habe ich als Informatiker bei PostFinance gearbeitet, und ein bisschen «Geek» war ich schon immer. Heute helfe ich bereits Freunden bei Computerproblemen und könnte auch den Leuten im Dorf und in der Umgebung unter die Arme greifen.</p>
+        <p>Ich bin Philippe Noth und wohne in Guttet. Früher habe ich als Informatiker bei PostFinance gearbeitet, und ein bisschen «Geek» war ich schon immer. Heute helfe ich bereits Freunden bei Computerproblemen und greife gern auch den Leuten im Dorf und in der Umgebung unter die Arme.</p>
         <p>Ich nehme mir Zeit, erkläre ohne Fachchinesisch und spreche Deutsch und Französisch. Und auch Englisch und Italienisch. Mehr über mich finden Sie auf <a href="https://noth.ch" rel="noopener">noth.ch</a>.</p>
       </div>
     </div>
@@ -180,7 +195,7 @@
           </div>
         </div>
         <div class="contact-note">
-          <img class="portrait" src="../images/philippe-noth.webp" width="240" height="240" alt="Philippe Noth">
+          <img class="portrait" src="../images/philippe-noth.webp" width="240" height="240" alt="Philippe Noth" loading="lazy" decoding="async">
           <span class="sticker">Erste Diagnose<br>gratis und unverbindlich</span>
         </div>
       </div>
@@ -208,6 +223,7 @@
           <textarea id="message" name="message" required maxlength="3000"></textarea>
         </div>
         <button class="btn btn-red" type="submit">Nachricht senden</button>
+        <p class="form-note">Ihre Angaben verwende ich nur, um Ihnen zu antworten. <a href="impressum.html#datenschutz">Datenschutz</a></p>
         <p class="form-status" role="status" aria-live="polite"></p>
       </form>
     </div>
@@ -215,16 +231,16 @@
 
   <!-- MURMELTIER UND SCHAF -->
   <section class="wrap band band-end">
-    <figure class="banner"><img src="../images/duo.webp" width="1600" height="900" alt="Murmeltier und Schwarznasenschaf sitzen zusammen auf einer Alpwiese vor einem Walliser Bergdorf, mit Handy und Laptop."></figure>
+    <figure class="banner"><img src="../images/duo.webp" width="1600" height="900" loading="lazy" decoding="async" alt="Murmeltier und Schwarznasenschaf sitzen zusammen auf einer Alpwiese vor einem Walliser Bergdorf, mit Handy und Laptop."></figure>
   </section>
 
 </main>
 
 <footer class="wrap site-footer">
-  <span>valaisit.ch v2.1.0, 2026 · Philippe Noth, Guttet</span>
-  <span><a href="../fr/index.html" lang="fr" hreflang="fr">Français</a> · <a href="#top">Nach oben</a></span>
+  <span>valaisit.ch v2.2.0, 2026 · Philippe Noth, Guttet</span>
+  <span><a href="impressum.html">Impressum &amp; Datenschutz</a> · <a href="../fr/index.html" lang="fr" hreflang="fr">Français</a> · <a href="#top">Nach oben</a></span>
 </footer>
 
-<script src="../js/script.js" defer></script>
+<script src="../js/script.js?v=2.2.0" defer></script>
 </body>
 </html>
