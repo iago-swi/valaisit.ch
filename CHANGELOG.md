@@ -2,6 +2,41 @@
 
 All notable changes to the valaisit.ch website, newest first. See [VERSIONING.md](VERSIONING.md) for how versions are numbered and published.
 
+## 2.2.0 — 2026-12-30
+
+**Safer, lighter, easier to find**
+
+- The site now always opens on its secure address, https://valaisit.ch, also when someone types the address without "https" or with "www".
+- New page "Impressum & Datenschutz" / "Mentions légales et protection des données", linked at the bottom of every page and under the contact form.
+- The fonts are now stored on the site itself: nothing is loaded from Google any more.
+- The page is about 40% lighter (1.4 MB instead of 2.5 MB) with the same picture quality, and browsers keep pictures and animations for returning visitors.
+- Search engines get more help: "Leuk" in the page title and description, a site map, and the area served.
+
+**The animations can be paused**
+
+- Each animal picture has a small button in its lower right corner that pauses and restarts its animation. A click on the picture does the same.
+
+**Texts**
+
+- New German slogan for the marmot: "Im KI-Winterschlaf? Ich wecke Sie auf." It is short enough to hold on one line on a phone.
+- "About me" has a new heading: "Ihr Nachbar für Computerfragen." / "Votre voisin pour les questions d'informatique."
+- Clearer wording in a few places: home visits "in Guttet, Susten, Leukerbad und Umgebung" / "à Guttet, Susten, Leukerbad et environs", and "Windows, Office und andere Programme, Fotos, Drucker, Internet und WLAN" / "Windows, Office et d'autres applications, photos, imprimante, Internet et Wi-Fi".
+
+**On phones**
+
+- The questions of both German slogans hold on one line from 360 px wide.
+- On very narrow phones the labels of the contact buttons no longer break over two lines.
+- The links in the header and the footer are larger targets for fingers.
+- The site has an icon for the iPhone home screen.
+
+**Printed notices**
+
+- The A5 notice with both animals is lighter: larger slogans, wider margins, no small print. The A5 with the complete content is still made, under a file name ending in `_komplett` / `_complet`.
+- The QR code has a caption: "Webseite" / "Site web".
+- On the German A4 notices with one animal, the question of the slogan holds on one line.
+
+The footer shows valaisit.ch v2.2.0.
+
 ## 2.1.0 — 2026-12-30
 
 **Centred page**

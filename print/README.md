@@ -2,7 +2,7 @@
 
 The paper twin of the website: A4 and A5 notices with tear-off strips, to hang in the village shop and on notice boards. Same colours, fonts, pictures, slogans and phone number as the site ([design-system.md](../design-system.md)).
 
-`build.py` makes six A4 notices:
+`build.py` makes six A4 notices (and their A5 versions, see below):
 
 | | German | French |
 |---|---|---|
@@ -12,9 +12,11 @@ The paper twin of the website: A4 and A5 notices with tear-off strips, to hang i
 
 The older notices with three characters (ibex, marmot, sheep) are no longer generated; their last PDFs are kept in `archive/annonces-3-animaux/` (private, not in this repository), the trio ones renamed `…_Trio_3Bilder` / `…_Trio_3images`. Only the two-character notices are used from now on.
 
-Each notice has the location label, the title with Philippe's small round portrait at its right, the short intro text with the red sticker beside it, the character card(s), the extra services, the dark contact panel (name, phone number, "WhatsApp · contact@valaisit.ch · valaisit.ch" and a QR code to valaisit.ch), and ten strips with "Computerhilfe" / "Aide informatique", "IT Support" for English speakers, the phone number and ValaisIT.ch.
+Each notice has the location label, the title with Philippe's small round portrait at its right, the short intro text with the red sticker beside it, the character card(s), the extra services, the dark contact panel (name, phone number, "WhatsApp · contact@valaisit.ch · valaisit.ch" and a QR code to valaisit.ch, captioned "Webseite" / "Site web"), and ten strips with "Computerhilfe" / "Aide informatique", "IT Support" for English speakers, the phone number and ValaisIT.ch.
 
-All six notices also come in **A5**, for boards with little room: same file name with `_A5` at the end. Each PDF is a landscape A4 sheet with two copies side by side, and A5 has seven strips of the same size as on A4. The duo A5 has the same content as the A4, with smaller pictures and type. The character A5 notices list only the other character and Android phones as extra services.
+All six notices also come in **A5**, for boards with little room: same file name with `_A5` at the end. Each PDF is a landscape A4 sheet with two copies side by side, and A5 has seven strips of the same size as on A4. The duo A5 is a lighter notice, so that the small sheet is not crowded: the two pictures with their label and slogan (no detail text), the extra services as one line of text instead of pills, and wider margins. The A5 with the complete content of the A4 duo, in small type, is still made: `Aushang_Computerhilfe_Duo_2Bilder_A5_komplett` and `Annonce_Aide_informatique_Duo_2images_A5_complet`. The character A5 notices list only the other character and Android phones as extra services. That makes 14 PDFs in all.
+
+On the German A4 character notices the slogan is set a little smaller than on the French ones, so that its question holds on one line.
 
 ## Building
 

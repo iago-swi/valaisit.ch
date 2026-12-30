@@ -1,8 +1,8 @@
 /* ==========================================================================
    ValaisIT.ch — one stylesheet, no framework, no build step
-   1. Tokens  2. Reset + base  3. Shared pieces  4. Header  5. Hero
+   1. Tokens + fonts  2. Reset + base  3. Shared pieces  4. Header  5. Hero
    6. Duo (marmot, sheep)  7. Also  8. Ways  9. About  10. Contact
-   11. Footer  12. Motion  13. Breakpoints  14. Media
+   11. Legal page  12. Footer  13. Motion  14. Breakpoints  15. Media
    ========================================================================== */
 
 /* ============ 1. TOKENS ============ */
@@ -15,6 +15,9 @@
   --red-d: #A50D26;
   --muted: #555761;
   --rule:  rgba(22, 23, 29, 0.16);
+  --sky:   #9CC3E6;   /* behind a picture while it loads */
+  --ok:    #9BE3B0;   /* form: message sent (on the dark panel) */
+  --err:   #FFB3BE;   /* form: message not sent (on the dark panel) */
 
   --display: 'Space Grotesk', system-ui, sans-serif;
   --body:    'Inter', system-ui, sans-serif;
@@ -22,6 +25,23 @@
   --wrap: 1000px;
   --gutter: 20px;
   --radius: 28px;
+}
+
+/* Fonts are served from this site (fonts/), not from Google: faster, and no visitor data leaves the server.
+   Both files are variable-weight Latin subsets. */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url('../fonts/inter-latin.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Space Grotesk';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('../fonts/space-grotesk-latin.woff2') format('woff2');
 }
 
 /* ============ 2. RESET + BASE ============ */
@@ -39,6 +59,9 @@ a { color: inherit; }
 img, svg { display: block; max-width: 100%; }
 button, input, textarea { font: inherit; color: inherit; }
 :focus-visible { outline: 3px solid var(--red); outline-offset: 3px; border-radius: 4px; }
+/* No single word left alone on the last line of a paragraph; headings break into even lines. */
+p, li { text-wrap: pretty; }
+h1, h2, h3 { text-wrap: balance; }
 
 /* ============ 3. SHARED PIECES ============ */
 .wrap {
@@ -51,6 +74,7 @@ button, input, textarea { font: inherit; color: inherit; }
 .band-rule { border-top: 1px solid var(--rule); }
 
 .red { color: var(--red); }
+.nowrap { white-space: nowrap; }
 
 /* small tracked label — taken straight from the printed notice */
 .label {
@@ -114,9 +138,11 @@ button, input, textarea { font: inherit; color: inherit; }
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  padding-block: 20px;
+  padding-block: 12px;
 }
+/* Every link in the header is at least 44px high, for fingers. */
 .brand {
+  padding-block: 8px;
   font-family: var(--display);
   font-weight: 700;
   font-size: 1.25rem;
@@ -133,7 +159,10 @@ button, input, textarea { font: inherit; color: inherit; }
   font-size: 0.875rem;
 }
 .lang-switch a {
-  padding: 6px 12px;
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 14px;
   text-decoration: none;
   letter-spacing: 0.04em;
 }
@@ -141,6 +170,7 @@ button, input, textarea { font: inherit; color: inherit; }
 .lang-switch a:focus-visible { outline-offset: -3px; }
 .header-phone {
   display: none;
+  padding-block: 8px;
   font-family: var(--display);
   font-weight: 700;
   font-size: 1.125rem;
@@ -152,7 +182,8 @@ button, input, textarea { font: inherit; color: inherit; }
 /* ============ 5. HERO ============ */
 /* The page is centred on the duo below: location label above the title. */
 .hero-head { text-align: center; }
-.hero { padding-top: clamp(20px, 4vw, 48px); padding-bottom: clamp(36px, 5vw, 64px); }
+/* overflow-x: the sticker is stamped on from a larger size; on a phone that must not widen the page. */
+.hero { padding-top: clamp(20px, 4vw, 48px); padding-bottom: clamp(36px, 5vw, 64px); overflow-x: clip; }
 .hero .label { display: block; margin-bottom: 14px; }
 .hero h1 {
   font-family: var(--display);
@@ -183,27 +214,62 @@ button, input, textarea { font: inherit; color: inherit; }
 .hero .sticker { grid-area: sticker; margin-top: 4px; }
 
 /* ============ 6. DUO (marmot: AI, sheep: computer) ============ */
-/* Below 760px each card is a row: picture left, text right. From 760px: two narrow centred columns
+/* Below 760px each card is a row: picture left (40%), text right; the type is sized so that the German
+   questions ("Im KI-Winterschlaf?", "Computer verknotet?") hold on one line from 360px. From 760px: two narrow centred columns
    with a wide gap; each picture is shown whole at 3:4 (mountain top included), at most 340px wide. */
 .duo { display: grid; gap: 28px; }
 .duo article {
   display: grid;
-  grid-template-columns: 42% 1fr;
-  gap: 16px;
+  grid-template-columns: 40% 1fr;
+  gap: 14px;
   align-items: center;
 }
 .duo-figure {
+  position: relative;
   border-radius: 20px;
   overflow: hidden;
   aspect-ratio: 3 / 4;
-  background: #9CC3E6;
+  background: var(--sky);
 }
-.duo-figure img { width: 100%; height: 100%; object-fit: cover; }
+/* Pause / play button of a loop, in the lower right corner of the picture. The touch area is 44px,
+   the visible disc 32px. js/script.js shows the button; clicking the picture does the same. */
+.loop-toggle {
+  position: absolute;
+  right: 4px;
+  bottom: 4px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--white);
+  cursor: pointer;
+}
+.loop-toggle[hidden] { display: none; }
+.loop-toggle::before {
+  content: "";
+  position: absolute;
+  inset: 6px;
+  border-radius: 50%;
+  background: var(--ink);
+  background: color-mix(in srgb, var(--ink) 62%, transparent);
+  transition: background-color .15s ease;
+}
+.loop-toggle svg { position: relative; width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.loop-toggle .i-play { display: none; fill: currentColor; stroke-width: 1.6; }
+.loop-toggle[data-state="paused"] .i-pause { display: none; }
+.loop-toggle[data-state="paused"] .i-play { display: block; }
+@media (hover: hover) { .loop-toggle:hover::before { background: var(--ink); } }
+.loop-toggle:focus-visible { outline-color: var(--white); outline-offset: -5px; }
+.duo-figure video { cursor: pointer; }
 .duo .label { display: block; margin-bottom: 8px; font-size: 0.75rem; }
 .duo h2 {
   font-family: var(--display);
   font-weight: 700;
-  font-size: clamp(1.125rem, 2.1vw, 1.5rem);
+  font-size: clamp(1.0625rem, 2.1vw, 1.5rem);
   line-height: 1.15;
   letter-spacing: -0.015em;
 }
@@ -258,7 +324,7 @@ button, input, textarea { font: inherit; color: inherit; }
   color: var(--white);
   border-radius: var(--radius);
 }
-.contact-modes { color: rgba(255, 255, 255, 0.82); }
+.contact-modes, .form-note { color: color-mix(in srgb, var(--white) 82%, transparent); }
 .contact-name {
   margin-top: 6px;
   font-family: var(--display);
@@ -270,10 +336,11 @@ button, input, textarea { font: inherit; color: inherit; }
 .contact-name a { text-decoration: none; white-space: nowrap; }
 @media (hover: hover) { .contact-name a:hover { text-decoration: underline; text-decoration-color: var(--red); } }
 .contact-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
-/* Small screens: the three buttons share one line, a little tighter. */
+/* Small screens: the three buttons share one line, a little tighter. Their labels never break;
+   on a very narrow phone (under about 350px) the third button moves to a second line instead. */
 @media (max-width: 639px) {
-  .contact-actions { flex-wrap: nowrap; gap: 8px; }
-  .contact-actions .btn { flex: 1 1 auto; justify-content: center; padding-inline: 10px; font-size: 0.9375rem; }
+  .contact-actions { gap: 8px; }
+  .contact-actions .btn { flex: 1 1 auto; justify-content: center; padding-inline: 10px; font-size: 0.9375rem; white-space: nowrap; }
 }
 .contact-panel .btn-line { border-color: var(--white); color: var(--white); }
 @media (hover: hover) { .contact-panel .btn-line:hover { background: var(--white); color: var(--ink); } }
@@ -311,11 +378,14 @@ button, input, textarea { font: inherit; color: inherit; }
   border-radius: 12px;
 }
 .field textarea { min-height: 120px; resize: vertical; }
-.field input:focus-visible, .field textarea:focus-visible { outline: none; border-color: var(--red); box-shadow: 0 0 0 3px rgba(255,255,255,.5); }
+.field input:focus-visible, .field textarea:focus-visible { outline: none; border-color: var(--red); box-shadow: 0 0 0 3px color-mix(in srgb, var(--white) 50%, transparent); }
 .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 .form-status { min-height: 1.5em; font-weight: 600; }
-.form-status[data-state="ok"]    { color: #9BE3B0; }
-.form-status[data-state="error"] { color: #FFB3BE; }
+.form-status[data-state="ok"]    { color: var(--ok); }
+.form-status[data-state="error"] { color: var(--err); }
+/* One line under the button: what the details are used for, with a link to the privacy text. */
+.form-note { font-size: 0.875rem; }
+.form-note a { text-underline-offset: 3px; }
 .contact-form .btn { justify-self: start; }
 .contact-form .btn[disabled] { opacity: .6; cursor: progress; }
 /* From 760px the form uses the full width: name and phone/e-mail side by side, the message below. */
@@ -327,19 +397,37 @@ button, input, textarea { font: inherit; color: inherit; }
   .contact-form > .field-half { grid-column: auto; }
 }
 
-/* ============ 11. FOOTER ============ */
+/* ============ 11. LEGAL PAGE ============ */
+/* Imprint and privacy: plain running text, left-aligned, in one readable column. */
+.legal { max-width: 42em; }
+.legal h1 {
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: clamp(1.75rem, 4.4vw, 2.5rem);
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+}
+.legal h2 { margin-top: 2em; font-family: var(--display); font-weight: 700; font-size: 1.375rem; line-height: 1.2; letter-spacing: -0.01em; }
+.legal h3 { margin-top: 1.6em; font-size: 1rem; font-weight: 700; }
+.legal p { margin-top: 0.6em; }
+.legal a { text-decoration-color: var(--red); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+.legal .legal-date { margin-top: 2.4em; color: var(--muted); font-size: 0.9375rem; }
+
+/* ============ 12. FOOTER ============ */
 .site-footer {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   justify-content: space-between;
-  gap: 8px 24px;
-  padding-block: 22px;
+  gap: 0 24px;
+  padding-block: 10px;
   font-size: 0.9375rem;
   color: var(--muted);
 }
-.site-footer a { text-underline-offset: 3px; }
+/* The padding makes each footer link 44px high, for fingers. */
+.site-footer a { display: inline-block; padding-block: 11px; text-underline-offset: 3px; }
 
-/* ============ 12. MOTION ============ */
+/* ============ 13. MOTION ============ */
 /* one moment only: the sticker gets slapped onto the page */
 @keyframes stamp {
   0%   { opacity: 0; transform: rotate(-16deg) scale(1.7); }
@@ -350,10 +438,10 @@ button, input, textarea { font: inherit; color: inherit; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .hero .sticker { animation: none; }
-  .btn { transition: none; }
+  .btn, .loop-toggle::before { transition: none; }
 }
 
-/* ============ 13. BREAKPOINTS ============ */
+/* ============ 14. BREAKPOINTS ============ */
 @media (min-width: 640px) {
   :root { --gutter: 32px; }
   .header-phone { display: block; }
@@ -377,19 +465,19 @@ button, input, textarea { font: inherit; color: inherit; }
 }
 @media (min-width: 1024px) {
   .ways-list { grid-template-columns: repeat(4, 1fr); }
-  .ways-list li { grid-template-columns: 1fr; }
+  .ways-list li { grid-template-columns: 1fr; align-content: start; }
   .ways-list svg { grid-row: auto; margin-bottom: 8px; }
   .ways-list p { grid-column: 1; }
   .ways-list li { text-align: center; }
   .ways-list svg { justify-self: center; }
 }
 
-/* ============ 14. MEDIA: character loops and group banners ============ */
+/* ============ 15. MEDIA: character loops and wide pictures ============ */
 /* Character cards play a short silent loop (media/*.mp4, poster = the still picture).
-   js/script.js pauses them for visitors who prefer reduced motion. */
+   js/script.js adds the pause button and starts them paused for visitors who prefer reduced motion. */
 .duo-figure video { display: block; width: 100%; height: 100%; object-fit: cover; }
-/* Wide illustration of the three characters together (about section, 404). */
-.banner { margin: 0 0 clamp(28px, 4vw, 48px); border-radius: var(--radius); overflow: hidden; background: #9CC3E6; }
+/* Wide illustrations: the two characters together (end of the page) and the lost marmot (404). */
+.banner { margin: 0 0 clamp(28px, 4vw, 48px); border-radius: var(--radius); overflow: hidden; background: var(--sky); }
 .banner img { width: 100%; height: auto; }
 .banner-404 { max-width: 560px; }
 /* The group picture closes the page, right after the contact panel. */
