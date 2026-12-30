@@ -10,7 +10,7 @@ The repository holds one product, the website. Its versions follow `MAJOR.MINOR.
 - **MINOR** — a new section, page, character or service.
 - **PATCH** — corrections to text, pictures or layout.
 
-A change to the documentation only (README.md, design-system.md, CLAUDE.md, VERSIONING.md and the like) gets no version.
+A change to the documentation only (README.md, DESIGN_SYSTEM.md, CLAUDE.md, VERSIONING.md and the like) gets no version.
 
 Each version has:
 

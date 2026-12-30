@@ -104,7 +104,7 @@ valaisit.ch/
 ├── README.md              Présentation du projet sur GitHub
 ├── .gitignore             Ce qui ne va pas sur GitHub : assets/, archive/, print/build/, print/pdf/ (sauf deux annonces)
 ├── CLAUDE.md              Consignes pour Claude Code
-├── design-system.md       Couleurs, polices, composants, personnages et ton du site
+├── DESIGN_SYSTEM.md       Couleurs, polices, composants, personnages et ton du site
 └── VERSIONING.md          Numérotation des versions et publication par pull request
 ```
 
