@@ -337,7 +337,7 @@ h1, h2, h3 { text-wrap: balance; }
   color: var(--white);
   border-radius: var(--radius);
 }
-.contact-modes, .form-note { color: color-mix(in srgb, var(--white) 82%, transparent); }
+.contact-modes, .contact-callback, .form-note { color: color-mix(in srgb, var(--white) 82%, transparent); }
 .contact-name {
   margin-top: 6px;
   font-family: var(--display);
@@ -348,6 +348,8 @@ h1, h2, h3 { text-wrap: balance; }
 }
 .contact-name a { text-decoration: none; white-space: nowrap; }
 @media (hover: hover) { .contact-name a:hover { text-decoration: underline; text-decoration-color: var(--red); } }
+/* One line under the number: nobody has to catch me at the right moment. */
+.contact-callback { margin-top: 8px; }
 .contact-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
 /* Small screens: the three buttons share one line, a little tighter. Their labels never break;
    on a very narrow phone (under about 350px) the third button moves to a second line instead. */
@@ -430,6 +432,9 @@ h1, h2, h3 { text-wrap: balance; }
 }
 /* The padding makes each footer link 44px high, for fingers. */
 .site-footer a { display: inline-block; padding-block: 11px; text-underline-offset: 3px; }
+/* On a narrow phone the three links need two lines. The first link then stands alone and the dot after it
+   is hidden, so that no dot is left hanging at the end of the line. */
+@media (max-width: 419px) { .footer-sep { display: block; height: 0; overflow: hidden; } }
 
 /* ============ 13. MOTION ============ */
 /* one moment only: the sticker gets slapped onto the page */
@@ -483,6 +488,11 @@ h1, h2, h3 { text-wrap: balance; }
 .banner { margin: 0 0 clamp(28px, 4vw, 48px); border-radius: var(--radius); overflow: hidden; background: var(--sky); }
 .banner img { width: 100%; height: auto; }
 .banner-404 { max-width: 560px; }
+/* Plain message pages (404, the form's answer without JavaScript): the line in the other language sits close
+   under the first one, the buttons a little lower and left-aligned like the text. No style attributes in the
+   pages: the server's content policy (.htaccess) refuses them. */
+.h2 + .h2 { margin-top: 8px; }
+.page-actions { margin-top: 24px; justify-content: flex-start; }
 /* The group picture closes the page, right after the contact panel. */
 .band-end { padding-top: 0; }
 .band-end .banner { margin-bottom: 0; }

@@ -31,7 +31,7 @@ Android phones, websites, security and new devices are listed as extra services.
 /
 ├── site/                  # The website: this folder, and only this one, goes on the server
 │   ├── index.html         # Fallback redirect (browser language → de/ or fr/)
-│   ├── .htaccess          # https without www, language redirect, 404, browser cache
+│   ├── .htaccess          # https without www, one address per page, language redirect, 404, security headers, browser cache
 │   ├── robots.txt, sitemap.xml
 │   ├── 404.html
 │   ├── contact.php        # Contact form handler (sends an e-mail)
