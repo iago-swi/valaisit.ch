@@ -7,14 +7,24 @@ Ce document décrit le rangement de ce projet. Il s'applique tel quel à tout au
 ```
 nom-du-projet/
 ├── site/                  Le site. Ce dossier, et lui seul, va sur le serveur.
-├── assets/                Tout ce que je fournis. Ne va jamais sur le serveur.
-│   ├── images/            Images et illustrations (portrait, logo, captures d'écran, dessins)
-│   ├── photos/            Photos d'appareil photo ou de smartphone, un dossier par voyage ou par sujet
-│   ├── POIs/              Lieux exportés de Google My Maps (.kmz, .kml)
-│   └── GPS tracks/        Traces GPS (.gpx, .kml)
+├── assets/                La matière première. Ne va jamais sur le serveur.
+│   ├── input/             Ce que je fournis. On le lit, on n'y écrit jamais.
+│   │   ├── photos/        Photos d'appareil photo ou de smartphone, un dossier par voyage ou par sujet
+│   │   ├── GPS tracks/    Traces GPS (.gpx, .kml)
+│   │   ├── POIs/          Lieux exportés de Google My Maps (.kmz, .kml)
+│   │   ├── data/          Fichiers CSV, tableaux
+│   │   ├── images/        Images et illustrations que j'apporte (portrait, logo, captures d'écran, dessins)
+│   │   └── documents/     Textes, briefs, documents de référence
+│   └── generated/         Ce qui sort d'un outil (Higgsfield, Nano Banana…), en pleine définition
+│       ├── images/
+│       ├── videos/
+│       └── SOURCES.md     Pour chaque fichier : outil, date, ce que c'est, où il sert
 ├── versions/              Une copie figée de site/ par version publiée : v1.0, v1.1…
 ├── design-system/         (projets de marque) Le système de design, avec ses images
-├── instagram/             (projets de marque) Carrousels et autres visuels pour les réseaux
+├── social-media/          (projets de marque) Les visuels pour les réseaux, un dossier par réseau
+│   ├── instagram/         Carrousels, stories
+│   ├── facebook/
+│   └── youtube/           Miniatures, bannières, descriptions
 ├── newsletter/            (projets de marque) Modèles d'e-mail
 ├── skills/                (au besoin) Skills Claude rangés avec le projet, non installés
 ├── archive/               Ce qui ne sert plus : pistes abandonnées, maquettes, anciens paquets d'envoi
@@ -45,11 +55,22 @@ site/
 
 - Un site en une seule langue n'a pas de dossiers de langue : ses pages sont directement dans `site/`.
 
-### `assets/` : ce que je fournis
+### `assets/` : la matière première
 
-- C'est un dépôt. Les fichiers y restent tels que je les ai donnés : on ne les modifie pas et on ne les renomme pas.
-- Un sous-dossier par type de source. Si un nouveau type arrive (textes, vidéos, polices), il reçoit son propre sous-dossier.
+- Deux sous-dossiers, selon **qui a fait le fichier** : `input/` pour ce que je fournis, `generated/` pour ce qui sort d'un outil. Un fichier généré va dans `generated/` même si c'est moi qui ai lancé l'outil.
+- Rien d'`assets/` ne va sur le serveur, ni sur GitHub : seule la notice `assets/LISEZ-MOI.txt` est publiée.
+
+`assets/input/` : ce que je fournis
+
+- C'est un dépôt. Les fichiers y restent tels que je les ai donnés : on ne les modifie pas, on ne les renomme pas et on n'y ajoute rien d'autre.
+- Un sous-dossier par type de source. Si un nouveau type arrive (vidéos, polices), il reçoit son propre sous-dossier.
 - Les originaux peuvent contenir des données personnelles (coordonnées GPS des photos, traces qui partent du domicile). Les images du site sont des copies réduites et nettoyées, enregistrées dans `site/images/`.
+
+`assets/generated/` : ce qui sort d'un outil
+
+- On y garde les originaux en pleine définition des images et des vidéos générées. Sans cela, ils n'existent que dans le compte de l'outil ou dans un dossier temporaire.
+- `SOURCES.md` dit pour chaque fichier avec quel outil il a été fait, quand, ce qu'il représente et où il sert dans le site.
+- Les fichiers de travail intermédiaires (essais, découpes, masques en cours) n'y vont pas.
 
 ### `versions/` : les versions publiées
 
@@ -60,10 +81,11 @@ site/
 
 ### Les autres livrables d'un projet de marque
 
-- Quand le projet ne produit pas seulement un site (système de design, visuels pour les réseaux, e-mails), chaque livrable a son propre dossier à la racine : `design-system/`, `instagram/`, `newsletter/`.
-- Chacun fonctionne seul, comme `site/` : il contient ses pages et une copie réduite des images qu'il utilise (`images/`, ou `img/` pour un e-mail). Aucun chemin ne sort du dossier, sauf les liens du système de design vers les originaux dans `assets/images/`.
+- Quand le projet ne produit pas seulement un site (système de design, visuels pour les réseaux, e-mails), chaque livrable a son propre dossier à la racine : `design-system/`, `social-media/`, `newsletter/`.
+- `social-media/` regroupe tous les réseaux, un sous-dossier par réseau (`instagram/`, `facebook/`, `youtube/`…). Il n'y a donc jamais de dossier `instagram/` ou `facebook/` à la racine. La newsletter reste à part : c'est de l'e-mail, pas un réseau.
+- Chacun fonctionne seul, comme `site/` : il contient ses pages et une copie réduite des images qu'il utilise (`images/`, ou `img/` pour un e-mail). Aucun chemin ne sort du dossier, sauf les liens du système de design vers les originaux dans `assets/` (`input/images/` ou `generated/images/`).
 - Ces dossiers ne vont pas sur le serveur du site.
-- Les images générées (par exemple avec Nano Banana) sont des sources : leurs originaux vont dans `assets/images/`, et les documents de référence dans `assets/references/`.
+- Les images générées (par exemple avec Nano Banana) sont des sources : leurs originaux vont dans `assets/generated/images/`. Les documents de référence que je fournis vont dans `assets/input/documents/`.
 - `skills/` contient des skills Claude gardés avec le projet. Ils ne sont pas installés : pour en utiliser un, copier son dossier dans le dossier des skills de Claude.
 - Les outils peuvent créer un dossier de réglages à la racine, comme `.claude/` (par exemple `.impeccable/`). Il y reste.
 
@@ -93,12 +115,13 @@ valaisit.ch/
 │   ├── README.md          Mode d'emploi du générateur
 │   ├── build/             Pages HTML produites (hors GitHub)
 │   └── pdf/               PDF produits, prêts à imprimer (hors GitHub, sauf les deux annonces envoyées à l'imprimerie)
-├── facebook/              La page Facebook. Ne va pas sur le serveur.
-│   ├── textes.md          Réglages, bio, description, services et posts à copier, en allemand et en français
-│   └── images/            Photo de profil, couverture et une image par post
+├── social-media/          Les réseaux sociaux. Ne va pas sur le serveur.
+│   └── facebook/          La page Facebook
+│       ├── textes.md      Réglages, bio, description, services et posts à copier, en allemand et en français
+│       └── images/        Photo de profil, couverture et une image par post
 ├── assets/
-│   ├── images/            Les personnages d'origine et le portrait, et images/higgsfield/ pour les images générées
-│   └── videos/            Animations produites avec Higgsfield
+│   ├── input/images/      La photo de Philippe dont le portrait est tiré
+│   └── generated/         Les personnages, les images de groupe et le portrait agrandi (images/), les animations (videos/), décrits dans SOURCES.md
 ├── archive/               Anciennes annonces : anciennes-annonces/ et annonces-3-animaux/
 ├── docs/screenshots/      Captures d'écran affichées dans le README
 ├── README.md              Présentation du projet sur GitHub
@@ -109,7 +132,7 @@ valaisit.ch/
 ```
 
 - `print/` est un second produit, hors ligne : ses textes et ses images reprennent ceux du site (`site/images/`). Ce qu'il produit (`build/`, `pdf/`) n'est pas publié sur GitHub, à l'exception des deux annonces envoyées à l'imprimerie (A5, en allemand, une image chacune).
-- `facebook/` reprend les slogans, les services et les coordonnées du site : quand ils changent, adapter `textes.md` et la page Facebook. Ses images sont des copies réduites ou recadrées des originaux de `assets/images/`.
+- `social-media/facebook/` reprend les slogans, les services et les coordonnées du site : quand ils changent, adapter `textes.md` et la page Facebook. Ses images sont des copies réduites ou recadrées des originaux de `assets/generated/images/`.
 - Le projet est sur GitHub : les étiquettes et les publications remplacent le dossier `versions/`.
 - `assets/` et `archive/` ne sont pas publiés sur GitHub, sauf leur notice `LISEZ-MOI.txt`.
 - Aperçu local : `php -S localhost:8123 -t site`. Ce serveur ignore `.htaccess` : la redirection vers https et le cache du navigateur ne se vérifient qu'en ligne.
@@ -117,7 +140,7 @@ valaisit.ch/
 
 ## Pour démarrer un nouveau projet
 
-1. Créer `site/` et `assets/` avec ses sous-dossiers utiles.
+1. Créer `site/`, `assets/input/` avec ses sous-dossiers utiles, et `assets/generated/`.
 2. Copier ce document et créer un `CHANGELOG.md` vide.
-3. Déposer les sources dans `assets/`, puis construire le site dans `site/`.
+3. Déposer les sources dans `assets/input/`, puis construire le site dans `site/`. Chaque original généré en route est enregistré dans `assets/generated/` et noté dans `SOURCES.md`.
 4. À la première mise en ligne : version 1.0, entrée dans le journal, copie dans `versions/v1.0`.
