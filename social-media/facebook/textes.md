@@ -19,7 +19,7 @@ Ce dossier ne va pas sur le serveur.
 | Zone desservie | Guttet-Feschel, Leuk, Susten, Leukerbad |
 | Bouton principal | WhatsApp, ou « Appeler » |
 | Photo de profil | `images/profil-logo.png` (autre choix : `images/profil-portrait.jpg`) |
-| Photo de couverture | `images/couverture.jpg` (le milieu reste libre : Facebook y place la photo de profil) |
+| Photo de couverture | `images/couverture.jpg` (sur téléphone, Facebook coupe les côtés et place la photo de profil au milieu : garder les personnages entre 305 et 1390 px sur 1640) |
 
 ### Bio
 
