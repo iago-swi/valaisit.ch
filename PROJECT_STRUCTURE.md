@@ -13,11 +13,13 @@ nom-du-projet/
 │   ├── POIs/              Lieux exportés de Google My Maps (.kmz, .kml)
 │   └── GPS tracks/        Traces GPS (.gpx, .kml)
 ├── versions/              Une copie figée de site/ par version publiée : v1.0, v1.1…
+├── design-system/         (projets de marque) Le système de design, avec ses images
+├── instagram/             (projets de marque) Carrousels et autres visuels pour les réseaux
+├── newsletter/            (projets de marque) Modèles d'e-mail
+├── skills/                (au besoin) Skills Claude rangés avec le projet, non installés
 ├── archive/               Ce qui ne sert plus : pistes abandonnées, maquettes, anciens paquets d'envoi
 ├── CHANGELOG.md           Journal des versions, la plus récente en haut
 ├── PROJECT_STRUCTURE.md   Ce document
-├── README.md              Présentation du projet, si le projet est sur GitHub
-├── .gitignore             Ce qui ne doit pas être publié sur GitHub : assets/ et les fichiers de test
 └── .claude/               Réglages de Claude Code pour le projet (aperçu local)
 ```
 
@@ -45,7 +47,6 @@ site/
 
 ### `assets/` : ce que je fournis
 
-- Ce dossier n'est jamais publié, ni sur le serveur ni sur GitHub.
 - C'est un dépôt. Les fichiers y restent tels que je les ai donnés : on ne les modifie pas et on ne les renomme pas.
 - Un sous-dossier par type de source. Si un nouveau type arrive (textes, vidéos, polices), il reçoit son propre sous-dossier.
 - Les originaux peuvent contenir des données personnelles (coordonnées GPS des photos, traces qui partent du domicile). Les images du site sont des copies réduites et nettoyées, enregistrées dans `site/images/`.
@@ -57,6 +58,15 @@ site/
 - Numérotation : MAJEUR.MINEUR.CORRECTIF. Le dossier porte le numéro sans le dernier chiffre quand il vaut zéro (`v1.1` pour 1.1.0).
 - Si le projet est sur GitHub, les étiquettes (tags) et les publications jouent ce rôle : le dossier `versions/` devient inutile.
 
+### Les autres livrables d'un projet de marque
+
+- Quand le projet ne produit pas seulement un site (système de design, visuels pour les réseaux, e-mails), chaque livrable a son propre dossier à la racine : `design-system/`, `instagram/`, `newsletter/`.
+- Chacun fonctionne seul, comme `site/` : il contient ses pages et une copie réduite des images qu'il utilise (`images/`, ou `img/` pour un e-mail). Aucun chemin ne sort du dossier, sauf les liens du système de design vers les originaux dans `assets/images/`.
+- Ces dossiers ne vont pas sur le serveur du site.
+- Les images générées (par exemple avec Nano Banana) sont des sources : leurs originaux vont dans `assets/images/`, et les documents de référence dans `assets/references/`.
+- `skills/` contient des skills Claude gardés avec le projet. Ils ne sont pas installés : pour en utiliser un, copier son dossier dans le dossier des skills de Claude.
+- Les outils peuvent créer un dossier de réglages à la racine, comme `.claude/` (par exemple `.impeccable/`). Il y reste.
+
 ### `archive/` : ce qui ne sert plus
 
 - Tout ce qu'on garde pour mémoire sans en avoir besoin. Le projet doit fonctionner si on supprime ce dossier.
@@ -64,7 +74,7 @@ site/
 
 ### La racine du projet
 
-- Elle ne contient que les dossiers et les documents ci-dessus. Aucun fichier de travail n'y traîne.
+- Elle ne contient que les dossiers ci-dessus (ceux des projets de marque seulement s'ils servent) et les deux documents. Aucun fichier de travail n'y traîne.
 - Les fichiers temporaires (essais, captures de contrôle, scripts jetables) vivent hors du projet ou sont supprimés à la fin de la tâche.
 
 ## Propre à ce projet (ValaisIT.ch)
@@ -73,18 +83,23 @@ Ce qui s'ajoute ou change par rapport à la structure générale :
 
 ```
 valaisit.ch/
-├── site/                  Le site (une page en allemand et en français, page Coming Soon)
-│   ├── media/             Les trois animations des personnages (MP4)
-│   └── contact.php        Envoi du formulaire de contact (le serveur doit avoir PHP)
-├── print/                 Les imprimés (annonces à afficher au magasin). Ne va pas sur le serveur.
+├── site/                  Le site : une page et une page légale, en allemand et en français
+│   ├── fonts/             Les deux polices, servies par le site lui-même
+│   ├── media/             Les deux animations des personnages (MP4)
+│   ├── contact.php        Envoi du formulaire de contact (le serveur doit avoir PHP et sa fonction mail())
+│   └── robots.txt, sitemap.xml   Indications pour les moteurs de recherche
+├── print/                 Les imprimés (annonces à afficher). Ne va pas sur le serveur.
 │   ├── build.py           Générateur des annonces A4 et A5, en allemand et en français
 │   ├── README.md          Mode d'emploi du générateur
 │   ├── build/             Pages HTML produites (hors GitHub)
 │   └── pdf/               PDF produits, prêts à imprimer (hors GitHub)
 ├── assets/
-│   ├── images/            Les trois personnages d'origine, et images/higgsfield/ pour les images générées
+│   ├── images/            Les personnages d'origine et le portrait, et images/higgsfield/ pour les images générées
 │   └── videos/            Animations produites avec Higgsfield
+├── archive/               Anciennes annonces : anciennes-annonces/ et annonces-3-animaux/
 ├── docs/screenshots/      Captures d'écran affichées dans le README
+├── README.md              Présentation du projet sur GitHub
+├── .gitignore             Ce qui ne va pas sur GitHub : assets/, archive/, print/build/, print/pdf/
 ├── CLAUDE.md              Consignes pour Claude Code
 ├── design-system.md       Couleurs, polices, composants, personnages et ton du site
 └── VERSIONING.md          Numérotation des versions et publication par pull request
@@ -92,8 +107,9 @@ valaisit.ch/
 
 - `print/` est un second produit, hors ligne : ses textes et ses images reprennent ceux du site (`site/images/`). Ce qu'il produit (`build/`, `pdf/`) n'est pas publié sur GitHub.
 - Le projet est sur GitHub : les étiquettes et les publications remplacent le dossier `versions/`.
-- `archive/` n'est pas publié sur GitHub, sauf sa notice `LISEZ-MOI.txt`.
-- Aperçu local : `php -S localhost:8123 -t site` (PHP sert aussi le formulaire de contact).
+- `assets/` et `archive/` ne sont pas publiés sur GitHub, sauf leur notice `LISEZ-MOI.txt`.
+- Aperçu local : `php -S localhost:8123 -t site`. Ce serveur ignore `.htaccess` : la redirection vers https et le cache du navigateur ne se vérifient qu'en ligne.
+- Hébergement : Infomaniak. La fonction `mail()` de PHP y est désactivée par défaut ; elle s'active pour le site dans le Manager (paramètres avancés, onglet « PHP / Apache »). Sans elle, le formulaire de contact ne peut rien envoyer.
 
 ## Pour démarrer un nouveau projet
 

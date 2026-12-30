@@ -2,6 +2,20 @@
 
 All notable changes to the valaisit.ch website, newest first. See [VERSIONING.md](VERSIONING.md) for how versions are numbered and published.
 
+## 2.2.1 — 2026-12-30
+
+**Portrait, contact panel and footer**
+
+- Philippe's portrait now sits beside the heading of the section about him ("Ihr Nachbar für Computerfragen." / "Votre voisin pour les questions d'informatique.").
+- In the dark contact panel, the four ways to get help stand on two lines, two and two: "Bei Ihnen zu Hause · Telefon" and "WhatsApp · Fernwartung". The "first diagnosis free" sticker is back beside the buttons (below them on a phone).
+- The footer is centred, like the rest of the page: the links first, the version line below.
+
+**Contact form**
+
+- When the server cannot send e-mail, the form now tells the visitor to phone, instead of stopping with a technical error page.
+
+The footer shows valaisit.ch v2.2.1.
+
 ## 2.2.0 — 2026-12-30
 
 **Safer, lighter, easier to find**

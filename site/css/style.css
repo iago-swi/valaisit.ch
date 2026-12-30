@@ -294,7 +294,7 @@ h1, h2, h3 { text-wrap: balance; }
 
 /* ============ 8. WAYS ============ */
 /* Section headings are centred; running text below them stays left-aligned. */
-.band-rule > .h2, .about .h2 { text-align: center; margin-inline: auto; }
+.band-rule > .h2 { text-align: center; margin-inline: auto; }
 .ways-list { list-style: none; display: grid; gap: 0 32px; margin-top: clamp(28px, 4vw, 48px); }
 .ways-list li {
   display: grid;
@@ -309,6 +309,19 @@ h1, h2, h3 { text-wrap: balance; }
 
 /* ============ 9. ABOUT ============ */
 .about { display: grid; gap: 24px; }
+/* Philippe's round portrait sits beside the heading of the section about him; the pair is centred. */
+.about-head { display: flex; align-items: center; justify-content: center; gap: clamp(16px, 3vw, 28px); }
+.about-head .h2 { text-align: left; }
+.portrait {
+  flex: 0 0 auto;
+  width: clamp(88px, 12vw, 132px);
+  height: auto;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid var(--white);
+  box-shadow: 0 0 0 2px var(--ink);
+}
 .about-text { max-width: 36em; font-size: 1.0625rem; }
 .about-text p + p { margin-top: 1em; }
 /* The contact panel follows the about section directly: no second band of empty space. */
@@ -345,19 +358,10 @@ h1, h2, h3 { text-wrap: balance; }
 .contact-panel .btn-line { border-color: var(--white); color: var(--white); }
 @media (hover: hover) { .contact-panel .btn-line:hover { background: var(--white); color: var(--ink); } }
 .contact-panel :focus-visible { outline-color: var(--white); }
-/* Name, phone and buttons on the left; Philippe's portrait on the right from 760px, the sticker slapped
-   onto its lower edge. Small screens: the same pair, below the buttons. */
+/* Name, phone and buttons on the left; the sticker on the right from 760px (below them on small screens).
+   The four ways to get help stand on two lines above the name, two and two. */
 .contact-head { display: grid; gap: 28px; }
-.contact-note { display: flex; flex-direction: column; align-items: flex-start; }
-.portrait {
-  width: clamp(104px, 14vw, 156px);
-  height: auto;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  object-fit: cover;
-  border: 3px solid var(--white);
-}
-.contact-note .sticker { font-size: 1rem; margin-top: -18px; }
+.contact-note .sticker { font-size: 1rem; }
 
 .contact-form {
   display: grid;
@@ -391,7 +395,7 @@ h1, h2, h3 { text-wrap: balance; }
 /* From 760px the form uses the full width: name and phone/e-mail side by side, the message below. */
 @media (min-width: 760px) {
   .contact-head { grid-template-columns: 1fr auto; align-items: start; }
-  .contact-note { align-items: center; margin-right: 8px; }
+  .contact-head .sticker { display: inline-block; margin: 8px 8px 0 0; }
   .contact-form { grid-template-columns: 1fr 1fr; column-gap: 20px; }
   .contact-form > * { grid-column: 1 / -1; }
   .contact-form > .field-half { grid-column: auto; }
@@ -414,15 +418,15 @@ h1, h2, h3 { text-wrap: balance; }
 .legal .legal-date { margin-top: 2.4em; color: var(--muted); font-size: 0.9375rem; }
 
 /* ============ 12. FOOTER ============ */
+/* Centred like the page: the links on top, the version line below them. */
 .site-footer {
   display: flex;
-  flex-wrap: wrap;
+  flex-direction: column;
   align-items: center;
-  justify-content: space-between;
-  gap: 0 24px;
-  padding-block: 10px;
+  padding-block: 10px 22px;
   font-size: 0.9375rem;
   color: var(--muted);
+  text-align: center;
 }
 /* The padding makes each footer link 44px high, for fingers. */
 .site-footer a { display: inline-block; padding-block: 11px; text-underline-offset: 3px; }
@@ -458,8 +462,7 @@ h1, h2, h3 { text-wrap: balance; }
   .also-list { grid-template-columns: repeat(4, 1fr); }
   /* About: the heading across the full width, the two paragraphs side by side below it,
      so the section has no empty corner under the heading. */
-  .about { gap: 28px; }
-  .about .h2 { max-width: 24em; }
+  .about { gap: 32px; }
   .about-text { max-width: none; display: grid; grid-template-columns: 1fr 1fr; gap: 48px; }
   .about-text p + p { margin-top: 0; }
 }
